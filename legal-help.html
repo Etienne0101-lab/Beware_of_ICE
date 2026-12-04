@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>StopICE Legal Help — Emergency Legal Help</title>
+<style>
+  :root{
+    --bg:#ffffff; --surface:#f6f4ef; --surface2:#fff8f0; --ink:#16130e; --muted:#5c5648;
+    --line:#ddd6c8; --red:#b42318; --red-dark:#8f1d13; --red-soft:#fdecea;
+    --amber:#8a5a00; --amber-soft:#fff3d6; --green:#1c6b3c; --green-soft:#e6f4ea;
+    --focus:#0b5fff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141210; --surface:#1e1b17; --surface2:#241d15; --ink:#f5f1e8; --muted:#b8b0a0;
+      --line:#3a352c; --red:#ff6b5e; --red-dark:#ff8a7d; --red-soft:#3a1a16;
+      --amber:#f0b64a; --amber-soft:#33270e; --green:#5ec98a; --green-soft:#12291b;
+      --focus:#7db4ff;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Georgia,'Iowan Old Style','Times New Roman',serif;
+    font-size:17px;line-height:1.55}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--red)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+
+  /* language bar */
+  .langbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--ink);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
+  .langbar .brand{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    font-weight:800;font-size:15px;letter-spacing:.02em;text-transform:uppercase}
+  .langbar .brand span{color:var(--red)}
+  .langtoggle{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+  .langtoggle button{border:0;background:transparent;color:var(--ink);font-weight:700;font-size:15px;
+    padding:10px 18px;cursor:pointer;min-height:44px;font-family:inherit}
+  .langtoggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+  /* emergency banner */
+  .emergency{margin:18px 0 0;border:3px solid var(--red);background:var(--red-soft);
+    padding:16px 18px;border-radius:6px}
+  .emergency h1{margin:0 0 6px;font-size:26px;line-height:1.2}
+  .emergency p{margin:0;font-size:16px}
+  .emergency .big911{margin-top:12px}
+  .btn911{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--red);
+    color:#fff;text-decoration:none;font-weight:800;font-size:20px;padding:16px;border-radius:6px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:56px}
+  @media (prefers-color-scheme: dark){.btn911{background:#8f1d13;color:#fff}}
+
+  h2{font-size:23px;line-height:1.25;margin:34px 0 6px;padding-top:22px;border-top:2px solid var(--ink)}
+  h2 .step{display:inline-block;background:var(--ink);color:var(--bg);font-size:14px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:800;
+    padding:3px 10px;border-radius:999px;vertical-align:middle;margin-right:8px;letter-spacing:.04em}
+  .lede{color:var(--muted);margin:0 0 14px;font-size:16px}
+
+  /* rights */
+  .rights{display:grid;gap:10px;margin-top:14px}
+  .right{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+  .right strong{display:block;font-size:18px;margin-bottom:2px}
+  .right p{margin:0;font-size:15.5px}
+  .notadvice{margin-top:12px;font-size:14px;color:var(--muted);font-style:italic}
+
+  /* record */
+  .warnbox{border:2px solid var(--amber);background:var(--amber-soft);border-radius:6px;
+    padding:14px 16px;margin:14px 0;font-size:15.5px}
+  .warnbox strong{color:var(--amber)}
+  .privacybox{border:2px solid var(--green);background:var(--green-soft);border-radius:6px;
+    padding:14px 16px;margin:14px 0;font-size:15.5px}
+  .optin{display:flex;gap:12px;align-items:flex-start;background:var(--surface);
+    border:2px solid var(--ink);border-radius:6px;padding:16px;margin:16px 0;cursor:pointer}
+  .optin input{width:28px;height:28px;min-height:28px;flex:0 0 auto;margin-top:2px;accent-color:var(--red)}
+  .optin .t{font-size:16.5px;font-weight:700;line-height:1.4}
+  .optin .d{font-size:14.5px;color:var(--muted);font-weight:400;margin-top:4px}
+  .sayname{display:none;border:1px dashed var(--red);border-radius:6px;padding:14px 16px;margin:0 0 14px;
+    background:var(--red-soft);font-size:16px}
+  .sayname.on{display:block}
+  .recgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:520px){.recgrid{grid-template-columns:1fr}}
+  .recbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;
+    border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:6px;
+    padding:14px 16px;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:64px}
+  .recbtn b{font-size:17px}
+  .recbtn small{color:var(--muted);font-size:13.5px}
+  .recbtn.primary{background:var(--red);border-color:var(--red);color:#fff}
+  .recbtn.primary small{color:#ffd9d4}
+  .recbtn:disabled{opacity:.45;cursor:not-allowed}
+  .liverec{margin-top:14px}
+  video.live, video.playback, img.preview{width:100%;max-height:52vh;background:#000;border-radius:6px;display:block}
+  img.preview{object-fit:contain;background:var(--surface)}
+  .recstatus{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    font-size:14px;margin-top:8px;color:var(--muted)}
+  .recdot{display:none;color:var(--red);font-weight:800}
+  .recording .recdot{display:inline}
+  .mediabox{display:none;margin-top:16px;border:1px solid var(--line);border-radius:6px;padding:14px;background:var(--surface)}
+  .mediabox.on{display:block}
+  .mediaactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .actbtn{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:2px solid var(--ink);border-radius:6px;padding:13px 14px;font-weight:700;font-size:16px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;cursor:pointer;
+    background:var(--bg);color:var(--ink);text-decoration:none;min-height:52px}
+  .actbtn.share{background:var(--green);border-color:var(--green);color:#fff}
+  .actbtn.del{background:transparent;border-color:var(--red);color:var(--red)}
+
+  /* hotlines */
+  .hotline{border:1px solid var(--line);border-radius:6px;padding:16px;margin:0 0 12px;background:var(--bg)}
+  .hotline h3{margin:0 0 2px;font-size:19px;line-height:1.3}
+  .hotline .desc{margin:0 0 4px;font-size:15.5px;color:var(--muted)}
+  .hotline .hours{margin:0 0 12px;font-size:14px;font-weight:700;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  .callbtn{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--red);
+    color:#fff;text-decoration:none;border-radius:6px;padding:15px 16px;min-height:58px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  .callbtn .lbl{font-weight:800;font-size:16px}
+  .callbtn .num{font-weight:800;font-size:19px;letter-spacing:.01em;white-space:nowrap}
+  @media (prefers-color-scheme: dark){.callbtn{background:#8f1d13}}
+  .callbtn.alt{background:var(--ink);color:var(--bg)}
+  .linkrow{display:grid;gap:10px;margin-top:6px}
+  .linkcard{display:block;border:2px solid var(--ink);border-radius:6px;padding:14px 16px;
+    text-decoration:none;color:var(--ink);min-height:56px}
+  .linkcard b{display:block;font-size:17px}
+  .linkcard span{font-size:14.5px;color:var(--muted)}
+  .plain-note{font-size:15.5px;background:var(--surface);border:1px solid var(--line);
+    border-radius:6px;padding:14px 16px;margin-top:16px}
+
+  footer{margin-top:36px;border-top:2px solid var(--ink);padding-top:18px;font-size:14.5px;color:var(--muted)}
+  footer h2{border:0;padding:0;margin:0 0 8px;font-size:18px;color:var(--ink)}
+  footer p{margin:0 0 10px}
+  @media print{
+    .langbar{position:static}
+    .recbtn,.mediaactions,.btn911{break-inside:avoid}
+    body{font-size:12pt}
+  }
+</style>
+</head>
+<body>
+
+<div class="langbar">
+  <div class="brand">StopICE <span data-i18n="brandSuffix">Legal Help</span></div>
+  <div class="langtoggle" role="group" aria-label="Language / Idioma">
+    <button type="button" id="btnEN" aria-pressed="true">EN</button>
+    <button type="button" id="btnES" aria-pressed="false">ES</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- Emergency strip -->
+  <div class="emergency">
+    <h1 data-i18n="emTitle">Being questioned or detained by ICE?</h1>
+    <p data-i18n="emBody">Stay calm. You have rights — they are listed first below, then a way to record what is happening, then lawyers' hotlines you can call with one tap.</p>
+    <div class="big911">
+      <a class="btn911" href="tel:911"><span data-i18n="call911">In immediate danger? Call 911</span></a>
+    </div>
+    <p style="margin-top:10px;font-size:14px" data-i18n="emNote">The hotlines below are legal help, not emergency services. For immediate danger, call 911.</p>
+  </div>
+
+  <!-- 1. RIGHTS -->
+  <h2><span class="step">1</span><span data-i18n="rightsTitle">Know your rights</span></h2>
+  <p class="lede" data-i18n="rightsLede">These rights apply to everyone in the United States, whatever your immigration status.</p>
+
+  <div class="rights">
+    <div class="right">
+      <strong data-i18n="r1t">You have the right to remain silent</strong>
+      <p data-i18n="r1b">You do not have to answer questions about where you were born, your immigration status, or how you entered the country. You can say: “I am exercising my right to remain silent.”</p>
+    </div>
+    <div class="right">
+      <strong data-i18n="r2t">You can refuse a search without a judicial warrant</strong>
+      <p data-i18n="r2b">You do not have to consent to a search of yourself, your belongings, your car, or your home if agents do not have a warrant signed by a judge. You can say: “I do not consent to this search.”</p>
+    </div>
+    <div class="right">
+      <strong data-i18n="r3t">You have the right to a lawyer</strong>
+      <p data-i18n="r3b">Ask for a lawyer right away, and do not sign anything — and do not answer questions — without one. Signing a document can mean giving up your right to see a judge. You can say: “I want to speak to a lawyer before I sign anything.”</p>
+    </div>
+    <div class="right">
+      <strong data-i18n="r4t">You do not have to open the door</strong>
+      <p data-i18n="r4b">Do not open the door unless agents show a warrant signed by a judge — with your name and address on it. An ICE administrative warrant (Form I-200 or I-205) is not signed by a judge and does not give agents the right to enter. You can ask them to slide the warrant under the door or hold it to a window so you can check.</p>
+    </div>
+  </div>
+  <p class="notadvice" data-i18n="notAdvice">This is general information, not legal advice, and it is not a substitute for a lawyer who knows your case.</p>
+
+  <!-- 2. RECORD -->
+  <h2><span class="step">2</span><span data-i18n="recTitle">Record what is happening</span></h2>
+  <p class="lede" data-i18n="recLede">Take a photo or a short video with your phone camera. Use it only if it is safe to do so.</p>
+
+  <div class="privacybox">
+    <strong data-i18n="privT">Nothing is uploaded anywhere.</strong>
+    <span data-i18n="privB">This page cannot send or save anything. Your photo or video stays on this device, in this page, until you choose to share it with a lawyer or a trusted contact — or delete it.</span>
+  </div>
+
+  <div class="warnbox">
+    <strong data-i18n="warnT">Safety first:</strong>
+    <span data-i18n="warnB">Record only if it is safe. Do not interfere, do not resist, do not run, and do not reach for anything suddenly. Stay calm, keep your hands visible, and step back if you are told to. A recording is never worth your safety.</span>
+  </div>
+
+  <label class="optin" for="idOptIn">
+    <input type="checkbox" id="idOptIn" />
+    <span>
+      <span class="t" data-i18n="optT">Include my face and name in this recording</span>
+      <span class="d" data-i18n="optD">Only tick this if you want the recording to identify you — for example, to state your name on video for a lawyer. A recording with your face and name should only ever go to a lawyer or a trusted contact. Never post it publicly.</span>
+    </span>
+  </label>
+
+  <div class="sayname" id="sayName">
+    <strong data-i18n="sayT">If you record with your face and name, say this:</strong>
+    <p style="margin:6px 0 0" data-i18n="sayB">“My name is [your full name]. Today is [date], it is [time], and I am at [place]. I am being questioned / detained by immigration agents. I am exercising my right to remain silent. I want a lawyer. I do not consent to any search. Please send this video to my lawyer and my family.”</p>
+  </div>
+
+  <div class="recgrid">
+    <button type="button" class="recbtn" id="photoBtn">
+      <b data-i18n="photoT">📷 Take a photo</b>
+      <small data-i18n="photoD">Opens your camera. The photo stays on this device.</small>
+    </button>
+    <button type="button" class="recbtn" id="videoBtn">
+      <b data-i18n="videoT">🎥 Record with camera app</b>
+      <small data-i18n="videoD">Opens your camera to record a short video.</small>
+    </button>
+    <button type="button" class="recbtn primary" id="liveRecBtn">
+      <b id="liveRecLbl" data-i18n="liveT">● Record in this page</b>
+      <small data-i18n="liveD">Records here without leaving the page, where your browser supports it.</small>
+    </button>
+    <button type="button" class="recbtn" id="liveStopBtn" disabled>
+      <b data-i18n="stopT">■ Stop recording</b>
+      <small data-i18n="stopD">Stops and shows your recording below.</small>
+    </button>
+  </div>
+  <div class="liverec" id="liveWrap" style="display:none">
+    <video class="live" id="liveVideo" autoplay playsinline muted></video>
+    <p class="recstatus"><span class="recdot" id="recDot">● REC</span> <span id="recStatus"></span></p>
+  </div>
+
+  <div class="mediabox" id="mediaBox">
+    <strong class="sans" data-i18n="yourRec">Your recording — on this device only</strong>
+    <div style="margin-top:10px" id="mediaHolder"></div>
+    <p class="recstatus" id="mediaMeta"></p>
+    <div class="mediaactions">
+      <button type="button" class="actbtn share" id="shareBtn" data-i18n="shareB">Share with a lawyer / trusted contact</button>
+      <a class="actbtn" id="downloadBtn" href="#" download data-i18n="dlB" style="display:none">Download a copy</a>
+      <button type="button" class="actbtn del" id="deleteBtn" data-i18n="delB">Delete it from this page</button>
+    </div>
+    <p class="recstatus" data-i18n="shareNote">Sharing opens your device's share sheet — you choose who receives it. Send identifying recordings only to a lawyer or a trusted contact, never to social media.</p>
+  </div>
+
+  <!-- 3. CALL -->
+  <h2><span class="step">3</span><span data-i18n="callTitle">Call legal help — one tap</span></h2>
+  <p class="lede" data-i18n="callLede">Free nonprofit hotlines that help immigrants facing detention and deportation. Tap a number to call now.</p>
+
+  <div class="hotline">
+    <h3>United We Dream — MigraWatch Hotline</h3>
+    <p class="desc" data-i18n="h1d">Nationwide. Call or text to report ICE activity and get connected to local rapid-response help.</p>
+    <a class="callbtn" href="tel:+18443631423"><span class="lbl" data-i18n="callNow">Call now</span><span class="num">1-844-363-1423</span></a>
+  </div>
+
+  <div class="hotline">
+    <h3>RAICES — Detention Hotline</h3>
+    <p class="desc" data-i18n="h2d">For people in immigration detention and their families. Free legal help focused on Texas detention, with referrals nationwide.</p>
+    <a class="callbtn" href="tel:+18004092893"><span class="lbl" data-i18n="callNow">Call now</span><span class="num">1-800-409-2893</span></a>
+    <p style="margin:12px 0 6px;font-size:14.5px;color:var(--muted)" data-i18n="h2alt">RAICES general line:</p>
+    <a class="callbtn alt" href="tel:+12102267722"><span class="lbl" data-i18n="callNow">Call now</span><span class="num">(210) 226-7722</span></a>
+  </div>
+
+  <div class="hotline">
+    <h3>Freedom for Immigrants — National Immigration Detention Hotline</h3>
+    <p class="desc" data-i18n="h3d">Free and unmonitored. Connects people in detention with support and legal resources.</p>
+    <p class="hours" data-i18n="h3h">Mon–Fri, 8am–8pm PT / 11am–11pm ET · From a facility phone, dial 9233#</p>
+    <a class="callbtn" href="tel:+12097573733"><span class="lbl" data-i18n="callNow">Call now</span><span class="num">1-209-757-3733</span></a>
+  </div>
+
+  <div class="hotline">
+    <h3>National Immigrant Justice Center (NIJC)</h3>
+    <p class="desc" data-i18n="h4d">Legal services and representation for detained and non-detained immigrants.</p>
+    <a class="callbtn" href="tel:+13126601370"><span class="lbl" data-i18n="callNow">Call now</span><span class="num">(312) 660-1370</span></a>
+  </div>
+
+  <div class="hotline">
+    <h3>Immigrant Defense Project — Criminal-Immigration Hotline</h3>
+    <p class="desc" data-i18n="h5d">For people whose arrest or criminal case may affect their immigration status, and for their lawyers and families.</p>
+    <p class="hours" data-i18n="h5h">Voicemail only — leave a message Mon–Thu, 9am–5pm ET. It is not answered live.</p>
+    <a class="callbtn" href="tel:+16467600599"><span class="lbl" data-i18n="callNow">Call now</span><span class="num">(646) 760-0599</span></a>
+  </div>
+
+  <div class="linkrow">
+    <a class="linkcard" href="https://locator.ice.gov" target="_blank" rel="noopener">
+      <b data-i18n="locT">ICE Detainee Locator — locator.ice.gov</b>
+      <span data-i18n="locD">Official tool to find where a detained person is being held. Search by A-Number or by name and country of birth.</span>
+    </a>
+    <a class="linkcard" href="tel:+18008987180">
+      <b data-i18n="eoirT">Immigration court case line — 1-800-898-7180</b>
+      <span data-i18n="eoirD">EOIR automated hotline, 24/7. Hear hearing dates and case status with an A-Number.</span>
+    </a>
+    <a class="linkcard" href="https://www.immigrationlawhelp.org" target="_blank" rel="noopener">
+      <b data-i18n="ilhT">Find free local legal aid — ImmigrationLawHelp.org</b>
+      <span data-i18n="ilhD">Directory of nonprofit immigration legal services by ZIP code, from Pro Bono Net and the Immigration Advocates Network.</span>
+    </a>
+  </div>
+
+  <p class="plain-note" data-i18n="notLawyer">Plainly: these hotlines are not your lawyer, and they are not emergency services. They can advise you, connect you to representation, and help your family find you — but if anyone is in immediate danger, call 911.</p>
+
+  <!-- 4. VERIFIED -->
+  <footer>
+    <h2 data-i18n="verT">What we verified</h2>
+    <p data-i18n="verB">Every phone number and link on this page was checked on December 4, 2026 against the organizations' own published listings. Hours are shown where the organization publishes them; where no hours are shown, the line may not be answered around the clock — leave a message and call another line on this page too.</p>
+    <p data-i18n="indB">This page is an independent routing page. It is not owned by, run by, or affiliated with United We Dream, RAICES, Freedom for Immigrants, the National Immigrant Justice Center, the Immigrant Defense Project, ICE, or EOIR, and none of them endorses it. It only places the call or opens the link you tap.</p>
+    <p data-i18n="privF">Nothing you type, photograph, or record here is saved or sent by this page. Recordings live only in this page on your device until you share or delete them.</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- i18n ---------- */
+  var STR = {
+    es: {
+      brandSuffix:"Ayuda Legal",
+      emTitle:"¿Agentes de ICE te están interrogando o deteniendo?",
+      emBody:"Mantén la calma. Tienes derechos — están primero aquí abajo, luego una forma de grabar lo que está pasando, y después las líneas de ayuda legal a las que puedes llamar con un solo toque.",
+      call911:"¿Peligro inmediato? Llama al 911",
+      emNote:"Las líneas de abajo son ayuda legal, no servicios de emergencia. Ante peligro inmediato, llama al 911.",
+      rightsTitle:"Conoce tus derechos",
+      rightsLede:"Estos derechos aplican a todas las personas en Estados Unidos, sea cual sea su estatus migratorio.",
+      r1t:"Tienes derecho a guardar silencio",
+      r1b:"No tienes que responder preguntas sobre dónde naciste, tu estatus migratorio o cómo entraste al país. Puedes decir: «Estoy ejerciendo mi derecho a guardar silencio».",
+      r2t:"Puedes negarte a un registro sin orden judicial",
+      r2b:"No tienes que consentir un registro de tu persona, tus pertenencias, tu auto o tu casa si los agentes no tienen una orden firmada por un juez. Puedes decir: «No consiento este registro».",
+      r3t:"Tienes derecho a un abogado",
+      r3b:"Pide un abogado de inmediato, y no firmes nada — ni respondas preguntas — sin uno. Firmar un documento puede significar renunciar a tu derecho de ver a un juez. Puedes decir: «Quiero hablar con un abogado antes de firmar nada».",
+      r4t:"No tienes que abrir la puerta",
+      r4b:"No abras la puerta a menos que los agentes muestren una orden firmada por un juez — con tu nombre y tu dirección. Una orden administrativa de ICE (Formulario I-200 o I-205) no está firmada por un juez y no les da derecho a entrar. Puedes pedir que la pasen por debajo de la puerta o la muestren en una ventana para revisarla.",
+      notAdvice:"Esto es información general, no asesoría legal, y no sustituye a un abogado que conozca tu caso.",
+      recTitle:"Graba lo que está pasando",
+      recLede:"Toma una foto o un video corto con la cámara de tu teléfono. Hazlo solo si es seguro.",
+      privT:"Nada se sube a ningún sitio.",
+      privB:"Esta página no puede enviar ni guardar nada. Tu foto o video se queda en este dispositivo, en esta página, hasta que tú decidas compartirlo con un abogado o un contacto de confianza — o borrarlo.",
+      warnT:"La seguridad primero:",
+      warnB:"Graba solo si es seguro. No interfieras, no te resistas, no corras y no hagas movimientos bruscos. Mantén la calma, deja las manos a la vista y retrocede si te lo piden. Una grabación nunca vale más que tu seguridad.",
+      optT:"Incluir mi rostro y mi nombre en esta grabación",
+      optD:"Marca esto solo si quieres que la grabación te identifique — por ejemplo, para decir tu nombre en video para un abogado. Una grabación con tu rostro y tu nombre solo debe ir a un abogado o a un contacto de confianza. Nunca la publiques.",
+      sayT:"Si grabas con tu rostro y tu nombre, di esto:",
+      sayB:"«Mi nombre es [tu nombre completo]. Hoy es [fecha], son las [hora] y estoy en [lugar]. Agentes de inmigración me están interrogando / deteniendo. Estoy ejerciendo mi derecho a guardar silencio. Quiero un abogado. No consiento ningún registro. Por favor envíen este video a mi abogado y a mi familia».",
+      photoT:"📷 Tomar una foto",
+      photoD:"Abre tu cámara. La foto se queda en este dispositivo.",
+      videoT:"🎥 Grabar con la app de cámara",
+      videoD:"Abre tu cámara para grabar un video corto.",
+      liveT:"● Grabar en esta página",
+      liveD:"Graba aquí sin salir de la página, donde tu navegador lo permita.",
+      stopT:"■ Detener la grabación",
+      stopD:"Detiene y muestra tu grabación abajo.",
+      yourRec:"Tu grabación — solo en este dispositivo",
+      shareB:"Compartir con un abogado / contacto de confianza",
+      dlB:"Descargar una copia",
+      delB:"Borrarla de esta página",
+      shareNote:"Compartir abre el menú de compartir de tu dispositivo — tú eliges quién lo recibe. Envía grabaciones que te identifiquen solo a un abogado o a un contacto de confianza, nunca a redes sociales.",
+      callTitle:"Llama a ayuda legal — un solo toque",
+      callLede:"Líneas gratuitas de organizaciones sin fines de lucro que ayudan a inmigrantes detenidos o en riesgo de deportación. Toca un número para llamar ahora.",
+      callNow:"Llamar ahora",
+      h1d:"En todo el país. Llama o envía un mensaje de texto para reportar actividad de ICE y conectarte con ayuda local de respuesta rápida.",
+      h2d:"Para personas en detención migratoria y sus familias. Ayuda legal gratuita centrada en la detención en Texas, con referencias en todo el país.",
+      h2alt:"Línea general de RAICES:",
+      h3d:"Gratuita y sin monitoreo. Conecta a personas detenidas con apoyo y recursos legales.",
+      h3h:"Lun–Vie, 8am–8pm PT / 11am–11pm ET · Desde un teléfono del centro de detención, marca 9233#",
+      h4d:"Servicios legales y representación para inmigrantes detenidos y no detenidos.",
+      h5d:"Para personas cuyo arresto o caso penal puede afectar su estatus migratorio, y para sus abogados y familias.",
+      h5h:"Solo buzón de voz — deja un mensaje de lun a jue, 9am–5pm ET. No se atiende en vivo.",
+      locT:"Localizador de detenidos de ICE — locator.ice.gov",
+      locD:"Herramienta oficial para saber dónde está detenida una persona. Busca por número A o por nombre y país de nacimiento.",
+      eoirT:"Línea de casos de la corte de inmigración — 1-800-898-7180",
+      eoirD:"Línea automática de EOIR, 24/7. Consulta fechas de audiencia y el estado de tu caso con tu número A.",
+      ilhT:"Busca ayuda legal local gratuita — ImmigrationLawHelp.org",
+      ilhD:"Directorio de servicios legales migratorios sin fines de lucro por código postal, de Pro Bono Net y la Immigration Advocates Network.",
+      notLawyer:"En claro: estas líneas no son tu abogado ni son servicios de emergencia. Pueden asesorarte, conectarte con representación y ayudar a tu familia a encontrarte — pero si alguien está en peligro inmediato, llama al 911.",
+      verT:"Lo que verificamos",
+      verB:"Cada número de teléfono y enlace de esta página se verificó el 4 de diciembre de 2026 contra los datos publicados por las propias organizaciones. Los horarios se muestran donde la organización los publica; donde no se muestra horario, es posible que la línea no se atienda a toda hora — deja un mensaje y llama también a otra línea de esta página.",
+      indB:"Esta página es una página independiente de derivación. No pertenece, no está operada ni afiliada a United We Dream, RAICES, Freedom for Immigrants, el National Immigrant Justice Center, el Immigrant Defense Project, ICE ni EOIR, y ninguna de esas organizaciones la respalda. Solo realiza la llamada o abre el enlace que tocas.",
+      privF:"Nada de lo que escribas, fotografíes o grabes aquí es guardado o enviado por esta página. Las grabaciones viven solo en esta página, en tu dispositivo, hasta que las compartas o las borres."
+    }
+  };
+  var EN = {};
+  // capture English defaults from the DOM
+  var nodes = document.querySelectorAll("[data-i18n]");
+  nodes.forEach(function(n){ EN[n.getAttribute("data-i18n")] = n.innerHTML; });
+
+  var lang = "en";
+  function setLang(l){
+    lang = l;
+    document.documentElement.lang = (l === "es") ? "es" : "en";
+    nodes.forEach(function(n){
+      var k = n.getAttribute("data-i18n");
+      if(l === "es" && STR.es[k]) n.innerHTML = STR.es[k];
+      else if(EN[k] != null) n.innerHTML = EN[k];
+    });
+    document.getElementById("btnEN").setAttribute("aria-pressed", l === "en" ? "true" : "false");
+    document.getElementById("btnES").setAttribute("aria-pressed", l === "es" ? "true" : "false");
+    updateRecLabels();
+  }
+  document.getElementById("btnEN").addEventListener("click", function(){ setLang("en"); });
+  document.getElementById("btnES").addEventListener("click", function(){ setLang("es"); });
+  if((navigator.language || "").toLowerCase().indexOf("es") === 0) setLang("es");
+
+  /* ---------- opt-in ---------- */
+  var optIn = document.getElementById("idOptIn");
+  var sayName = document.getElementById("sayName");
+  optIn.addEventListener("change", function(){
+    sayName.classList.toggle("on", optIn.checked);
+  });
+
+  /* ---------- media handling (in-memory only) ---------- */
+  var currentBlob = null, currentURL = null, currentName = "recording", currentType = "";
+  var mediaBox = document.getElementById("mediaBox");
+  var mediaHolder = document.getElementById("mediaHolder");
+  var mediaMeta = document.getElementById("mediaMeta");
+  var shareBtn = document.getElementById("shareBtn");
+  var downloadBtn = document.getElementById("downloadBtn");
+
+  function fmtSize(b){
+    if(b < 1024) return b + " B";
+    if(b < 1048576) return (b/1024).toFixed(0) + " KB";
+    return (b/1048576).toFixed(1) + " MB";
+  }
+  function showMedia(blob, kind, name){
+    clearMedia(false);
+    currentBlob = blob; currentName = name; currentType = blob.type || "";
+    currentURL = URL.createObjectURL(blob);
+    mediaHolder.innerHTML = "";
+    var el;
+    if(kind === "image"){
+      el = document.createElement("img");
+      el.className = "preview"; el.src = currentURL;
+      el.alt = lang === "es" ? "Tu foto" : "Your photo";
+    } else {
+      el = document.createElement("video");
+      el.className = "playback"; el.src = currentURL;
+      el.controls = true; el.playsInline = true;
+    }
+    mediaHolder.appendChild(el);
+    var identified = optIn.checked;
+    mediaMeta.textContent =
+      (lang === "es" ? "En este dispositivo solamente · " : "On this device only · ")
+      + fmtSize(blob.size)
+      + (identified
+        ? (lang === "es" ? " · Incluye tu rostro/nombre porque marcaste la casilla — envíalo solo a un abogado o contacto de confianza."
+                         : " · Includes your face/name because you ticked the box — send it only to a lawyer or trusted contact.")
+        : "");
+    mediaBox.classList.add("on");
+    // share availability
+    var canFiles = false;
+    try {
+      if(navigator.canShare && window.File){
+        canFiles = navigator.canShare({ files: [new File([blob], name, { type: blob.type || "application/octet-stream" })] });
+      }
+    } catch(e){ canFiles = false; }
+    shareBtn.style.display = (navigator.share) ? "" : "none";
+    downloadBtn.style.display = canFiles ? "none" : "";
+    if(!canFiles){ downloadBtn.href = currentURL; downloadBtn.setAttribute("download", name); }
+    mediaBox.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  }
+  function clearMedia(revoke){
+    if(currentURL && revoke !== false){ try{ URL.revokeObjectURL(currentURL); }catch(e){} }
+    currentBlob = null; currentURL = null;
+    mediaHolder.innerHTML = ""; mediaMeta.textContent = "";
+    mediaBox.classList.remove("on");
+  }
+  document.getElementById("deleteBtn").addEventListener("click", function(){ clearMedia(true); });
+
+  shareBtn.addEventListener("click", function(){
+    if(!currentBlob) return;
+    var file = null;
+    try { file = new File([currentBlob], currentName, { type: currentType || "application/octet-stream" }); } catch(e){}
+    var payload = {};
+    if(file && navigator.canShare && navigator.canShare({ files:[file] })) payload.files = [file];
+    payload.title = lang === "es" ? "Grabación — ayuda legal" : "Recording — legal help";
+    payload.text = lang === "es"
+      ? "Grabación para mi abogado / contacto de confianza. Por favor guárdela de forma segura."
+      : "Recording for my lawyer / trusted contact. Please keep it safe.";
+    if(navigator.share){
+      navigator.share(payload).catch(function(){ /* user cancelled */ });
+    }
+  });
+
+  function pickFile(accept, kind, prefix, ext){
+    var input = document.createElement("input");
+    input.type = "file";
+    input.accept = accept;
+    input.setAttribute("capture", "environment");
+    input.addEventListener("change", function(){
+      var f = input.files && input.files[0];
+      if(f) showMedia(f, kind, prefix + Date.now() + ext);
+    });
+    input.click();
+  }
+  document.getElementById("photoBtn").addEventListener("click", function(){
+    pickFile("image/*", "image", "photo-", ".jpg");
+  });
+  document.getElementById("videoBtn").addEventListener("click", function(){
+    pickFile("video/*", "video", "video-", ".mp4");
+  });
+
+  /* ---------- in-page recording ---------- */
+  var liveBtn = document.getElementById("liveRecBtn");
+  var stopBtn = document.getElementById("liveStopBtn");
+  var liveWrap = document.getElementById("liveWrap");
+  var liveVideo = document.getElementById("liveVideo");
+  var recStatus = document.getElementById("recStatus");
+  var stream = null, recorder = null, chunks = [], recTimer = null, recSecs = 0;
+
+  function updateRecLabels(){
+    if(!stream){
+      recStatus.textContent = "";
+    }
+  }
+  function stopStream(){
+    if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
+    liveWrap.style.display = "none";
+    document.body.classList.remove("recording");
+    liveBtn.disabled = false; stopBtn.disabled = true;
+    if(recTimer){ clearInterval(recTimer); recTimer = null; }
+  }
+  if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder)){
+    liveBtn.disabled = true;
+    liveBtn.querySelector("small").textContent = lang === "es"
+      ? "No disponible en este navegador — usa «Grabar con la app de cámara»."
+      : "Not available in this browser — use “Record with camera app” instead.";
+  }
+  liveBtn.addEventListener("click", function(){
+    if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return;
+    navigator.mediaDevices.getUserMedia({ video:true, audio:true }).then(function(s){
+      stream = s;
+      liveVideo.srcObject = s;
+      liveWrap.style.display = "block";
+      chunks = [];
+      var mime = "";
+      var candidates = ["video/mp4","video/webm;codecs=vp9","video/webm"];
+      for(var i=0;i<candidates.length;i++){
+        if(window.MediaRecorder && MediaRecorder.isTypeSupported(candidates[i])){ mime = candidates[i]; break; }
+      }
+      recorder = mime ? new MediaRecorder(s, { mimeType: mime }) : new MediaRecorder(s);
+      recorder.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+      recorder.onstop = function(){
+        var type = recorder.mimeType || "video/webm";
+        var blob = new Blob(chunks, { type: type });
+        var ext = type.indexOf("mp4") >= 0 ? "mp4" : "webm";
+        stopStream();
+        if(blob.size) showMedia(blob, "video", "recording-" + Date.now() + "." + ext);
+      };
+      recorder.start(1000);
+      document.body.classList.add("recording");
+      liveBtn.disabled = true; stopBtn.disabled = false;
+      recSecs = 0;
+      recStatus.textContent = "0:00";
+      recTimer = setInterval(function(){
+        recSecs++;
+        recStatus.textContent = Math.floor(recSecs/60) + ":" + ("0" + (recSecs%60)).slice(-2);
+      }, 1000);
+      liveWrap.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    }).catch(function(){
+      recStatus.textContent = lang === "es"
+        ? "No se pudo acceder a la cámara. Usa los botones de foto o de la app de cámara."
+        : "Camera access was not granted. Use the photo or camera-app buttons instead.";
+      liveWrap.style.display = "block";
+    });
+  });
+  stopBtn.addEventListener("click", function(){
+    if(recorder && recorder.state !== "inactive") recorder.stop();
+    else stopStream();
+  });
+
+})();
+</script>
+<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v1 &middot; Dec 4, 2026</p></body>
+</html>

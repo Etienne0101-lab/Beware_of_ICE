@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ICE OUT — Call Congress / Llama al Congreso</title>
+<style>
+:root{
+  --bg:#ffffff; --ink:#0a1628; --ink2:#334155; --muted:#f1f5f9; --line:#cbd5e1;
+  --blue:#0b4ea2; --blue-dark:#083a7a; --blue-soft:#e8f0fe; --accent:#d92d20; --accent-ink:#ffffff;
+  --card:#ffffff; --hero-bg:#0a2a5e; --hero-ink:#ffffff; --hero-sub:#c7d7f5;
+  --ok-bg:#ecfdf5; --ok-line:#6ee7b7; --ok-ink:#065f46;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b1220; --ink:#f1f5f9; --ink2:#cbd5e1; --muted:#162032; --line:#334155;
+    --blue:#3b82f6; --blue-dark:#2563eb; --blue-soft:#172554; --card:#111c30;
+    --hero-bg:#071a3d; --hero-ink:#ffffff; --hero-sub:#a8c0ea;
+    --ok-bg:#052e22; --ok-line:#065f46; --ok-ink:#6ee7b7;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--blue)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 48px}
+
+/* language bar */
+.langbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;max-width:760px;margin:0 auto}
+.langbar .brand{font-weight:900;letter-spacing:.04em;font-size:15px}
+.lang-toggle{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang-toggle button{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:800;font-size:15px;min-height:44px;min-width:64px;padding:8px 16px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-ink);margin:0 -18px;padding:28px 18px 26px}
+.hero h1{font-size:clamp(38px,10.5vw,64px);line-height:.98;margin:0 0 10px;font-weight:950;letter-spacing:-.01em;text-transform:uppercase}
+.hero .es-line{font-size:clamp(17px,4.6vw,22px);font-weight:700;color:var(--hero-sub);margin:0 0 14px;text-transform:uppercase;letter-spacing:.02em}
+.hero p.lede{font-size:18px;margin:0 0 20px;max-width:56ch}
+.call-btn{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:950;font-size:clamp(22px,6vw,28px);padding:20px 16px;border-radius:14px;border:3px solid #fff3;min-height:72px;text-align:center;line-height:1.15}
+.call-btn:active{transform:translateY(1px)}
+.call-num{display:block;text-align:center;margin-top:12px;font-size:17px;color:var(--hero-ink)}
+.call-num a{color:#fff;font-weight:800}
+.hero .note{font-size:14.5px;color:var(--hero-sub);margin:12px 0 0;text-align:center}
+
+/* sections */
+section{padding:26px 0 4px}
+h2{font-size:26px;line-height:1.15;margin:0 0 12px;font-weight:900;letter-spacing:-.01em}
+h3{font-size:19px;margin:0 0 6px;font-weight:850}
+p{margin:0 0 12px;font-size:16.5px}
+.small{font-size:14.5px;color:var(--ink2)}
+ol.steps{margin:0;padding-left:22px}
+ol.steps li{margin-bottom:10px;font-size:16.5px}
+ol.steps strong{font-weight:850}
+
+/* zip */
+.zipbox{background:var(--blue-soft);border:2px solid var(--blue);border-radius:14px;padding:18px}
+.ziprow{display:flex;gap:10px;flex-wrap:wrap}
+.ziprow input{flex:1 1 160px;font:inherit;font-size:20px;font-weight:700;letter-spacing:.14em;padding:14px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);min-height:56px}
+.zipbtns{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media(min-width:560px){.zipbtns{grid-template-columns:1fr 1fr}}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:850;font-size:17px;padding:16px 14px;border-radius:10px;border:0;cursor:pointer;min-height:56px;text-align:center;font-family:inherit}
+.btn.secondary{background:var(--ink);color:var(--bg)}
+.btn:active{opacity:.9}
+.zip-msg{min-height:22px;font-size:14.5px;font-weight:700;margin:10px 0 0}
+.loc-btn{width:100%;font-size:19px}
+.loc-result{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:12px 16px;margin:12px 0 4px}
+.loc-line{margin:4px 0;font-size:16.5px}
+.rep-btn{width:100%;margin-top:12px;font-size:18px}
+.msg-box{width:100%;font:inherit;font-size:17px;line-height:1.55;padding:14px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);min-height:180px;resize:vertical;margin-top:10px}
+.msg-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media(min-width:560px){.msg-actions{grid-template-columns:1fr 1fr}}
+.msg-actions .btn{width:100%}
+
+/* script */
+.script-card{border:3px solid var(--ink);border-radius:14px;padding:20px;background:var(--card)}
+.script-card blockquote{margin:0 0 16px;font-size:19px;line-height:1.6;font-weight:600}
+.copy-btn{width:100%}
+.tips{background:var(--muted);border-radius:12px;padding:16px 18px;margin-top:16px}
+.tips ul{margin:6px 0 0;padding-left:20px}
+.tips li{margin-bottom:8px;font-size:16px}
+
+/* bills */
+.bill{border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:10px;padding:18px;margin-bottom:14px;background:var(--card)}
+.bill .tag{display:inline-block;background:var(--blue);color:#fff;font-weight:850;font-size:13px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;margin-bottom:8px;text-transform:uppercase}
+.bill p{font-size:16px}
+.bill p:last-child{margin-bottom:0}
+.demands{margin:8px 0 0;padding-left:20px}
+.demands li{margin-bottom:6px;font-size:16px}
+
+/* links */
+.linklist{display:grid;gap:10px}
+.linkrow{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card);text-decoration:none;color:var(--ink);min-height:56px}
+.linkrow:hover{border-color:var(--blue)}
+.linkrow .t{font-weight:850;font-size:17px;color:var(--blue)}
+.linkrow .d{font-size:15px;color:var(--ink2);margin-top:2px}
+.linkrow .arr{margin-left:auto;font-weight:900;color:var(--blue);font-size:20px;line-height:1.2}
+
+/* footer notes */
+.notice{border-radius:12px;padding:16px 18px;margin-bottom:14px;font-size:15.5px}
+.notice.privacy{background:var(--ok-bg);border:1.5px solid var(--ok-line);color:var(--ink)}
+.notice.privacy strong{color:var(--ok-ink)}
+.notice.plain{background:var(--muted);border:1.5px solid var(--line)}
+footer{border-top:2px solid var(--ink);margin-top:28px;padding-top:18px}
+footer p{font-size:14.5px;color:var(--ink2)}
+
+@media print{
+  .langbar,.copy-btn{display:none!important}
+  .hero{background:#fff;color:#000;border:3px solid #000}
+  .hero .es-line,.hero .note,.hero p.lede{color:#000}
+  .call-btn{background:#fff;color:#000;border:3px solid #000}
+  .call-num,.call-num a{color:#000}
+  body{color:#000;background:#fff}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+
+<div class="langbar">
+  <span class="brand">ICE OUT · CALL / LLAMA</span>
+  <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+    <button type="button" id="btn-en" aria-pressed="true">EN</button>
+    <button type="button" id="btn-es" aria-pressed="false">ES</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO: opens directly on the call -->
+  <header class="hero">
+    <h1 data-i18n="h1">ICE OUT. Scan to call Congress.</h1>
+    <p class="es-line" data-i18n="h1es">ICE FUERA. Escanea para llamar al Congreso.</p>
+    <p class="lede" data-i18n="lede">One call. About two minutes. An operator at the U.S. Capitol Switchboard will connect you to your Representative or Senator — just ask. A short script is below.</p>
+    <a class="call-btn" href="tel:+12022243121"><span aria-hidden="true">📞</span> <span data-i18n="callbtn">Call (202) 224-3121</span></a>
+    <span class="call-num"><span data-i18n="callnum">U.S. Capitol Switchboard:</span> <a href="tel:+12022243121">(202) 224-3121</a></span>
+    <p class="note" data-i18n="callnote">Free to call. If the line is busy, wait a moment and try again — or use the ZIP lookup below to reach your members directly.</p>
+  </header>
+
+  <!-- HOW IT WORKS -->
+  <section aria-labelledby="how-h">
+    <h2 id="how-h" data-i18n="how_h">How the call works</h2>
+    <ol class="steps">
+      <li><strong data-i18n="s1t">Tap the red button.</strong> <span data-i18n="s1">Your phone dials the Capitol Switchboard.</span></li>
+      <li><strong data-i18n="s2t">Ask for your member.</strong> <span data-i18n="s2">Say the name of your Representative or one of your Senators. Don't know them? Use the ZIP lookup below first. The operator connects you — no charge, no account.</span></li>
+      <li><strong data-i18n="s3t">Read the script.</strong> <span data-i18n="s3">It takes under a minute. If you reach voicemail, leave the same message — it still counts and is logged by the office.</span></li>
+      <li><strong data-i18n="s4t">Call all three.</strong> <span data-i18n="s4">Call back and ask for your other Senator, then your Representative. Three short calls carry more weight than one.</span></li>
+    </ol>
+  </section>
+
+  <!-- LOCATION + ZIP LOOKUP -->
+  <section aria-labelledby="zip-h">
+    <h2 id="zip-h" data-i18n="zip_h">Find your members — by location or ZIP</h2>
+    <p data-i18n="zip_p">Tap “Use my location” and this page finds your ZIP and area from your location, using OpenStreetMap. It then routes you to the official House finder, which shows your Representative's name, phone number, and your district. This page does not display your district number itself. Rather not share your location? Enter your ZIP instead — the House finder opens with it filled in.</p>
+    <div class="zipbox">
+      <button type="button" class="btn loc-btn" id="btn-loc"><span data-i18n="btn_loc">📍 Use my location</span></button>
+      <p class="zip-msg" id="loc-msg" role="status" aria-live="polite"></p>
+      <div class="loc-result" id="loc-result" hidden>
+        <p class="loc-line"><span data-i18n="loc_state">State:</span> <strong id="loc-state">—</strong></p>
+        <p class="loc-line"><span data-i18n="loc_area">Area:</span> <strong id="loc-area">—</strong></p>
+        <p class="loc-line"><span data-i18n="loc_zip">ZIP:</span> <strong id="loc-zip">—</strong></p>
+      </div>
+      <a class="btn rep-btn" id="btn-rep" href="https://ziplook.house.gov/htbin/findrep" target="_blank" rel="noopener"><span data-i18n="btn_rep">See my Representative — name &amp; phone (House finder) →</span></a>
+      <div class="ziprow" style="margin-top:18px">
+        <input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="ZIP — e.g. 10001" aria-label="ZIP code">
+      </div>
+      <div class="zipbtns">
+        <button type="button" class="btn" id="btn-house"><span data-i18n="btn_house">Look up by ZIP →</span></button>
+        <button type="button" class="btn secondary" id="btn-senate"><span data-i18n="btn_senate">Find my Senators →</span></button>
+      </div>
+      <p class="zip-msg" id="zip-msg" role="status" aria-live="polite"></p>
+      <p class="small" data-i18n="zip_note" style="margin:8px 0 0">Some ZIP codes cross district lines — the House finder may ask for your street address to pinpoint your district. That happens on house.gov, not on this page.</p>
+      <p class="small" style="margin:8px 0 0"><span data-i18n="five_p">Want numbers and scripts for all your officials in one place?</span> <a href="https://5calls.org" target="_blank" rel="noopener">5calls.org</a></p>
+    </div>
+  </section>
+
+  <!-- SCRIPT -->
+  <section aria-labelledby="script-h">
+    <h2 id="script-h" data-i18n="script_h">Your message — say it or send it</h2>
+    <p data-i18n="msg_intro">This message is ready to read on the call above. Fill in your name and your district where shown — the House finder above gives you your district. You can edit anything.</p>
+    <div class="script-card">
+      <label for="msg-text" data-i18n="msg_label" style="font-weight:850">Your message:</label>
+      <textarea id="msg-text" class="msg-box" rows="8"></textarea>
+      <div class="msg-actions">
+        <button type="button" class="btn" id="btn-copy"><span data-i18n="copy">Copy the message</span></button>
+        <a class="btn secondary" href="sms:50409?&amp;body=RESIST"><span data-i18n="resist">Send by text via Resistbot</span></a>
+      </div>
+      <p class="zip-msg" id="copy-msg" role="status" aria-live="polite"></p>
+      <p class="small" data-i18n="resist_how" style="margin:10px 0 0">How Resistbot works: the button opens your text messages to 50409 with the word RESIST ready to send. Resistbot asks for your address to find your members, then asks what you want to say — paste the message above and it delivers it as a letter to your Representative and Senators. Resistbot is a free nonprofit service, also at resist.bot.</p>
+      <p class="small" style="margin:8px 0 0"><a id="link-contact" href="https://ziplook.house.gov/htbin/findrep" target="_blank" rel="noopener"><span data-i18n="contact_link">Or send it through your Representative's official contact form — find it via the House finder →</span></a></p>
+    </div>
+    <div class="tips">
+      <h3 data-i18n="tips_h">If you're nervous — that's normal</h3>
+      <ul>
+        <li data-i18n="tip1">A staff member usually answers, not the member. They tally calls for and against — your call is counted either way.</li>
+        <li data-i18n="tip2">You can say your name and ZIP only. You don't need to debate or answer questions.</li>
+        <li data-i18n="tip3">Calls during business hours (Eastern) reach staff most often; voicemail works any time.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- THE BILLS, ACCURATELY -->
+  <section aria-labelledby="bills-h">
+    <h2 id="bills-h" data-i18n="bills_h">The two bills — what they actually do</h2>
+    <p class="small" data-i18n="bills_intro">These two bills are often confused with each other. They do different things:</p>
+
+    <article class="bill">
+      <span class="tag">H.R. 7284</span>
+      <h3 data-i18n="b1_t">The ICE OUT Act — accountability, not defunding</h3>
+      <p data-i18n="b1_p">Introduced by Rep. Goldman on January 30, 2026. It reforms qualified immunity for ICE and CBP officers under 42 U.S.C. § 1983, so people whose rights are violated by federal immigration officers can hold them accountable in court, the way other law-enforcement officers can be held accountable.</p>
+      <p><strong data-i18n="b1_note">It does NOT defund ICE.</strong> <span data-i18n="b1_note2">It changes the legal shield around officers, not ICE's budget.</span></p>
+    </article>
+
+    <article class="bill">
+      <span class="tag">H.R. 7190</span>
+      <h3 data-i18n="b2_t">The Melt ICE Act — ending immigration detention</h3>
+      <p data-i18n="b2_p">Introduced by Reps. Ramirez and Clark. It would end the Department of Homeland Security's authority and funding to detain immigrants, phase out ICE detention, and redirect that funding toward community-based support and services instead.</p>
+    </article>
+
+    <article class="bill">
+      <span class="tag" data-i18n="b3_tag">Campaign</span>
+      <h3 data-i18n="b3_t">End The ICE Age</h3>
+      <p data-i18n="b3_p">A campaign led by Detention Watch Network, the Immigrant Defense Project, the Immigrant Legal Resource Center (ILRC), Mijente, and NDLON. Its demands of Congress:</p>
+      <ul class="demands">
+        <li data-i18n="d1">Shut down ICE detention centers</li>
+        <li data-i18n="d2">Cut ICE funding</li>
+        <li data-i18n="d3">Oppose any DHS funding increase without real reforms</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- MORE WAYS -->
+  <section aria-labelledby="more-h">
+    <h2 id="more-h" data-i18n="more_h">More ways to press Congress</h2>
+    <div class="linklist">
+      <a class="linkrow" href="https://act.indivisible.org/sign/ice-out-for-good/" target="_blank" rel="noopener">
+        <span><span class="t" data-i18n="l1_t">Indivisible — ICE OUT For Good</span><span class="d" style="display:block" data-i18n="l1_d">Sign on and get Indivisible's call tools and updates.</span></span><span class="arr" aria-hidden="true">→</span>
+      </a>
+      <a class="linkrow" href="https://indivisible.org/ice-out-senate" target="_blank" rel="noopener">
+        <span><span class="t" data-i18n="l2_t">Indivisible — ICE OUT: Senate action page</span><span class="d" style="display:block" data-i18n="l2_d">Focused on the Senate fight over ICE and DHS funding.</span></span><span class="arr" aria-hidden="true">→</span>
+      </a>
+      <a class="linkrow" href="https://5calls.org" target="_blank" rel="noopener">
+        <span><span class="t" data-i18n="l3_t">5 Calls — 5calls.org</span><span class="d" style="display:block" data-i18n="l3_d">Enter your location, get your members' numbers and scripts for this and other issues.</span></span><span class="arr" aria-hidden="true">→</span>
+      </a>
+      <a class="linkrow" href="https://endtheiceage.com" target="_blank" rel="noopener">
+        <span><span class="t" data-i18n="l4_t">End The ICE Age — endtheiceage.com</span><span class="d" style="display:block" data-i18n="l4_d">The campaign site behind the demands in the script above.</span></span><span class="arr" aria-hidden="true">→</span>
+      </a>
+      <a class="linkrow" href="https://iceout.org" target="_blank" rel="noopener">
+        <span><span class="t" data-i18n="l5_t">iceout.org — People Over Papers reporting map</span><span class="d" style="display:block" data-i18n="l5_d">A community map for reporting and viewing ICE sightings. It is a reporting map, not a call tool — calling Congress is done from this page, above.</span></span><span class="arr" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- PRIVACY + VERIFIED + INDEPENDENCE -->
+  <section aria-labelledby="trust-h">
+    <h2 id="trust-h" data-i18n="trust_h">Privacy, verification &amp; who made this</h2>
+
+    <div class="notice privacy">
+      <p style="margin:0"><strong data-i18n="priv_t">Your privacy:</strong> <span data-i18n="priv_p">This is a static page. Nothing you type here — including your ZIP and your message — is saved or tracked by this page. If you tap “Use my location,” your coordinates go only to OpenStreetMap so the page can find your ZIP and area; the page itself stores nothing, and you can always use the ZIP box instead. The member finders open on house.gov and senate.gov. Tapping “Call” opens your own phone dialer; this page does not place the call and does not log it. No accounts, no cookies, no analytics.</span></p>
+    </div>
+
+    <div class="notice plain">
+      <p style="margin:0 0 8px"><strong data-i18n="ver_t">What we verified</strong></p>
+      <p style="margin:0" data-i18n="ver_p">Checked against primary sources in December 2026: the Capitol Switchboard number (202) 224-3121 as published by the U.S. Senate; the bill numbers, sponsors, and subjects of H.R. 7284 and H.R. 7190 on Congress.gov; the Indivisible ICE OUT For Good and Senate pages; OpenStreetMap Nominatim, used live above to find your ZIP and area from your location; the House ZIP finder at ziplook.house.gov, which shows your Representative's name, phone, and district; Resistbot's RESIST text service to 50409; and iceout.org, which is the People Over Papers reporting map — there is no iceout.org/call page, which is why this page routes calls through the Switchboard instead.</p>
+    </div>
+
+    <div class="notice plain">
+      <p style="margin:0"><strong data-i18n="ind_t">Independent page:</strong> <span data-i18n="ind_p">This is an independent routing page built to make calling Congress easier. It is not owned by, and is not affiliated with, the Immigrant Defense Project, Detention Watch Network, or Indivisible. Links go to those organizations' own public pages.</span></p>
+    </div>
+  </section>
+
+  <footer>
+    <p data-i18n="foot">Call during Eastern business hours for the best chance of reaching a staff member. If you can, call once for each bill conversation — and call again when a funding vote is scheduled. Every call is tallied.</p>
+  </footer>
+
+</div>
+
+<script>
+var I18N = {
+  es: {
+    h1: "ICE OUT. Escanea para llamar al Congreso.",
+    h1es: "ICE OUT. Scan to call Congress.",
+    lede: "Una llamada. Unos dos minutos. Un operador de la centralita del Capitolio (Capitol Switchboard) te conectará con tu representante o senador — solo tienes que pedirlo. Abajo tienes un guion corto.",
+    callbtn: "Llamar al (202) 224-3121",
+    callnum: "Centralita del Capitolio:",
+    callnote: "Llamada gratuita. Si la línea está ocupada, espera un momento e inténtalo de nuevo — o usa el buscador por código postal de abajo para llegar directamente a tus miembros.",
+    how_h: "Cómo funciona la llamada",
+    s1t: "Toca el botón rojo.", s1: "Tu teléfono marca la centralita del Capitolio.",
+    s2t: "Pide hablar con tu miembro.", s2: "Di el nombre de tu representante o de uno de tus senadores. ¿No los conoces? Usa primero el buscador por código postal de abajo. El operador te conecta — sin costo y sin cuenta.",
+    s3t: "Lee el guion.", s3: "Toma menos de un minuto. Si llegas al buzón de voz, deja el mismo mensaje — también cuenta y la oficina lo registra.",
+    s4t: "Llama a los tres.", s4: "Vuelve a llamar y pide hablar con tu otro senador, y luego con tu representante. Tres llamadas cortas pesan más que una.",
+    zip_h: "Encuentra a tus miembros — por ubicación o código postal",
+    zip_p: "Toca «Usar mi ubicación» y esta página encontrará tu código postal y tu zona a partir de tu ubicación, usando OpenStreetMap. Luego te dirigirá al buscador oficial de la Cámara, que muestra el nombre, el teléfono y el distrito de tu representante. Esta página no muestra el número de tu distrito. ¿Prefieres no compartir tu ubicación? Ingresa tu código postal — el buscador de la Cámara se abrirá con él ya ingresado.",
+    btn_loc: "📍 Usar mi ubicación",
+    loc_state: "Estado:",
+    loc_area: "Zona:",
+    loc_zip: "Código postal:",
+    btn_rep: "Ver a mi representante — nombre y teléfono (buscador de la Cámara) →",
+    five_p: "¿Quieres los números y guiones de todos tus funcionarios en un solo lugar?",
+    btn_house: "Buscar por código postal →",
+    btn_senate: "Buscar a mis senadores →",
+    zip_note: "Algunos códigos postales cruzan líneas de distrito — el buscador de la Cámara puede pedir tu dirección para ubicar tu distrito exacto. Eso sucede en house.gov, no en esta página.",
+    script_h: "Tu mensaje — léelo o envíalo",
+    msg_intro: "Este mensaje está listo para leerlo en la llamada de arriba. Escribe tu nombre y tu distrito donde se indica — el buscador de la Cámara de arriba te da tu distrito. Puedes editar lo que quieras.",
+    msg_label: "Tu mensaje:",
+    copy: "Copiar el mensaje",
+    resist: "Enviar por texto con Resistbot",
+    resist_how: "Cómo funciona Resistbot: el botón abre tus mensajes de texto al 50409 con la palabra RESIST lista para enviar. Resistbot te pedirá tu dirección para encontrar a tus miembros y luego te preguntará qué quieres decir — pega el mensaje de arriba y lo entregará como carta a tu representante y senadores. Resistbot es un servicio gratuito sin fines de lucro, también en resist.bot.",
+    contact_link: "O envíalo mediante el formulario de contacto oficial de tu representante — encuéntralo en el buscador de la Cámara →",
+    tips_h: "Si estás nervioso/a — es normal",
+    tip1: "Normalmente contesta un miembro del personal, no el congresista. Ellos cuentan las llamadas a favor y en contra — tu llamada cuenta de cualquier manera.",
+    tip2: "Puedes dar solo tu nombre y tu código postal. No necesitas debatir ni responder preguntas.",
+    tip3: "Las llamadas en horario laboral (hora del Este) llegan al personal con más frecuencia; el buzón de voz funciona a cualquier hora.",
+    bills_h: "Los dos proyectos de ley — qué hacen en realidad",
+    bills_intro: "Estos dos proyectos a menudo se confunden entre sí. Hacen cosas diferentes:",
+    b1_t: "Ley ICE OUT — rendición de cuentas, no desfinanciamiento",
+    b1_p: "Presentada por el Rep. Goldman el 30 de enero de 2026. Reforma la inmunidad calificada para los agentes de ICE y CBP bajo 42 U.S.C. § 1983, para que las personas cuyos derechos sean violados por agentes federales de inmigración puedan exigirles cuentas en los tribunales, igual que a otros agentes del orden.",
+    b1_note: "NO desfinancia a ICE.", b1_note2: "Cambia el escudo legal de los agentes, no el presupuesto de ICE.",
+    b2_t: "Ley Melt ICE — poner fin a la detención migratoria",
+    b2_p: "Presentada por las Reps. Ramirez y Clark. Pondría fin a la autoridad y la financiación del Departamento de Seguridad Nacional (DHS) para detener inmigrantes, eliminaría gradualmente la detención de ICE y redirigiría esos fondos a apoyos y servicios comunitarios.",
+    b3_tag: "Campaña", b3_t: "End The ICE Age",
+    b3_p: "Una campaña liderada por Detention Watch Network, Immigrant Defense Project, Immigrant Legal Resource Center (ILRC), Mijente y NDLON. Sus demandas al Congreso:",
+    d1: "Cerrar los centros de detención de ICE",
+    d2: "Recortar la financiación de ICE",
+    d3: "Oponerse a cualquier aumento de fondos para el DHS sin reformas reales",
+    more_h: "Más formas de presionar al Congreso",
+    l1_t: "Indivisible — ICE OUT For Good", l1_d: "Regístrate y recibe las herramientas de llamada y novedades de Indivisible.",
+    l2_t: "Indivisible — ICE OUT: página de acción en el Senado", l2_d: "Enfocada en la lucha en el Senado sobre ICE y la financiación del DHS.",
+    l3_t: "5 Calls — 5calls.org", l3_d: "Ingresa tu ubicación y obtén los números de tus miembros y guiones para este y otros temas.",
+    l4_t: "End The ICE Age — endtheiceage.com", l4_d: "El sitio de la campaña detrás de las demandas del guion de arriba.",
+    l5_t: "iceout.org — mapa de reportes de People Over Papers", l5_d: "Un mapa comunitario para reportar y ver avistamientos de ICE. Es un mapa de reportes, no una herramienta de llamadas — llamar al Congreso se hace desde esta página, arriba.",
+    trust_h: "Privacidad, verificación y quién hizo esto",
+    priv_t: "Tu privacidad:", priv_p: "Esta es una página estática. Nada de lo que escribas aquí — incluido tu código postal y tu mensaje — se guarda ni se rastrea en esta página. Si tocas «Usar mi ubicación», tus coordenadas van únicamente a OpenStreetMap para que la página encuentre tu código postal y tu zona; la página en sí no almacena nada, y siempre puedes usar el campo de código postal en su lugar. Los buscadores de miembros se abren en house.gov y senate.gov. Tocar «Llamar» abre el marcador de tu propio teléfono; esta página no realiza la llamada ni la registra. Sin cuentas, sin cookies, sin analíticas.",
+    ver_t: "Lo que verificamos",
+    ver_p: "Verificado contra fuentes primarias en diciembre de 2026: el número de la centralita del Capitolio (202) 224-3121 publicado por el Senado de EE. UU.; los números, patrocinadores y temas de los proyectos H.R. 7284 y H.R. 7190 en Congress.gov; las páginas ICE OUT For Good y del Senado de Indivisible; OpenStreetMap Nominatim, usado en vivo arriba para encontrar tu código postal y tu zona a partir de tu ubicación; el buscador por ZIP de la Cámara en ziplook.house.gov, que muestra el nombre, el teléfono y el distrito de tu representante; el servicio de texto RESIST de Resistbot al 50409; y iceout.org, que es el mapa de reportes de People Over Papers — no existe una página iceout.org/call, por lo que esta página dirige las llamadas a través de la centralita.",
+    ind_t: "Página independiente:", ind_p: "Esta es una página independiente de enrutamiento creada para facilitar las llamadas al Congreso. No es propiedad de, ni está afiliada a, Immigrant Defense Project, Detention Watch Network ni Indivisible. Los enlaces van a las páginas públicas de esas organizaciones.",
+    foot: "Llama en horario laboral del Este para tener más posibilidades de hablar con un miembro del personal. Si puedes, llama una vez por cada conversación sobre los proyectos — y vuelve a llamar cuando se programe una votación de financiación. Cada llamada se cuenta."
+  }
+};
+var enCache = {};
+document.querySelectorAll('[data-i18n]').forEach(function(el){ enCache[el.getAttribute('data-i18n')] = el.textContent; });
+var cur = 'en';
+function setLang(lang){
+  cur = lang;
+  document.documentElement.lang = (lang === 'es') ? 'es' : 'en';
+  document.getElementById('btn-en').setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+  document.getElementById('btn-es').setAttribute('aria-pressed', lang === 'es' ? 'true' : 'false');
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    el.textContent = (lang === 'es' && I18N.es[k]) ? I18N.es[k] : enCache[k];
+  });
+  document.getElementById('zip-msg').textContent = '';
+  document.getElementById('copy-msg').textContent = '';
+  document.getElementById('loc-msg').textContent = '';
+  if(found){ renderResult(); }
+  refreshMessage();
+}
+document.getElementById('btn-en').addEventListener('click', function(){ setLang('en'); });
+document.getElementById('btn-es').addEventListener('click', function(){ setLang('es'); });
+
+function T(en, es){ return (cur === 'es') ? es : en; }
+function validZip(){
+  var v = document.getElementById('zip').value.trim();
+  return /^\d{5}$/.test(v);
+}
+function zipFeedback(ok){
+  var m = document.getElementById('zip-msg');
+  if(ok){ m.textContent = T('✓ Opening the official site in a new tab…', '✓ Abriendo el sitio oficial en una pestaña nueva…'); }
+  else { m.textContent = T('Enter a valid 5-digit ZIP first.', 'Ingresa primero un código postal válido de 5 dígitos.'); }
+  return ok;
+}
+
+/* ---- location lookup: OpenStreetMap Nominatim only (ZIP + area) ---- */
+var found = null; /* {stateName, area, zip} */
+var msgDirty = false;
+document.getElementById('msg-text').addEventListener('input', function(){ msgDirty = true; });
+
+function buildMessage(){
+  if(cur === 'es'){
+    return 'Hola, mi nombre es [Su nombre] y soy constituyente de [Su distrito]. Le pido que apoye la Ley Melt ICE, H.R. 7190, que pondría fin a la autoridad y la financiación del DHS para detener inmigrantes y eliminaría gradualmente la detención de ICE, y la Ley ICE OUT, H.R. 7284, que reforma la inmunidad calificada de los agentes de ICE y CBP para que puedan responder ante los tribunales. También le pido que apoye las demandas de End The ICE Age: cerrar los centros de detención de ICE, recortar la financiación de ICE y oponerse a cualquier aumento de fondos para el DHS sin reformas reales. Gracias.';
+  }
+  return "Hello, my name is [Your name] and I'm a constituent from [Your district]. I'm asking you to support the Melt ICE Act, H.R. 7190, which would end the Department of Homeland Security's authority and funding to detain immigrants and phase out ICE detention, and the ICE OUT Act, H.R. 7284, which reforms qualified immunity for ICE and CBP officers so they can be held accountable in court. Please also support the End The ICE Age demands: shut down ICE detention centers, cut ICE funding, and oppose any DHS funding increase without real reforms. Thank you.";
+}
+function refreshMessage(){
+  if(msgDirty) return;
+  document.getElementById('msg-text').value = buildMessage();
+}
+function renderResult(){
+  if(!found) return;
+  document.getElementById('loc-result').hidden = false;
+  document.getElementById('loc-state').textContent = found.stateName || '—';
+  document.getElementById('loc-area').textContent = found.area || '—';
+  document.getElementById('loc-zip').textContent = found.zip || '—';
+  if(found.zip){
+    var u = 'https://ziplook.house.gov/htbin/findrep?ZIP=' + encodeURIComponent(found.zip);
+    document.getElementById('btn-rep').setAttribute('href', u);
+    document.getElementById('link-contact').setAttribute('href', u);
+  }
+}
+function areaFrom(a){
+  if(!a) return '';
+  return a.city || a.town || a.village || a.neighbourhood || a.suburb || a.county || '';
+}
+document.getElementById('btn-loc').addEventListener('click', function(){
+  var m = document.getElementById('loc-msg');
+  if(!navigator.geolocation){ m.textContent = T('This browser cannot share location. Use the ZIP box below instead.', 'Este navegador no puede compartir la ubicación. Usa el campo de código postal de abajo.'); return; }
+  m.textContent = T('Finding your location…', 'Buscando tu ubicación…');
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var lat = pos.coords.latitude, lon = pos.coords.longitude;
+    fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lon + '&zoom=18&addressdetails=1')
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        var a = (j && j.address) || {};
+        var zip = (a.postcode || '').replace(/\D/g, '').slice(0, 5);
+        if(zip){ document.getElementById('zip').value = zip; }
+        found = { stateName: a.state || '', area: areaFrom(a), zip: zip };
+        renderResult();
+        m.textContent = T('✓ Found your ZIP and area — tap the House finder button and it opens with your ZIP filled in, showing your Representative’s name, phone, and district.', '✓ Encontramos tu código postal y tu zona — toca el botón del buscador de la Cámara y se abrirá con tu código postal, mostrando el nombre, el teléfono y el distrito de tu representante.');
+      })
+      .catch(function(){ m.textContent = T('Location found, but the address lookup failed. Enter your ZIP below instead.', 'Se encontró la ubicación, pero falló la búsqueda de dirección. Ingresa tu código postal abajo.'); });
+  }, function(){
+    m.textContent = T('Location was not shared. No problem — enter your ZIP below and tap “Look up by ZIP.”', 'No se compartió la ubicación. No hay problema — ingresa tu código postal abajo y toca «Buscar por código postal».');
+  }, { timeout: 15000, maximumAge: 600000 });
+});
+function lookupFromZip(zip){
+  fetch('https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=1&countrycodes=us&postalcode=' + encodeURIComponent(zip))
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(!j || !j.length) return;
+      var a = j[0].address || {};
+      found = { stateName: a.state || '', area: areaFrom(a), zip: zip };
+      renderResult();
+    })
+    .catch(function(){});
+}
+document.getElementById('btn-house').addEventListener('click', function(){
+  if(!zipFeedback(validZip())) return;
+  var zip = document.getElementById('zip').value.trim();
+  window.open('https://ziplook.house.gov/htbin/findrep?ZIP=' + encodeURIComponent(zip), '_blank', 'noopener');
+  lookupFromZip(zip);
+});
+document.getElementById('btn-senate').addEventListener('click', function(){
+  if(!zipFeedback(validZip())) return;
+  window.open('https://www.senate.gov/senators/senators-contact.htm', '_blank', 'noopener');
+});
+document.getElementById('btn-copy').addEventListener('click', function(){
+  var t = document.getElementById('msg-text').value.trim();
+  var m = document.getElementById('copy-msg');
+  function done(){ m.textContent = T('✓ Message copied.', '✓ Mensaje copiado.'); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, function(){ m.textContent = t; }); }
+  else { m.textContent = t; }
+});
+refreshMessage();
+</script>
+<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v1 &middot; Dec 4, 2026</p></body>
+</html>

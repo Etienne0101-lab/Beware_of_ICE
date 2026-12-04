@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>StopICE Report — See ICE? Alert Your Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --surface2:#f4f1ec; --ink:#111111; --muted:#3f3f3f; --line:#111111;
+  --red:#c8102e; --red-dark:#9e0c24; --red-ink:#ffffff; --amber-bg:#fff3cd; --amber-ink:#3d2e00; --amber-line:#8a6d00;
+  --green:#0f5132; --focus:#005fcc; --input-bg:#ffffff; --chip:#111111; --chip-ink:#ffffff;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f0f0f; --surface:#171717; --surface2:#1e1e1e; --ink:#f5f5f2; --muted:#d6d6d0; --line:#f5f5f2; --red:#e63950; --red-dark:#e63950; --amber-bg:#2b2100; --amber-ink:#ffe58a; --amber-line:#ffe58a; --input-bg:#1c1c1c; --chip:#f5f5f2; --chip-ink:#111111; --focus:#66aaff; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
+button, [role="button"], select, input, textarea, a.btn{min-height:48px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* Safety banner */
+.safety{background:#111;color:#fff;border-bottom:6px solid var(--red);padding:14px 16px}
+.safety-inner{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:flex-start}
+.safety-icon{flex:0 0 36px;width:36px;height:36px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px;border-radius:50%;line-height:1}
+.safety p{margin:0;font-weight:700;font-size:15.5px;line-height:1.4}
+.safety p + p{margin-top:4px;font-weight:600;opacity:.92}
+@media(prefers-color-scheme:dark){.safety{background:#000;border-bottom-color:var(--red)}}
+
+/* Top bar */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 0 6px;gap:12px}
+.kicker{font-family:"Archivo Narrow",Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-weight:700;font-size:13px}
+.kicker span{color:var(--red)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang button{border:0;background:transparent;color:var(--ink);font-weight:800;padding:10px 18px;min-height:44px;cursor:pointer;font-size:15px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media(prefers-color-scheme:dark){.lang button[aria-pressed="true"]{background:#f5f5f2;color:#111}}
+
+/* Headline */
+h1{font-size:clamp(38px,9.5vw,62px);line-height:.92;letter-spacing:-.02em;font-weight:900;text-transform:uppercase;margin:10px 0 10px}
+h1 em{font-style:normal;color:var(--red)}
+.lede{font-size:19px;font-weight:600;line-height:1.35;margin:0 0 6px}
+.sub{color:var(--muted);font-size:16px;margin:0 0 18px}
+
+/* Quick actions */
+.quick{display:grid;gap:12px;margin:18px 0 8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;text-decoration:none;font-weight:800;font-size:18px;padding:16px 18px;border-radius:var(--radius);border:2px solid var(--ink);cursor:pointer;width:100%;line-height:1.15}
+.btn-primary{background:var(--red);border-color:var(--red);color:#fff;font-size:20px;padding:20px 18px;box-shadow:4px 4px 0 var(--ink)}
+.btn-primary:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn-secondary{background:var(--surface);color:var(--ink)}
+.btn-dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn small{display:block;font-weight:600;font-size:13.5px;opacity:.9;margin-top:2px}
+.btn-text{flex:1}
+.phone-num{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:4px 0}
+.or::before,.or::after{content:"";height:2px;background:var(--line);opacity:.18;flex:1}
+
+/* Sections */
+section{margin-top:28px}
+.section-head{display:flex;align-items:baseline;gap:10px;border-top:3px solid var(--ink);padding-top:16px;margin-bottom:12px}
+.step{flex:0 0 auto;background:var(--red);color:#fff;font-weight:900;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px;align-self:center}
+h2{font-size:26px;line-height:1.05;margin:0;font-weight:900;letter-spacing:-.01em;text-transform:uppercase}
+h3{font-size:17px;margin:18px 0 8px;font-weight:800}
+p{margin:0 0 10px}
+.help{color:var(--muted);font-size:15px}
+.card{background:var(--surface2);border:2px solid var(--ink);border-radius:var(--radius);padding:16px}
+label{font-weight:800;display:block;margin:16px 0 6px;font-size:15px}
+label:first-child{margin-top:0}
+input[type="text"],input[type="tel"],select,textarea{width:100%;background:var(--input-bg);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:13px 14px;font:inherit;font-size:16px}
+textarea{min-height:120px;resize:vertical}
+select{appearance:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row > *{flex:1}
+.geo-btn{background:var(--surface);border:2px solid var(--ink);border-radius:10px;font-weight:800;padding:12px 14px;cursor:pointer;min-height:52px;width:100%}
+.geo-status{font-size:14px;color:var(--muted);margin-top:6px;min-height:20px}
+
+/* SALUTE */
+.salute{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+@media(max-width:520px){.salute{grid-template-columns:1fr}}
+.salute div{background:var(--surface);border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px}
+.salute b{display:block;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.salute span{font-size:14px;color:var(--muted)}
+.example{background:var(--surface);border-left:5px solid var(--red);padding:10px 12px;font-size:15px;margin:10px 0}
+
+/* Warning */
+.flag{display:none;background:var(--amber-bg);color:var(--amber-ink);border:2px solid var(--amber-line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:15px}
+.flag.show{display:block}
+.flag strong{display:block;margin-bottom:4px}
+.flag ul{margin:6px 0 0 18px;padding:0}
+
+/* Output */
+.output{display:none;margin-top:16px}
+.output.show{display:block}
+.output pre{white-space:pre-wrap;word-break:break-word;background:#111;color:#fff;padding:14px;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;line-height:1.5;margin:0 0 12px}
+.copied{font-weight:700;color:var(--green);min-height:22px;font-size:15px}
+@media(prefers-color-scheme:dark){.copied{color:#7be2a8}}
+
+/* Auto-report panel */
+.auto-panel{border:3px solid var(--ink);border-radius:var(--radius);padding:16px;background:var(--surface2);margin:18px 0 4px}
+.auto-status{font-weight:700;font-size:16px;margin-bottom:12px}
+.btn-auto{background:var(--red);border-color:var(--red);color:#fff;font-size:22px;padding:22px 18px;box-shadow:4px 4px 0 var(--ink);text-transform:uppercase}
+.btn-auto:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+button[disabled]{opacity:.45;cursor:not-allowed}
+
+/* Photo */
+.photo-preview{display:none;max-width:100%;border-radius:10px;border:2px solid var(--ink);margin:10px 0}
+.photo-preview.show{display:block}
+.checkline{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-weight:700;font-size:15px;cursor:pointer}
+.checkline input{width:26px;height:26px;min-height:0;flex:0 0 auto;margin:2px 0 0;accent-color:var(--red)}
+.warnbox{background:var(--amber-bg);color:var(--amber-ink);border:2px solid var(--amber-line);border-radius:10px;padding:12px 14px;font-size:15px;margin:12px 0}
+
+/* JOIN */
+.join-row{display:flex;flex-direction:column;gap:10px}
+.join-row input{width:100%;min-height:52px;font-size:18px;letter-spacing:.06em}
+.join-row a{width:100%;white-space:normal}
+
+/* Notes */
+.note{border-top:2px solid var(--ink);padding-top:16px;margin-top:28px;font-size:15px}
+.note h2{font-size:19px;text-transform:none;letter-spacing:0}
+.note ul{margin:8px 0 0 18px;padding:0}
+.note li{margin-bottom:6px}
+.privacy{background:#111;color:#fff;border-radius:var(--radius);padding:16px;margin-top:20px}
+.privacy strong{color:#fff}
+.privacy p{margin:0;color:#e8e8e8;font-size:15px}
+@media(prefers-color-scheme:dark){.privacy{background:#1e1e1e;border:1.5px solid #444}}
+footer{margin-top:24px;padding-top:16px;border-top:1px solid #ccc;font-size:13.5px;color:var(--muted)}
+footer a{text-decoration:underline;text-underline-offset:3px}
+
+@media print{
+  .lang,.geo-btn{display:none!important}
+  body{background:#fff;color:#000}
+  .btn-primary{box-shadow:none}
+  .wrap{max-width:100%}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<div class="safety" role="alert">
+  <div class="safety-inner">
+    <div class="safety-icon" aria-hidden="true">!</div>
+    <div>
+      <p data-i18n="safety1">Do not approach, follow, or interfere. Report from a safe distance.</p>
+      <p data-i18n="safety2">Do not include names, faces, or exact apartment numbers.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker"><span>●</span> <span data-i18n="kicker">Track A — Report Only</span></div>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button type="button" id="btnEn" aria-pressed="true">EN</button>
+      <button type="button" id="btnEs" aria-pressed="false">ES</button>
+    </div>
+  </div>
+
+  <header>
+    <h1 data-i18n-html="headline">SEE ICE?<br><em>SCAN TO ALERT</em><br>YOUR COMMUNITY.</h1>
+    <p class="lede" data-i18n="lede">No app. No name. Just location and time.</p>
+    <p class="sub" data-i18n="sub">Text a report to StopICE's anonymous alert network, or build your report below and send it from your own phone. About 30 seconds.</p>
+  </header>
+
+  <!-- AUTO-REPORT -->
+  <div class="auto-panel">
+    <div class="auto-status" id="autoStatus" aria-live="polite" data-i18n="autoLocating">Finding your location…</div>
+    <a class="btn btn-auto" id="autoSendBtn" href="sms:8773222299?&amp;body=REPORT"><span data-i18n="autoSend">✉️ SEND REPORT TEXT</span></a>
+    <p class="help" style="margin-top:12px" data-i18n="autoNote">A web page cannot send a text by itself — you always tap Send in your own Messages app. Fastest path: scan → allow location → tap Send. Your location fills in the report below; add what you saw, then send.</p>
+  </div>
+
+  <!-- QUICK ACTIONS -->
+  <div class="quick" aria-label="Quick actions">
+    <a class="btn btn-primary" href="sms:8773222299?&amp;body=REPORT">
+      <span class="btn-text"><span data-i18n="ctaText">📱 TEXT “REPORT” NOW</span><small><span data-i18n="ctaTextSub">Opens your Messages app to</span> <span class="phone-num">877-322-2299</span></small></span>
+    </a>
+    <div class="or"><span data-i18n="or">or</span></div>
+    <a class="btn btn-secondary" href="https://www.stopice.net/" target="_blank" rel="noopener">
+      <span class="btn-text"><span data-i18n="ctaWeb">OPEN STOPICE.NET — SEND ALERT FORM ↗</span><small data-i18n="ctaWebSub">Use the web form on stopice.net</small></span>
+    </a>
+  </div>
+  <p class="help" data-i18n="quickHelp">StopICE is text-first. The fastest report is a text — no account, no email, no app to install.</p>
+
+  <!-- COMPOSER -->
+  <section aria-labelledby="composerTitle">
+    <div class="section-head"><span class="step" aria-hidden="true">1</span><h2 id="composerTitle" data-i18n="composerTitle">Build your report</h2></div>
+    <p class="help" data-i18n="composerHelp">Fill in what you can safely see. This page does not submit anything — it prepares a text on your phone for you to send.</p>
+
+    <div class="card">
+      <label for="type" data-i18n="labelType">Type of activity</label>
+      <select id="type">
+        <option value="sighting" data-i18n="optSighting">Sighting — ICE vehicles or agents seen</option>
+        <option value="confirmed" data-i18n="optConfirmed">Confirmed enforcement — arrests / operation underway</option>
+        <option value="unconfirmed" data-i18n="optUnconfirmed">Unconfirmed report — heard from someone else</option>
+        <option value="past" data-i18n="optPast">Past incident — already happened</option>
+      </select>
+
+      <label for="location" data-i18n="labelLocation">Location — ZIP or cross streets</label>
+      <input type="text" id="location" inputmode="text" autocomplete="off" data-i18n-ph="phLocation" placeholder="e.g. 11215 or 5th Ave &amp; 9th St, Brooklyn">
+      <div style="margin-top:10px">
+        <button type="button" class="geo-btn" id="geoBtn">📍 <span data-i18n="geoBtn">Use my current location (optional)</span></button>
+        <div class="geo-status" id="geoStatus" aria-live="polite"></div>
+      </div>
+
+      <label for="desc" data-i18n="labelDesc">What are you seeing?</label>
+      <textarea id="desc" data-i18n-ph="phDesc" placeholder="Example: 3 unmarked vans, agents in vests near the intersection. No names or apartment numbers."></textarea>
+
+      <h3 data-i18n="saluteTitle">Use SALUTE — what helps most</h3>
+      <div class="salute">
+        <div><b>S — <span data-i18n="s1t">Size</span></b><span data-i18n="s1">How many agents / vehicles?</span></div>
+        <div><b>A — <span data-i18n="s2t">Activity</span></b><span data-i18n="s2">What are they doing?</span></div>
+        <div><b>L — <span data-i18n="s3t">Location</span></b><span data-i18n="s3">Cross streets, direction headed</span></div>
+        <div><b>U — <span data-i18n="s4t">Uniform</span></b><span data-i18n="s4">Vests, badges, markings?</span></div>
+        <div><b>T — <span data-i18n="s5t">Time</span></b><span data-i18n="s5">When did you see it?</span></div>
+        <div><b>E — <span data-i18n="s6t">Equipment</span></b><span data-i18n="s6">Vehicles, gear you can see</span></div>
+      </div>
+      <div class="example"><strong data-i18n="exampleLabel">Good example:</strong> <span data-i18n="exampleText">“2 white SUVs, 4 agents in ICE vests, at Roosevelt Ave &amp; 82nd St, Queens, 11:05 am, heading east.”</span></div>
+
+      <div class="flag" id="flagBox" role="alert">
+        <strong data-i18n="flagTitle">⚠ Check before you send — this can identify someone:</strong>
+        <ul id="flagList"></ul>
+        <span data-i18n="flagHelp">Remove it and use cross streets or a nearby landmark instead.</span>
+      </div>
+
+      <div class="row" style="margin-top:16px">
+        <button type="button" class="btn btn-dark" id="composeBtn" style="flex:1.4"><span data-i18n="composeBtn">Compose report →</span></button>
+      </div>
+
+      <div class="output" id="output">
+        <h3 data-i18n="outputTitle">Your report — ready to send</h3>
+        <pre id="outputText"></pre>
+        <div class="row">
+          <a class="btn btn-primary" id="smsLink" href="sms:8773222299" style="box-shadow:none"><span data-i18n="sendSms">Text this report to 877-322-2299</span></a>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button type="button" class="btn btn-secondary" id="copyBtn"><span data-i18n="copyBtn">Copy report to paste at stopice.net</span></button>
+        </div>
+        <div class="copied" id="copiedMsg" aria-live="polite"></div>
+        <p class="help" data-i18n="outputHelp">Tapping “Text this report” opens your own Messages app with the text filled in. You press send there — nothing is sent by this page.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section aria-labelledby="joinTitle">
+    <div class="section-head"><span class="step" aria-hidden="true">2</span><h2 id="joinTitle" data-i18n="joinTitle">Get alerts near you</h2></div>
+    <p data-i18n="joinText">Want verified alerts for your area? Text JOIN + your ZIP to the same number. StopICE sends local alerts to subscribers.</p>
+    <div class="card">
+      <label for="joinZip" data-i18n="labelZip">Your ZIP code</label>
+      <div class="join-row">
+        <input type="tel" id="joinZip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 11215">
+        <a class="btn btn-dark" id="joinLink" href="sms:8773222299?&amp;body=JOIN"><span data-i18n="joinBtn">Text JOIN + ZIP</span></a>
+      </div>
+      <p class="help" style="margin-top:10px" data-i18n="joinHelp">This also opens your Messages app — you can review the text before sending. Standard messaging rates may apply.</p>
+    </div>
+  </section>
+
+  <!-- ICEOUT.ORG MAP HANDOFF + PHOTO -->
+  <section aria-labelledby="mapTitle">
+    <div class="section-head"><span class="step" aria-hidden="true">3</span><h2 id="mapTitle" data-i18n="mapTitle">Send this to the iceout.org map</h2></div>
+    <p data-i18n="mapText">iceout.org is the People Over Papers community map of ICE activity. This button copies your report (built above) and opens the map, where you paste it into the official report form and drop the map's own “My location” pin.</p>
+    <div class="card">
+      <button type="button" class="btn btn-dark" id="mapBtn"><span data-i18n="mapBtn">Copy report &amp; open iceout.org ↗</span></button>
+      <div class="copied" id="mapMsg" aria-live="polite"></div>
+      <p class="help" data-i18n="mapNote">Honest limit: there is no public submission API for iceout.org, so this page prepares and hands off your report — it does not submit it directly. You finish the form on iceout.org. The map rounds locations to about 1 km and moderates every report before publishing it.</p>
+
+      <h3 data-i18n="photoTitle">Add a photo for the map (optional)</h3>
+      <div class="warnbox"><strong data-i18n="photoWarnTitle">Never send a photo with people in it to the map.</strong> <span data-i18n="photoWarn">The map's own rule: no faces, no names, no license plates, no exact addresses. Vehicles and the scene only — and only if you can take it from a safe distance.</span></div>
+      <label for="photoInput" data-i18n="photoLabel">Take or choose a photo</label>
+      <input type="file" id="photoInput" accept="image/*" capture="environment">
+      <img class="photo-preview" id="photoPreview" alt="">
+      <div class="geo-status" id="photoStatus" aria-live="polite"></div>
+      <label class="checkline"><input type="checkbox" id="photoConfirm"><span data-i18n="photoConfirm">I confirm this photo shows NO faces, names, license plates, or exact addresses.</span></label>
+      <div class="row">
+        <button type="button" class="btn btn-secondary" id="photoShareBtn" disabled><span data-i18n="photoShare">Share cleaned photo…</span></button>
+        <a class="btn btn-secondary" id="photoDlBtn" href="#" download="report-photo.jpg" style="display:none"><span data-i18n="photoDownload">Download cleaned photo</span></a>
+      </div>
+      <p class="help" style="margin-top:10px" data-i18n="photoHelp">The photo never leaves your device from this page. Before sharing, this page re-encodes it in your browser to strip embedded location (EXIF) data. Then share it or download it, and attach it yourself in the iceout.org report form.</p>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <div class="privacy">
+    <p><strong data-i18n="privacyTitle">Private by design:</strong> <span data-i18n="privacyText">This is a static page. Nothing you type here is saved, stored, or sent by this page. No tracking, no cookies, no account. Your report is only sent when you press send in your own Messages app, or paste it yourself at stopice.net.</span></p>
+  </div>
+
+  <!-- VERIFIED -->
+  <div class="note">
+    <h2 data-i18n="verifiedTitle">What we verified</h2>
+    <ul>
+      <li data-i18n="v1">StopICE.net is live, and its alert system is text-first: text REPORT to 877-322-2299 to report, JOIN + ZIP to subscribe.</li>
+      <li data-i18n="v2">There is no separate stopice.net/report page — reports go by text or through the SEND ALERT form on stopice.net itself, so this page links there.</li>
+      <li data-i18n="v3">Activity types above mirror StopICE's own categories: confirmed enforcement, sighting, unconfirmed report, and past incident.</li>
+    </ul>
+    <p style="margin-top:14px"><strong data-i18n="indepTitle">Independent page:</strong> <span data-i18n="indepText">This is an independent routing page built to make StopICE easier to reach from a QR code. It is not owned by, operated by, or affiliated with StopICE. If anything here conflicts with stopice.net, follow stopice.net.</span></p>
+  </div>
+
+  <footer>
+    <span data-i18n="footer">In an emergency, call 911. This page is for community alerts only and is not legal advice.</span><br>
+    <a href="https://www.stopice.net/" target="_blank" rel="noopener">stopice.net</a> · <span class="phone-num">877-322-2299</span>
+  </footer>
+</div>
+
+<script>
+var I18N = {
+en:{
+  safety1:"Do not approach, follow, or interfere. Report from a safe distance.",
+  safety2:"Do not include names, faces, or exact apartment numbers.",
+  kicker:"Track A — Report Only",
+  headline:"SEE ICE?<br><em>SCAN TO ALERT</em><br>YOUR COMMUNITY.",
+  lede:"No app. No name. Just location and time.",
+  sub:"Text a report to StopICE's anonymous alert network, or build your report below and send it from your own phone. About 30 seconds.",
+  ctaText:"📱 TEXT \u201CREPORT\u201D NOW", ctaTextSub:"Opens your Messages app to",
+  ctaWeb:"OPEN STOPICE.NET — SEND ALERT FORM ↗", ctaWebSub:"Use the web form on stopice.net",
+  or:"or", quickHelp:"StopICE is text-first. The fastest report is a text — no account, no email, no app to install.",
+  composerTitle:"Build your report", composerHelp:"Fill in what you can safely see. This page does not submit anything — it prepares a text on your phone for you to send.",
+  labelType:"Type of activity", optSighting:"Sighting — ICE vehicles or agents seen", optConfirmed:"Confirmed enforcement — arrests / operation underway", optUnconfirmed:"Unconfirmed report — heard from someone else", optPast:"Past incident — already happened",
+  labelLocation:"Location — ZIP or cross streets", phLocation:"e.g. 11215 or 5th Ave & 9th St, Brooklyn",
+  geoBtn:"Use my current location (optional)",
+  labelDesc:"What are you seeing?", phDesc:"Example: 3 unmarked vans, agents in vests near the intersection. No names or apartment numbers.",
+  saluteTitle:"Use SALUTE — what helps most", s1t:"Size", s1:"How many agents / vehicles?", s2t:"Activity", s2:"What are they doing?", s3t:"Location", s3:"Cross streets, direction headed", s4t:"Uniform", s4:"Vests, badges, markings?", s5t:"Time", s5:"When did you see it?", s6t:"Equipment", s6:"Vehicles, gear you can see",
+  exampleLabel:"Good example:", exampleText:"\u201C2 white SUVs, 4 agents in ICE vests, at Roosevelt Ave & 82nd St, Queens, 11:05 am, heading east.\u201D",
+  flagTitle:"⚠ Check before you send — this can identify someone:", flagHelp:"Remove it and use cross streets or a nearby landmark instead.",
+  composeBtn:"Compose report →", outputTitle:"Your report — ready to send", sendSms:"Text this report to 877-322-2299", copyBtn:"Copy report to paste at stopice.net", outputHelp:"Tapping \u201CText this report\u201D opens your own Messages app with the text filled in. You press send there — nothing is sent by this page.",
+  joinTitle:"Get alerts near you", joinText:"Want verified alerts for your area? Text JOIN + your ZIP to the same number. StopICE sends local alerts to subscribers.", labelZip:"Your ZIP code", joinBtn:"Text JOIN + ZIP", joinHelp:"This also opens your Messages app — you can review the text before sending. Standard messaging rates may apply.",
+  privacyTitle:"Private by design:", privacyText:"This is a static page. Nothing you type here is saved, stored, or sent by this page. No tracking, no cookies, no account. Your report is only sent when you press send in your own Messages app, or paste it yourself at stopice.net.",
+  verifiedTitle:"What we verified", v1:"StopICE.net is live, and its alert system is text-first: text REPORT to 877-322-2299 to report, JOIN + ZIP to subscribe.", v2:"There is no separate stopice.net/report page — reports go by text or through the SEND ALERT form on stopice.net itself, so this page links there.", v3:"Activity types above mirror StopICE's own categories: confirmed enforcement, sighting, unconfirmed report, and past incident.",
+  indepTitle:"Independent page:", indepText:"This is an independent routing page built to make StopICE easier to reach from a QR code. It is not owned by, operated by, or affiliated with StopICE. If anything here conflicts with stopice.net, follow stopice.net.",
+  footer:"In an emergency, call 911. This page is for community alerts only and is not legal advice.",
+  autoLocating:"Finding your location…", autoFound:"Location found:", autoDenied:"Location not shared — type a ZIP or cross streets below instead. Nothing is sent until you tap Send in Messages.", autoNo:"Location is not available on this device — type a ZIP or cross streets below instead.", autoSend:"✉️ SEND REPORT TEXT", autoNote:"A web page cannot send a text by itself — you always tap Send in your own Messages app. Fastest path: scan → allow location → tap Send. Your location fills in the report below; add what you saw, then send.",
+  mapTitle:"Send this to the iceout.org map", mapText:"iceout.org is the People Over Papers community map of ICE activity. This button copies your report (built above) and opens the map, where you paste it into the official report form and drop the map's own \u201CMy location\u201D pin.", mapBtn:"Copy report & open iceout.org ↗", mapNote:"Honest limit: there is no public submission API for iceout.org, so this page prepares and hands off your report — it does not submit it directly. You finish the form on iceout.org. The map rounds locations to about 1 km and moderates every report before publishing it.", mapCopied:"✓ Report copied. Paste it into the report form on iceout.org.", mapCopyFail:"Copy didn't work — compose the report above and copy it, then paste it on iceout.org.",
+  photoTitle:"Add a photo for the map (optional)", photoWarnTitle:"Never send a photo with people in it to the map.", photoWarn:"The map's own rule: no faces, no names, no license plates, no exact addresses. Vehicles and the scene only — and only if you can take it from a safe distance.", photoLabel:"Take or choose a photo", photoConfirm:"I confirm this photo shows NO faces, names, license plates, or exact addresses.", photoShare:"Share cleaned photo…", photoDownload:"Download cleaned photo", photoHelp:"The photo never leaves your device from this page. Before sharing, this page re-encodes it in your browser to strip embedded location (EXIF) data. Then share it or download it, and attach it yourself in the iceout.org report form.", photoStripped:"Photo cleaned — embedded location (EXIF) data stripped. Confirm the checkbox to enable sharing.", photoShareNo:"Sharing isn't available in this browser — use “Download cleaned photo” and attach it in the iceout.org form.",
+  geoGetting:"Getting your location…", geoDenied:"Location not shared. Type a ZIP or cross streets instead.", geoNo:"Geolocation is not available on this device.",
+  flagApt:"Looks like an exact apartment / unit number: ", flagPlate:"Looks like a license plate: ",
+  copied:"✓ Copied. Paste it into the SEND ALERT form at stopice.net.", copyFail:"Copy didn't work — long-press the report text above to copy it manually.",
+  typeLabels:{sighting:"Sighting",confirmed:"Confirmed enforcement",unconfirmed:"Unconfirmed report",past:"Past incident"},
+  reportWord:"REPORT", locationWord:"Location", timeWord:"Time"
+},
+es:{
+  safety1:"No te acerques, no sigas, no interfieras. Reporta desde una distancia segura.",
+  safety2:"No incluyas nombres, rostros ni números exactos de apartamento.",
+  kicker:"Vía A — Solo reportar",
+  headline:"¿VES A ICE?<br><em>ESCANEA PARA ALERTAR</em><br>A TU COMUNIDAD.",
+  lede:"Sin aplicación. Sin nombre. Solo lugar y hora.",
+  sub:"Envía un reporte por texto a la red anónima de alertas de StopICE, o arma tu reporte abajo y envíalo desde tu propio teléfono. Unos 30 segundos.",
+  ctaText:"📱 ENVÍA \u201CREPORT\u201D AHORA", ctaTextSub:"Abre tu app de Mensajes hacia",
+  ctaWeb:"ABRIR STOPICE.NET — FORMULARIO SEND ALERT ↗", ctaWebSub:"Usa el formulario web en stopice.net",
+  or:"o", quickHelp:"StopICE funciona primero por texto. El reporte más rápido es un mensaje de texto — sin cuenta, sin correo, sin instalar nada.",
+  composerTitle:"Arma tu reporte", composerHelp:"Completa lo que puedas ver de forma segura. Esta página no envía nada — prepara un texto en tu teléfono para que tú lo envíes.",
+  labelType:"Tipo de actividad", optSighting:"Avistamiento — vehículos o agentes de ICE vistos", optConfirmed:"Operativo confirmado — arrestos / operativo en curso", optUnconfirmed:"Reporte no confirmado — lo escuché de otra persona", optPast:"Incidente pasado — ya ocurrió",
+  labelLocation:"Lugar — código postal o calles que se cruzan", phLocation:"ej. 11215 o 5th Ave y 9th St, Brooklyn",
+  geoBtn:"Usar mi ubicación actual (opcional)",
+  labelDesc:"¿Qué estás viendo?", phDesc:"Ejemplo: 3 camionetas sin marcas, agentes con chalecos cerca de la esquina. Sin nombres ni números de apartamento.",
+  saluteTitle:"Usa SALUTE — lo que más ayuda", s1t:"Tamaño", s1:"¿Cuántos agentes / vehículos?", s2t:"Actividad", s2:"¿Qué están haciendo?", s3t:"Lugar", s3:"Calles que se cruzan, dirección", s4t:"Uniforme", s4:"¿Chalecos, placas, marcas?", s5t:"Hora", s5:"¿Cuándo lo viste?", s6t:"Equipo", s6:"Vehículos, equipo visible",
+  exampleLabel:"Buen ejemplo:", exampleText:"\u201C2 camionetas blancas, 4 agentes con chalecos de ICE, en Roosevelt Ave y 82nd St, Queens, 11:05 am, hacia el este.\u201D",
+  flagTitle:"⚠ Revisa antes de enviar — esto puede identificar a alguien:", flagHelp:"Quítalo y usa calles que se cruzan o un punto de referencia cercano.",
+  composeBtn:"Armar reporte →", outputTitle:"Tu reporte — listo para enviar", sendSms:"Enviar este reporte por texto al 877-322-2299", copyBtn:"Copiar reporte para pegarlo en stopice.net", outputHelp:"Al tocar \u201CEnviar este reporte\u201D se abre tu propia app de Mensajes con el texto ya escrito. Tú presionas enviar allí — esta página no envía nada.",
+  joinTitle:"Recibe alertas cerca de ti", joinText:"¿Quieres alertas verificadas de tu zona? Envía JOIN + tu código postal al mismo número. StopICE envía alertas locales a sus suscriptores.", labelZip:"Tu código postal", joinBtn:"Enviar JOIN + ZIP", joinHelp:"Esto también abre tu app de Mensajes — puedes revisar el texto antes de enviarlo. Pueden aplicar tarifas estándar de mensajería.",
+  privacyTitle:"Privado por diseño:", privacyText:"Esta es una página estática. Nada de lo que escribas aquí se guarda, se almacena ni se envía desde esta página. Sin rastreo, sin cookies, sin cuenta. Tu reporte solo se envía cuando presionas enviar en tu propia app de Mensajes, o cuando lo pegas tú mismo en stopice.net.",
+  verifiedTitle:"Lo que verificamos", v1:"StopICE.net está activo y su sistema de alertas funciona primero por texto: envía REPORT al 877-322-2299 para reportar, JOIN + código postal para suscribirte.", v2:"No existe una página separada stopice.net/report — los reportes van por texto o por el formulario SEND ALERT en stopice.net mismo, por eso esta página enlaza allí.", v3:"Los tipos de actividad de arriba reflejan las categorías de StopICE: operativo confirmado, avistamiento, reporte no confirmado e incidente pasado.",
+  indepTitle:"Página independiente:", indepText:"Esta es una página independiente de enlace, creada para que StopICE sea más fácil de alcanzar desde un código QR. No es propiedad de StopICE, no la opera StopICE y no está afiliada a StopICE. Si algo aquí contradice stopice.net, sigue stopice.net.",
+  footer:"En una emergencia, llama al 911. Esta página es solo para alertas comunitarias y no es asesoría legal.",
+  autoLocating:"Buscando tu ubicación…", autoFound:"Ubicación encontrada:", autoDenied:"Ubicación no compartida — escribe un código postal o las calles que se cruzan abajo. Nada se envía hasta que toques Enviar en Mensajes.", autoNo:"La ubicación no está disponible en este dispositivo — escribe un código postal o las calles que se cruzan abajo.", autoSend:"✉️ ENVIAR REPORTE POR TEXTO", autoNote:"Una página web no puede enviar un texto por sí sola — tú siempre tocas Enviar en tu propia app de Mensajes. Ruta más rápida: escanear → permitir ubicación → tocar Enviar. Tu ubicación completa el reporte abajo; agrega lo que viste y envía.",
+  mapTitle:"Envía esto al mapa de iceout.org", mapText:"iceout.org es el mapa comunitario de People Over Papers sobre actividad de ICE. Este botón copia tu reporte (armado arriba) y abre el mapa, donde lo pegas en el formulario oficial de reporte y colocas el pin «Mi ubicación» del propio mapa.", mapBtn:"Copiar reporte y abrir iceout.org ↗", mapNote:"Límite honesto: no existe una API pública de envío para iceout.org, así que esta página prepara y entrega tu reporte — no lo envía directamente. Tú terminas el formulario en iceout.org. El mapa redondea las ubicaciones a aproximadamente 1 km y modera cada reporte antes de publicarlo.", mapCopied:"✓ Reporte copiado. Pégalo en el formulario de reporte en iceout.org.", mapCopyFail:"La copia no funcionó — arma el reporte arriba, cópialo y pégalo en iceout.org.",
+  photoTitle:"Agrega una foto para el mapa (opcional)", photoWarnTitle:"Nunca envíes al mapa una foto con personas.", photoWarn:"La regla del propio mapa: sin rostros, sin nombres, sin placas, sin direcciones exactas. Solo vehículos y la escena — y solo si puedes tomarla desde una distancia segura.", photoLabel:"Toma o elige una foto", photoConfirm:"Confirmo que esta foto NO muestra rostros, nombres, placas ni direcciones exactas.", photoShare:"Compartir foto limpia…", photoDownload:"Descargar foto limpia", photoHelp:"La foto nunca sale de tu dispositivo desde esta página. Antes de compartirla, esta página la vuelve a codificar en tu navegador para eliminar los datos de ubicación incrustados (EXIF). Luego compártela o descárgala y adjúntala tú mismo en el formulario de reporte de iceout.org.", photoStripped:"Foto limpia — datos de ubicación incrustados (EXIF) eliminados. Marca la casilla de confirmación para habilitar el compartir.", photoShareNo:"Compartir no está disponible en este navegador — usa «Descargar foto limpia» y adjúntala en el formulario de iceout.org.",
+  geoGetting:"Obteniendo tu ubicación…", geoDenied:"Ubicación no compartida. Escribe un código postal o las calles que se cruzan.", geoNo:"La geolocalización no está disponible en este dispositivo.",
+  flagApt:"Parece un número exacto de apartamento / unidad: ", flagPlate:"Parece una placa / matrícula: ",
+  copied:"✓ Copiado. Pégalo en el formulario SEND ALERT en stopice.net.", copyFail:"La copia no funcionó — mantén presionado el texto del reporte arriba para copiarlo manualmente.",
+  typeLabels:{sighting:"Avistamiento",confirmed:"Operativo confirmado",unconfirmed:"Reporte no confirmado",past:"Incidente pasado"},
+  reportWord:"REPORT", locationWord:"Lugar", timeWord:"Hora"
+}};
+var lang = 'en';
+function t(k){ return I18N[lang][k]; }
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = (l==='es'?'es':'en');
+  document.getElementById('btnEn').setAttribute('aria-pressed', l==='en'?'true':'false');
+  document.getElementById('btnEs').setAttribute('aria-pressed', l==='es'?'true':'false');
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ var k=el.getAttribute('data-i18n'); if(I18N[l][k]!==undefined) el.textContent = I18N[l][k]; });
+  document.querySelectorAll('[data-i18n-html]').forEach(function(el){ var k=el.getAttribute('data-i18n-html'); if(I18N[l][k]!==undefined) el.innerHTML = I18N[l][k]; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ var k=el.getAttribute('data-i18n-ph'); if(I18N[l][k]!==undefined) el.setAttribute('placeholder', I18N[l][k]); });
+  checkFlags(); updateJoin(); refreshAutoBtn();
+}
+document.getElementById('btnEn').addEventListener('click', function(){ setLang('en'); });
+document.getElementById('btnEs').addEventListener('click', function(){ setLang('es'); });
+if((navigator.language||'').toLowerCase().indexOf('es')===0){ setLang('es'); }
+
+/* Flag check: apartment numbers + plate-like patterns */
+function findFlags(text){
+  var flags=[];
+  var apt = text.match(/\b(?:apt\.?|apartment|unit|suite|ste\.?|#)\s*#?\s*\d{1,5}[A-Za-z]?\b/i);
+  if(apt) flags.push(t('flagApt') + '\u201C' + apt[0] + '\u201D');
+  var plate1 = text.match(/\b[A-Z]{3}[\s-]?\d{4}\b/);
+  var plate2 = text.match(/\b\d{3}[\s-][A-Z]{3}\b/i);
+  var plate = plate1 || plate2;
+  if(plate && !apt) flags.push(t('flagPlate') + '\u201C' + plate[0].toUpperCase() + '\u201D');
+  else if(plate && apt && plate[0]!==apt[0]) flags.push(t('flagPlate') + '\u201C' + plate[0].toUpperCase() + '\u201D');
+  return flags;
+}
+function checkFlags(){
+  var combined = (document.getElementById('location').value + ' ' + document.getElementById('desc').value);
+  var flags = findFlags(combined);
+  var box = document.getElementById('flagBox'); var list = document.getElementById('flagList');
+  if(flags.length){ list.innerHTML=''; flags.forEach(function(f){ var li=document.createElement('li'); li.textContent=f; list.appendChild(li); }); box.classList.add('show'); }
+  else { box.classList.remove('show'); }
+  return flags;
+}
+document.getElementById('location').addEventListener('input', checkFlags);
+document.getElementById('desc').addEventListener('input', checkFlags);
+
+/* Geolocation */
+document.getElementById('geoBtn').addEventListener('click', function(){
+  var status = document.getElementById('geoStatus');
+  if(!navigator.geolocation){ status.textContent = t('geoNo'); return; }
+  status.textContent = t('geoGetting');
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var lat = pos.coords.latitude.toFixed(5), lon = pos.coords.longitude.toFixed(5);
+    document.getElementById('location').value = lat + ', ' + lon;
+    status.textContent = (lang==='es' ? 'Ubicación agregada: ' : 'Location added: ') + lat + ', ' + lon;
+    checkFlags(); refreshAutoBtn();
+  }, function(){ status.textContent = t('geoDenied'); }, {timeout:10000, maximumAge:60000});
+});
+
+/* Compose */
+function buildReport(){
+  var typeVal = document.getElementById('type').value;
+  var typeLabel = t('typeLabels')[typeVal] || typeVal;
+  var loc = document.getElementById('location').value.trim();
+  var desc = document.getElementById('desc').value.trim();
+  var now = new Date();
+  var timeStr = now.toLocaleString(lang==='es'?'es-US':'en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
+  var lines = [ t('reportWord') + ' — ' + typeLabel ];
+  if(loc) lines.push(t('locationWord') + ': ' + loc);
+  lines.push(t('timeWord') + ': ' + timeStr);
+  if(desc) lines.push(desc);
+  return lines.join('\n');
+}
+document.getElementById('composeBtn').addEventListener('click', function(){
+  checkFlags();
+  var text = buildReport();
+  document.getElementById('outputText').textContent = text;
+  document.getElementById('smsLink').setAttribute('href', 'sms:8773222299?&body=' + encodeURIComponent(text));
+  document.getElementById('output').classList.add('show');
+  document.getElementById('copiedMsg').textContent = '';
+  document.getElementById('output').scrollIntoView({behavior:'smooth', block:'nearest'});
+});
+document.getElementById('copyBtn').addEventListener('click', function(){
+  var text = document.getElementById('outputText').textContent;
+  var msg = document.getElementById('copiedMsg');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ msg.textContent = t('copied'); }).catch(function(){ msg.textContent = t('copyFail'); });
+  } else {
+    var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); msg.textContent = t('copied'); }catch(e){ msg.textContent = t('copyFail'); }
+    document.body.removeChild(ta);
+  }
+});
+
+/* JOIN link */
+function updateJoin(){
+  var zip = document.getElementById('joinZip').value.trim();
+  var body = zip ? ('JOIN ' + zip) : 'JOIN';
+  document.getElementById('joinLink').setAttribute('href', 'sms:8773222299?&body=' + encodeURIComponent(body));
+}
+document.getElementById('joinZip').addEventListener('input', updateJoin);
+updateJoin();
+
+/* Auto-report: keep the big Send button's SMS body current */
+function refreshAutoBtn(){
+  var btn = document.getElementById('autoSendBtn');
+  if(btn) btn.setAttribute('href', 'sms:8773222299?&body=' + encodeURIComponent(buildReport()));
+}
+document.getElementById('type').addEventListener('change', refreshAutoBtn);
+document.getElementById('location').addEventListener('input', refreshAutoBtn);
+document.getElementById('desc').addEventListener('input', refreshAutoBtn);
+
+/* Auto-locate on load + Nominatim reverse geocode */
+function autoLocate(){
+  var status = document.getElementById('autoStatus');
+  if(!navigator.geolocation){ status.textContent = t('autoNo'); return; }
+  status.textContent = t('autoLocating');
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var lat = pos.coords.latitude, lon = pos.coords.longitude;
+    fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lon + '&zoom=18&addressdetails=1')
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        var a = (data && data.address) || {};
+        var parts = [];
+        if(a.road) parts.push(a.road);
+        var area = a.neighbourhood || a.suburb || a.quarter || a.city_district;
+        if(area) parts.push(area);
+        var city = a.city || a.town || a.village;
+        if(city) parts.push(city);
+        if(a.postcode) parts.push(a.postcode);
+        var label = parts.length ? parts.join(', ') : (data.display_name || (lat.toFixed(5) + ', ' + lon.toFixed(5)));
+        document.getElementById('location').value = label;
+        status.textContent = t('autoFound') + ' ' + label;
+        checkFlags(); refreshAutoBtn();
+      })
+      .catch(function(){
+        var label = lat.toFixed(5) + ', ' + lon.toFixed(5);
+        document.getElementById('location').value = label;
+        status.textContent = t('autoFound') + ' ' + label;
+        checkFlags(); refreshAutoBtn();
+      });
+  }, function(){ status.textContent = t('autoDenied'); }, {timeout:10000, maximumAge:60000});
+}
+refreshAutoBtn();
+autoLocate();
+
+/* iceout.org map handoff: copy report, open the map — no submission API exists */
+document.getElementById('mapBtn').addEventListener('click', function(){
+  var text = buildReport();
+  var msg = document.getElementById('mapMsg');
+  var openMap = function(){ window.open('https://iceout.org/en/', '_blank', 'noopener'); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ msg.textContent = t('mapCopied'); openMap(); }, function(){ msg.textContent = t('mapCopyFail'); openMap(); });
+  } else {
+    msg.textContent = t('mapCopyFail'); openMap();
+  }
+});
+
+/* Photo for the map only: strip EXIF in-browser, share/download, never uploaded here */
+var cleanedPhotoFile = null;
+var photoInput = document.getElementById('photoInput');
+var photoConfirm = document.getElementById('photoConfirm');
+var photoShareBtn = document.getElementById('photoShareBtn');
+var photoDlBtn = document.getElementById('photoDlBtn');
+function updatePhotoShare(){ photoShareBtn.disabled = !(cleanedPhotoFile && photoConfirm.checked); }
+photoConfirm.addEventListener('change', updatePhotoShare);
+photoInput.addEventListener('change', function(){
+  var f = photoInput.files && photoInput.files[0];
+  if(!f) return;
+  var status = document.getElementById('photoStatus');
+  var url = URL.createObjectURL(f);
+  var img = new Image();
+  img.onload = function(){
+    var canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+    canvas.getContext('2d').drawImage(img, 0, 0);
+    URL.revokeObjectURL(url);
+    canvas.toBlob(function(blob){
+      if(!blob){ status.textContent = t('photoShareNo'); return; }
+      cleanedPhotoFile = new File([blob], 'report-photo.jpg', {type:'image/jpeg'});
+      var cleanUrl = URL.createObjectURL(blob);
+      var prev = document.getElementById('photoPreview');
+      prev.src = cleanUrl; prev.classList.add('show');
+      photoDlBtn.setAttribute('href', cleanUrl); photoDlBtn.style.display = '';
+      status.textContent = t('photoStripped');
+      updatePhotoShare();
+    }, 'image/jpeg', 0.92);
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); status.textContent = t('photoShareNo'); };
+  img.src = url;
+});
+photoShareBtn.addEventListener('click', function(){
+  var status = document.getElementById('photoStatus');
+  if(cleanedPhotoFile && navigator.canShare && navigator.canShare({files:[cleanedPhotoFile]})){
+    navigator.share({files:[cleanedPhotoFile], title:'ICE report photo'}).catch(function(){});
+  } else {
+    status.textContent = t('photoShareNo');
+  }
+});
+</script>
+<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v1 &middot; Dec 4, 2026</p></body>
+</html>

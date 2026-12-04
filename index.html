@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>StopICE / ICE OUT QR Hub — Report &amp; Call</title>
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece5; --ink:#17150f; --muted:#5c574c; --line:#d9d3c4;
+  --red:#b42318; --red-dark:#7a150d; --red-bg:#fdf0ee; --amber:#b54708; --amber-bg:#fef6e7;
+  --blue:#175cd3; --blue-dark:#0b3a8a; --blue-bg:#eef4ff; --teal:#067647; --teal-bg:#ecfdf3;
+  --focus:#175cd3; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141310; --surface:#1e1d19; --surface2:#26251f; --ink:#f2efe6; --muted:#b8b2a2; --line:#3a382e;
+  --red:#ff6b5e; --red-dark:#ffb3ab; --red-bg:#2e1713; --amber:#fdb022; --amber-bg:#2c2110;
+  --blue:#84adff; --blue-dark:#b2ccff; --blue-bg:#16233d; --teal:#32d583; --teal-bg:#0e2a1d; --focus:#84adff; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.55;font-size:17px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+a{color:var(--blue)} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 0 4px}
+.langtoggle{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.langtoggle button{border:0;background:var(--surface);color:var(--ink);font-weight:700;padding:10px 18px;cursor:pointer;font-size:16px;min-height:44px}
+.langtoggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.es{display:none} body.lang-es .es{display:revert} body.lang-es .en{display:none}
+body.lang-es span.es{display:inline} body.lang-es p.es,body.lang-es li.es,body.lang-es h1.es,body.lang-es h2.es,body.lang-es h3.es,body.lang-es div.es{display:block}
+.hero{padding:22px 0 8px}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.01em}
+.hero h1 .a{color:var(--red)} .hero h1 .b{color:var(--blue)}
+.hero p.lede{font-size:1.15rem;max-width:46rem;color:var(--ink)}
+.honest{background:var(--surface);border:2px solid var(--ink);border-radius:var(--radius);padding:14px 18px;margin:16px 0;font-size:.98rem}
+.honest strong{text-transform:uppercase;letter-spacing:.04em;font-size:.85rem}
+.split{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:20px 0}
+@media(max-width:960px){.split{grid-template-columns:1fr}}
+.trackcard{border-radius:18px;padding:22px;color:#fff;position:relative;overflow:hidden}
+.trackcard.a{background:linear-gradient(160deg,#d92d20,#7a150d)}
+.trackcard.b{background:linear-gradient(160deg,#175cd3,#0b3a8a)}
+.trackcard.c{background:linear-gradient(160deg,#b54708,#b42318)}
+.trackcard .tag{font-weight:800;letter-spacing:.08em;font-size:.8rem;text-transform:uppercase;opacity:.9}
+.trackcard h2{font-size:1.7rem;margin:6px 0 8px;color:#fff}
+.trackcard p{margin:0 0 14px;opacity:.95}
+.bigbtn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#17150f;font-weight:800;text-decoration:none;border-radius:999px;padding:14px 22px;font-size:1.05rem;min-height:52px;border:0;cursor:pointer}
+.bigbtn.dark{background:#17150f;color:#fff}
+section.block{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;margin:22px 0}
+section.block.a{border-top:8px solid var(--red)}
+section.block.b{border-top:8px solid var(--blue)}
+.kicker{font-weight:800;letter-spacing:.07em;text-transform:uppercase;font-size:.78rem}
+.kicker.red{color:var(--red)} .kicker.blue{color:var(--blue)}
+section.block h2{font-size:1.8rem;margin:4px 0 10px}
+.safety{background:var(--amber-bg);border:2px solid var(--amber);border-radius:12px;padding:14px 16px;font-weight:600;margin:14px 0}
+.safety strong{color:var(--amber)}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input[type="text"],input[type="tel"],select,textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:17px;font-family:inherit}
+textarea{min-height:110px}
+.hint{font-size:.9rem;color:var(--muted);margin-top:4px}
+.warnbox{display:none;background:var(--red-bg);border:2px solid var(--red);border-radius:10px;padding:12px 14px;margin-top:10px;font-weight:600}
+.warnbox.show{display:block}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 20px;font-weight:800;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;min-height:52px}
+.btn.red{background:var(--red);color:#fff}.btn.blue{background:var(--blue);color:#fff}
+.btn.amber{background:var(--amber);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.teal{background:var(--teal);color:#fff}
+.btn.dark{background:#17150f;color:#fff}
+.output{display:none;background:var(--surface2);border:1px dashed var(--muted);border-radius:12px;padding:16px;margin-top:16px;white-space:pre-wrap;word-break:break-word;font-size:1rem}
+.output.show{display:block}
+.salute{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.salute div{background:var(--red-bg);border-radius:12px;padding:12px}
+.salute b{display:block;font-size:1.3rem;color:var(--red)}
+.script{background:var(--blue-bg);border-radius:12px;padding:18px;font-size:1.08rem;margin:14px 0}
+.script p{margin:0 0 10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+.mini{background:var(--surface2);border-radius:12px;padding:16px}
+.mini h3{font-size:1.1rem;margin-bottom:6px}
+.mini p{margin:0 0 10px;font-size:.95rem}
+table.log{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}
+table.log th,table.log td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.log th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.touch{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.touch div{border:1px solid var(--line);border-radius:12px;padding:14px}
+.touch b{display:block;margin-bottom:4px}
+footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+footer a{color:inherit}
+.small{font-size:.9rem;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.tabs a{flex:1;text-align:center;padding:14px;border-radius:12px;font-weight:800;text-decoration:none;min-height:52px;display:flex;align-items:center;justify-content:center}
+.tabs a.ta{background:var(--red);color:#fff}.tabs a.tb{background:var(--blue);color:#fff}.tabs a.tc{background:var(--amber);color:#fff}.tabs a.tp{background:var(--surface);color:var(--ink);border:2px solid var(--ink)}
+.pagegrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:960px){.pagegrid{grid-template-columns:1fr}}
+.pagecard{background:var(--surface2);border-radius:14px;padding:20px}
+.pagecard.a{border-top:8px solid var(--red)} .pagecard.b{border-top:8px solid var(--blue)} .pagecard.c{border-top:8px solid var(--amber)}
+.pagecard .tag{font-weight:800;letter-spacing:.07em;font-size:.78rem;text-transform:uppercase}
+.pagecard.a .tag{color:var(--red)} .pagecard.b .tag{color:var(--blue)} .pagecard.c .tag{color:var(--amber)}
+.pagecard h3{font-size:1.3rem;margin:4px 0 8px}
+.pagecard p{margin:0 0 14px}
+.pagecard .url{font-size:.82rem;word-break:break-all;color:var(--muted);margin-top:12px}
+@media print{
+  body{background:#fff;color:#000;font-size:12pt}
+  .topbar,.tabs,.no-print{display:none!important}
+  section.block,.trackcard{break-inside:avoid;border:1px solid #000}
+    a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <strong>STOPICE · ICE OUT — QR HUB</strong>
+  <div class="langtoggle" role="group" aria-label="Language / Idioma">
+    <button id="btnEn" aria-pressed="true" onclick="setLang('en')">EN</button>
+    <button id="btnEs" aria-pressed="false" onclick="setLang('es')">ES</button>
+  </div>
+</div>
+
+<header class="hero">
+  <h1><span class="en">Three scans. <span class="a">One alert.</span> <span class="b">One call.</span> One lifeline.</span><span class="es">Tres escaneos. <span class="a">Una alerta.</span> <span class="b">Una llamada.</span> Una línea de ayuda.</span></h1>
+  <p class="lede en">This hub splits the funnel on purpose. <strong>Track A — Report:</strong> Scan, allow location, tap Send. Your location fills in the report automatically; you can also send it to the iceout.org map with a photo. <strong>Track B — Call:</strong> Allow location and the page finds your ZIP and routes you to your Representative, with the message pre-written for you. <strong>Track C — Legal Help:</strong> If you are detained or questioned by ICE, record a photo or short video and call a nonprofit legal hotline directly. Three different actions, three different codes, never mixed.</p>
+  <p class="lede es">Este centro divide la acción a propósito. <strong>Ruta A — Reportar:</strong> Escanea, permite tu ubicación, toca Enviar. Tu ubicación completa el reporte automáticamente; también puedes enviarlo al mapa de iceout.org con una foto. <strong>Ruta B — Llamar:</strong> Permite la ubicación y la página encuentra tu código postal y te dirige a tu representante, con el mensaje ya redactado. <strong>Ruta C — Ayuda Legal:</strong> Si ICE te detiene o te interroga, graba una foto o un video corto y llama directamente a una línea legal sin fines de lucro. Tres acciones distintas, tres códigos distintos, nunca mezclados.</p>
+  <div class="honest">
+    <strong><span class="en">How this page works</span><span class="es">Cómo funciona esta página</span></strong><br>
+    <span class="en">This is a static routing hub. Nothing you type here is saved or sent to any server by this page. The report tool composes a text message or a copyable block <em>on your phone</em> — you send it. The call tool gives you numbers and a script — you dial. This hub is independent: it links to StopICE, People Over Papers (iceout.org), Indivisible, and the Immigrant Defense Project / End The ICE Age campaign, and is not owned by or affiliated with any of them.</span>
+    <span class="es">Esta es una página estática de enrutamiento. Nada de lo que escribas aquí se guarda ni se envía a ningún servidor. La herramienta de reporte compone un mensaje de texto o un bloque copiable <em>en tu teléfono</em> — tú lo envías. La herramienta de llamada te da números y un guión — tú marcas. Este centro es independiente: enlaza a StopICE, People Over Papers (iceout.org), Indivisible y el Immigrant Defense Project / campaña End The ICE Age, y no pertenece ni está afiliado a ninguno de ellos.</span>
+  </div>
+</header>
+
+<div class="split">
+  <div class="trackcard a">
+    <div class="tag"><span class="en">Track A · Report</span><span class="es">Ruta A · Reportar</span></div>
+    <h2><span class="en">See ICE? Alert your community.</span><span class="es">¿Ves a ICE? Alerta a tu comunidad.</span></h2>
+    <p><span class="en">Scan, allow location, tap Send. Your location fills in the report automatically; you can also send it to the iceout.org map with a photo.</span><span class="es">Escanea, permite tu ubicación, toca Enviar. Tu ubicación completa el reporte automáticamente; también puedes enviarlo al mapa de iceout.org con una foto.</span></p>
+    <a class="bigbtn" href="#track-a"><span class="en">Go to Track A ↓</span><span class="es">Ir a la Ruta A ↓</span></a>
+  </div>
+  <div class="trackcard b">
+    <div class="tag"><span class="en">Track B · Call</span><span class="es">Ruta B · Llamar</span></div>
+    <h2><span class="en">ICE OUT. Call Congress.</span><span class="es">ICE OUT. Llama al Congreso.</span></h2>
+    <p><span class="en">Allow location and the page finds your ZIP and routes you to your Representative, with the message pre-written for you.</span><span class="es">Permite la ubicación y la página encuentra tu código postal y te dirige a tu representante, con el mensaje ya redactado.</span></p>
+    <a class="bigbtn" href="#track-b"><span class="en">Go to Track B ↓</span><span class="es">Ir a la Ruta B ↓</span></a>
+  </div>
+  <div class="trackcard c">
+    <div class="tag"><span class="en">Track C · Legal Help — Emergency</span><span class="es">Ruta C · Ayuda Legal — Emergencia</span></div>
+    <h2><span class="en">Legal Help — Detained or questioned by ICE</span><span class="es">Ayuda Legal — Detenido o interrogado por ICE</span></h2>
+    <p><span class="en">Record a photo or short video (face and name only if you choose, stays on your phone) and call a nonprofit legal hotline directly.</span><span class="es">Graba una foto o un video corto (rostro y nombre solo si tú eliges, queda en tu teléfono) y llama directamente a una línea legal sin fines de lucro.</span></p>
+    <a class="bigbtn" href="legal-help.html" target="_blank" rel="noopener"><span class="en">Get Legal Help →</span><span class="es">Obtener Ayuda Legal →</span></a>
+    <div style="font-size:.78rem;word-break:break-all;opacity:.9;margin-top:12px">legal-help.html</div>
+  </div>
+</div>
+
+<nav class="tabs no-print" aria-label="Sections">
+  <a class="ta" href="#track-a"><span class="en">A · Report</span><span class="es">A · Reportar</span></a>
+  <a class="tb" href="#track-b"><span class="en">B · Call</span><span class="es">B · Llamar</span></a>
+  <a class="tc" href="legal-help.html" target="_blank" rel="noopener"><span class="en">C · Legal Help</span><span class="es">C · Ayuda Legal</span></a>
+  <a class="tp" href="#track-pages"><span class="en">The three track pages</span><span class="es">Las tres páginas de cada ruta</span></a>
+</nav>
+
+<!-- ============ TRACK A ============ -->
+<section class="block a" id="track-a">
+  <div class="kicker red"><span class="en">Track A — Report · StopICE</span><span class="es">Ruta A — Reportar · StopICE</span></div>
+  <h2><span class="en">Report a sighting</span><span class="es">Reporta un avistamiento</span></h2>
+
+  <div class="safety" role="alert">
+    <strong><span class="en">Safety first:</span><span class="es">Seguridad primero:</span></strong>
+    <span class="en">Do not approach, follow, or interfere. Report only from a safe distance. Do not include names, faces, exact apartment numbers, or license plates. Documentation is protected activity — obstruction is not.</span>
+    <span class="es">No te acerques, no sigas, no interfieras. Reporta solo desde una distancia segura. No incluyas nombres, rostros, números exactos de apartamento ni placas. Documentar es una actividad protegida — obstruir no lo es.</span>
+  </div>
+
+  <h3><span class="en">Fastest path — text StopICE directly</span><span class="es">La vía más rápida — envía un texto a StopICE</span></h3>
+  <p><span class="en">StopICE is text-first. Tap below to open your messages app with <strong>REPORT</strong> prefilled to <strong>877-322-2299</strong>, or text <strong>JOIN + your ZIP</strong> to the same number to receive alerts near you.</span><span class="es">StopICE funciona primero por texto. Toca abajo para abrir tus mensajes con <strong>REPORT</strong> listo para enviar al <strong>877-322-2299</strong>, o envía <strong>JOIN + tu código postal</strong> al mismo número para recibir alertas cerca de ti.</span></p>
+  <div class="btnrow">
+    <a class="btn red" href="sms:8773222299?&amp;body=REPORT"><span class="en">Text REPORT to 877-322-2299</span><span class="es">Enviar REPORT al 877-322-2299</span></a>
+    <a class="btn ghost" href="https://www.stopice.net/" target="_blank" rel="noopener"><span class="en">Open stopice.net (SEND ALERT form)</span><span class="es">Abrir stopice.net (formulario SEND ALERT)</span></a>
+  </div>
+
+  <h3 style="margin-top:26px"><span class="en">What to capture — S.A.L.U.T.E.</span><span class="es">Qué observar — S.A.L.U.T.E.</span></h3>
+  <div class="salute">
+    <div><b>S</b><span class="en"><strong>Size</strong> — how many officers / vehicles?</span><span class="es"><strong>Tamaño</strong> — ¿cuántos agentes / vehículos?</span></div>
+    <div><b>A</b><span class="en"><strong>Activity</strong> — what are they doing?</span><span class="es"><strong>Actividad</strong> — ¿qué están haciendo?</span></div>
+    <div><b>L</b><span class="en"><strong>Location</strong> — cross streets / ZIP, not exact addresses</span><span class="es"><strong>Lugar</strong> — calles cercanas / código postal, no direcciones exactas</span></div>
+    <div><b>U</b><span class="en"><strong>Uniform</strong> — markings, vests, badges visible?</span><span class="es"><strong>Uniforme</strong> — ¿marcas, chalecos, insignias visibles?</span></div>
+    <div><b>T</b><span class="en"><strong>Time</strong> — when did you see it?</span><span class="es"><strong>Tiempo</strong> — ¿cuándo lo viste?</span></div>
+    <div><b>E</b><span class="en"><strong>Equipment</strong> — vehicles, gear (no plate numbers)</span><span class="es"><strong>Equipo</strong> — vehículos, equipo (sin números de placa)</span></div>
+  </div>
+
+  <h3><span class="en">Compose your report here (stays on your phone)</span><span class="es">Redacta tu reporte aquí (queda en tu teléfono)</span></h3>
+  <form id="reportForm" onsubmit="return false">
+    <label for="rLoc"><span class="en">Location — cross streets or ZIP</span><span class="es">Lugar — calles cercanas o código postal</span></label>
+    <input type="text" id="rLoc" autocomplete="off" placeholder="e.g. Roosevelt Ave &amp; 82nd St, Queens 11372">
+    <div class="btnrow" style="margin-top:8px">
+      <button type="button" class="btn ghost" onclick="useLocation()"><span class="en">Use my current location</span><span class="es">Usar mi ubicación actual</span></button>
+    </div>
+    <p class="hint" id="geoHint"></p>
+
+    <label for="rType"><span class="en">Type of activity</span><span class="es">Tipo de actividad</span></label>
+    <select id="rType">
+      <option value="Confirmed enforcement">Confirmed enforcement / Actividad confirmada</option>
+      <option value="Sighting">Sighting / Avistamiento</option>
+      <option value="Unconfirmed report">Unconfirmed report / Reporte no confirmado</option>
+      <option value="Past incident">Past incident / Incidente pasado</option>
+    </select>
+
+    <label for="rDesc"><span class="en">What are you seeing?</span><span class="es">¿Qué estás viendo?</span></label>
+    <textarea id="rDesc" placeholder="Example: 3 unmarked vans, agents in tactical gear near the intersection. No names or apartment numbers."></textarea>
+    <div class="warnbox" id="rWarn" role="alert"></div>
+
+    <label for="rTime"><span class="en">Time observed</span><span class="es">Hora observada</span></label>
+    <input type="text" id="rTime" autocomplete="off">
+
+    <div class="btnrow">
+      <button type="button" class="btn red" onclick="composeReport('sms')"><span class="en">Send as text to StopICE</span><span class="es">Enviar por texto a StopICE</span></button>
+      <button type="button" class="btn ghost" onclick="composeReport('copy')"><span class="en">Copy report to paste at stopice.net</span><span class="es">Copiar reporte para pegarlo en stopice.net</span></button>
+    </div>
+    <div class="output" id="rOut" aria-live="polite"></div>
+    <p class="small"><span class="en">This page does not submit anything to StopICE. The buttons above open your own messaging app or copy text for you to paste into the SEND ALERT form at stopice.net. That keeps the report inside StopICE's real moderation queue — and keeps your data off this page entirely.</span><span class="es">Esta página no envía nada a StopICE. Los botones abren tu propia aplicación de mensajes o copian el texto para que lo pegues en el formulario SEND ALERT de stopice.net. Así el reporte entra en la cola real de moderación de StopICE — y tus datos nunca salen de esta página.</span></p>
+  </form>
+</section>
+
+<!-- ============ TRACK B ============ -->
+<section class="block b" id="track-b">
+  <div class="kicker blue"><span class="en">Track B — Call · ICE OUT</span><span class="es">Ruta B — Llamar · ICE OUT</span></div>
+  <h2><span class="en">Call Congress in about 2 minutes</span><span class="es">Llama al Congreso en unos 2 minutos</span></h2>
+  <p><span class="en">You don't need your member's direct number. The <strong>U.S. Capitol Switchboard — (202) 224-3121</strong> — connects you to any Senate or House office; just ask for your Senator or Representative, or give your state and ZIP. This page does not place or log your call.</span><span class="es">No necesitas el número directo de tu representante. La <strong>centralita del Capitolio — (202) 224-3121</strong> — te conecta con cualquier oficina del Senado o la Cámara; pide a tu senador o representante, o da tu estado y código postal. Esta página no realiza ni registra tu llamada.</span></p>
+  <div class="btnrow">
+    <a class="btn blue" href="tel:+12022243121"><span class="en">Call the Capitol Switchboard — (202) 224-3121</span><span class="es">Llamar a la centralita — (202) 224-3121</span></a>
+  </div>
+
+  <label for="zip"><span class="en">Find your exact members by ZIP (official finders, open in a new tab)</span><span class="es">Encuentra a tus representantes por código postal (buscadores oficiales, nueva pestaña)</span></label>
+  <input type="text" id="zip" inputmode="numeric" maxlength="5" placeholder="ZIP code — e.g. 11372" style="max-width:260px">
+  <div class="btnrow">
+    <button type="button" class="btn blue" onclick="findReps()"><span class="en">Find my Representative &amp; Senators</span><span class="es">Buscar mi representante y senadores</span></button>
+    <a class="btn ghost" href="https://www.house.gov/representatives/find-your-representative" target="_blank" rel="noopener">house.gov</a>
+    <a class="btn ghost" href="https://www.senate.gov/senators/senators-contact.htm" target="_blank" rel="noopener">senate.gov</a>
+  </div>
+  <p class="hint" id="zipHint"></p>
+
+  <h3 style="margin-top:22px"><span class="en">Say this — the script (get the bills right)</span><span class="es">Di esto — el guión (con las leyes correctas)</span></h3>
+  <div class="script">
+    <p class="en">“Hi, I'm a constituent from [your ZIP / district]. I'm calling about two bills. First, please support the <strong>ICE OUT Act, H.R. 7284</strong>, which restores accountability by reforming qualified immunity for ICE and CBP officers. Second, please support the <strong>Melt ICE Act, H.R. 7190</strong> and the End The ICE Age demands: shut down ICE detention centers, cut ICE funding, and oppose any DHS funding increase without real reforms. Thank you.”</p>
+    <p class="es">“Hola, soy un constituyente de [tu código postal / distrito]. Llamo por dos leyes. Primero, apoye la <strong>ICE OUT Act, H.R. 7284</strong>, que restablece la rendición de cuentas reformando la inmunidad calificada de los agentes de ICE y CBP. Segundo, apoye la <strong>Melt ICE Act, H.R. 7190</strong> y las demandas de End The ICE Age: cerrar los centros de detención de ICE, recortar los fondos de ICE y oponerse a cualquier aumento de fondos del DHS sin reformas reales. Gracias.”</p>
+  </div>
+  <div class="grid3">
+    <div class="mini"><h3>H.R. 7284 — ICE OUT Act</h3><p><span class="en">Rep. Goldman, introduced Jan 30, 2026 (House Judiciary). Reforms <strong>qualified immunity</strong> for ICE/CBP officers under 42 U.S.C. § 1983, so people harmed by federal immigration officers can sue. It does <em>not</em> defund ICE — don't claim it does.</span><span class="es">Rep. Goldman, presentada el 30 de enero de 2026. Reforma la <strong>inmunidad calificada</strong> de agentes de ICE/CBP bajo 42 U.S.C. § 1983. <em>No</em> elimina los fondos de ICE.</span></p></div>
+    <div class="mini"><h3>H.R. 7190 — Melt ICE Act</h3><p><span class="en">Reps. Ramirez and Clark, Jan 2026. The defund / end-detention bill: ends DHS authority and funding to detain people and redirects that funding. This is the bill behind “defund ICE” and “shut down detention.”</span><span class="es">Reps. Ramirez y Clark, enero de 2026. La ley que elimina la autoridad y los fondos del DHS para detener personas y redirige esos fondos.</span></p></div>
+    <div class="mini"><h3><span class="en">End The ICE Age</span><span class="es">End The ICE Age</span></h3><p><span class="en">The broader campaign — co-anchored by the Immigrant Defense Project, Detention Watch Network, ILRC, Mijente, and NDLON — demanding Congress shut down ICE detention.</span><span class="es">La campaña amplia — impulsada por Immigrant Defense Project, Detention Watch Network, ILRC, Mijente y NDLON — que exige cerrar la detención de ICE.</span></p><a href="https://endtheiceage.com" target="_blank" rel="noopener">endtheiceage.com</a></div>
+  </div>
+
+  <h3 style="margin-top:22px"><span class="en">Verified call &amp; action tools</span><span class="es">Herramientas verificadas de llamada y acción</span></h3>
+  <div class="grid3">
+    <div class="mini"><h3>Indivisible — ICE OUT For Good</h3><p><span class="en">Sign-on and call campaign from Indivisible.</span><span class="es">Campaña de firmas y llamadas de Indivisible.</span></p><a class="btn blue" href="https://act.indivisible.org/sign/ice-out-for-good/" target="_blank" rel="noopener"><span class="en">Open the tool</span><span class="es">Abrir</span></a></div>
+    <div class="mini"><h3>Indivisible — ICE Out (Senate)</h3><p><span class="en">Senate-focused ICE OUT action page.</span><span class="es">Página de acción para el Senado.</span></p><a class="btn blue" href="https://indivisible.org/ice-out-senate" target="_blank" rel="noopener"><span class="en">Open the tool</span><span class="es">Abrir</span></a></div>
+    <div class="mini"><h3>5Calls.org</h3><p><span class="en">ZIP-based scripts and one-tap dialing for your exact members.</span><span class="es">Guiones por código postal y marcado directo a tus representantes.</span></p><a class="btn blue" href="https://5calls.org" target="_blank" rel="noopener"><span class="en">Open 5Calls</span><span class="es">Abrir 5Calls</span></a></div>
+    <div class="mini"><h3>iceout.org — People Over Papers</h3><p><span class="en">Community reporting map. Note: iceout.org is a reporting map, not a call tool — use it for Track A-style reporting, and the tools above for calls.</span><span class="es">Mapa comunitario de reportes. Nota: iceout.org es un mapa de reportes, no una herramienta de llamadas.</span></p><a class="btn ghost" href="https://iceout.org/" target="_blank" rel="noopener"><span class="en">Open iceout.org</span><span class="es">Abrir iceout.org</span></a></div>
+  </div>
+  <p class="small"><span class="en">Reminder: document from a safe distance. Do not block, follow, or interfere — on a call or in person.</span><span class="es">Recuerda: documenta desde una distancia segura. No bloquees, sigas ni interfieras — ni en una llamada ni en persona.</span></p>
+</section>
+
+<!-- ============ TRACK PAGES ============ -->
+<section class="block" id="track-pages">
+  <div class="kicker"><span class="en">The three track pages</span><span class="es">Las tres páginas de cada ruta</span></div>
+  <h2><span class="en">Each track has its own page</span><span class="es">Cada ruta tiene su propia página</span></h2>
+  <p><span class="en">This hub is the choice page. The printed QR codes do not point here — each one opens a single-track page directly, with no menu in between. Open any page below to see exactly what a scan lands on.</span><span class="es">Este centro es la página de elección. Los códigos QR impresos no apuntan aquí — cada uno abre directamente una página de una sola ruta, sin menú intermedio. Abre cualquier página para ver exactamente dónde llega un escaneo.</span></p>
+
+  <div class="pagegrid">
+    <div class="pagecard a">
+      <div class="tag"><span class="en">Track A · Report</span><span class="es">Ruta A · Reportar</span></div>
+      <h3><span class="en">See ICE? Alert your community.</span><span class="es">¿Ves a ICE? Alerta a tu comunidad.</span></h3>
+      <p><span class="en">Scan, allow location, tap Send. Your location fills in the report automatically; you can also send it to the iceout.org map with a photo.</span><span class="es">Escanea, permite tu ubicación, toca Enviar. Tu ubicación completa el reporte automáticamente; también puedes enviarlo al mapa de iceout.org con una foto.</span></p>
+      <a class="btn red" href="report.html" target="_blank" rel="noopener"><span class="en">Open the Report page</span><span class="es">Abrir la página de Reportar</span></a>
+      <div class="url">report.html</div>
+    </div>
+    <div class="pagecard b">
+      <div class="tag"><span class="en">Track B · Call</span><span class="es">Ruta B · Llamar</span></div>
+      <h3><span class="en">ICE OUT. Call Congress.</span><span class="es">ICE OUT. Llama al Congreso.</span></h3>
+      <p><span class="en">Allow location and the page finds your ZIP and routes you to your Representative, with the message pre-written for you.</span><span class="es">Permite la ubicación y la página encuentra tu código postal y te dirige a tu representante, con el mensaje ya redactado.</span></p>
+      <a class="btn blue" href="call.html" target="_blank" rel="noopener"><span class="en">Open the Call page</span><span class="es">Abrir la página de Llamar</span></a>
+      <div class="url">call.html</div>
+    </div>
+    <div class="pagecard c">
+      <div class="tag"><span class="en">Track C · Legal Help — Emergency</span><span class="es">Ruta C · Ayuda Legal — Emergencia</span></div>
+      <h3><span class="en">Legal Help — Detained or questioned by ICE</span><span class="es">Ayuda Legal — Detenido o interrogado por ICE</span></h3>
+      <p><span class="en">Record a photo or short video (face and name only if you choose, stays on your phone) and call a nonprofit legal hotline directly.</span><span class="es">Graba una foto o un video corto (rostro y nombre solo si tú eliges, queda en tu teléfono) y llama directamente a una línea legal sin fines de lucro.</span></p>
+      <a class="btn amber" href="legal-help.html" target="_blank" rel="noopener"><span class="en">Open the Legal Help page</span><span class="es">Abrir la página de Ayuda Legal</span></a>
+      <div class="url">legal-help.html</div>
+    </div>
+  </div>
+
+  <div class="honest">
+    <span class="en">Each track has its own page and its own QR code — Report scans open the Report page directly, Call scans open the Call page directly, and Legal Help scans open the Legal Help page directly. This hub is the choice page; the printed QR codes point at the single-track pages, not at this page.</span>
+    <span class="es">Cada ruta tiene su propia página y su propio código QR — los escaneos de Reportar abren directamente la página de Reportar, los de Llamar abren la página de Llamar, y los de Ayuda Legal abren la página de Ayuda Legal. Este centro es la página de elección; los códigos QR impresos apuntan a las páginas de cada ruta, no a esta página.</span>
+  </div>
+
+  <h3 style="margin-top:26px"><span class="en">Where the codes live</span><span class="es">Dónde van los códigos</span></h3>
+  <div class="touch">
+    <div><b><span class="en">Know Your Rights cards</span><span class="es">Tarjetas Conoce Tus Derechos</span></b><span class="en">Track A on the back, Track B on a tear-off tab. Legal aid groups, churches, libraries.</span><span class="es">Ruta A al reverso, Ruta B en una pestaña desprendible.</span></div>
+    <div><b><span class="en">Local business packaging</span><span class="es">Empaques de negocios locales</span></b><span class="en">Bodegas, coffee shops, restaurants — a small Track A insert framed as community safety.</span><span class="es">Bodegas, cafés, restaurantes — una tarjeta pequeña de la Ruta A.</span></div>
+    <div><b><span class="en">Events</span><span class="es">Eventos</span></b><span class="en">Track B on lanyards and programs; Track A on pocket cards at trainings and town halls.</span><span class="es">Ruta B en credenciales y programas; Ruta A en tarjetas de bolsillo.</span></div>
+    <div><b><span class="en">Posters</span><span class="es">Carteles</span></b><span class="en">Large bilingual codes in laundromats, clinics, and transit hubs — big enough to scan from a step back.</span><span class="es">Códigos bilingües grandes en lavanderías, clínicas y transporte.</span></div>
+  </div>
+</section>
+
+<!-- ============ DISTRIBUTOR DASHBOARD ============ -->
+<section class="block" id="dashboard">
+  <div class="kicker"><span class="en">For distributors</span><span class="es">Para distribuidores</span></div>
+  <h2><span class="en">Count batches by hand — no tracking, ever</span><span class="es">Cuenta los lotes a mano — sin rastreo, nunca</span></h2>
+  <p><span class="en">This hub runs no analytics and sets no identity cookies, so it cannot show live scan or call counts — anyone who claims otherwise for a static page is guessing. Instead, distributors log results manually, by distribution channel: count reports your local network confirms, calls your phone-bank tallies, and materials handed out. Use the planning targets below per 1,000 pieces distributed. The log sheet here is a printable worksheet — fill it in on paper or in your own spreadsheet; this page saves nothing.</span><span class="es">Este centro no usa analíticas ni cookies de identidad, así que no puede mostrar conteos en vivo. Los resultados se registran a mano, por canal de distribución. La hoja siguiente es imprimible — esta página no guarda nada.</span></p>
+  <table class="log">
+    <thead><tr><th><span class="en">Batch</span><span class="es">Lote</span></th><th><span class="en">Pieces out</span><span class="es">Piezas</span></th><th><span class="en">Track A reports (target / 1,000)</span><span class="es">Reportes Ruta A (meta / 1,000)</span></th><th><span class="en">Track B calls (target / 1,000)</span><span class="es">Llamadas Ruta B (meta / 1,000)</span></th><th><span class="en">Notes</span><span class="es">Notas</span></th></tr></thead>
+    <tbody>
+      <tr><td class="num">kyr-card</td><td>_____</td><td class="num">15–40</td><td class="num">5–15</td><td><span class="en">Highest trust channel; cards are kept, not discarded.</span><span class="es">Canal de mayor confianza.</span></td></tr>
+      <tr><td class="num">poster</td><td>_____</td><td class="num">5–20</td><td class="num">3–10</td><td><span class="en">Many views, few scans — judge by reports per location, not per poster.</span><span class="es">Muchas vistas, pocos escaneos.</span></td></tr>
+      <tr><td class="num">bodega</td><td>_____</td><td class="num">10–30</td><td class="num">4–12</td><td><span class="en">Point-of-attention inserts, like the package model this system borrows from.</span><span class="es">Insertos en el punto de atención.</span></td></tr>
+      <tr><td class="num">event</td><td>_____</td><td class="num">20–50</td><td class="num">25–60</td><td><span class="en">Warmest audience — Track B calls spike during the event itself.</span><span class="es">La audiencia más receptiva.</span></td></tr>
+      <tr><td class="num">mailer</td><td>_____</td><td class="num">5–15</td><td class="num">5–15</td><td><span class="en">Slow burn; count over 2–3 weeks, not days.</span><span class="es">Efecto lento; cuenta por 2–3 semanas.</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small"><span class="en">Targets are planning benchmarks for judging channels against each other — not measured results. Also track district spread: calls reaching many congressional offices matter more than raw volume from one district.</span><span class="es">Las metas son referencias de planificación, no resultados medidos. También observa la diversidad de distritos alcanzados.</span></p>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section class="block" id="sources">
+  <div class="kicker"><span class="en">What we verified</span><span class="es">Lo que verificamos</span></div>
+  <h2><span class="en">Real destinations only</span><span class="es">Solo destinos reales</span></h2>
+  <p><span class="en">Checked live on Dec 4, 2026. Earlier drafts of this system pointed at URLs that don't do what's claimed — this hub corrects them:</span><span class="es">Verificado en vivo el 4 de diciembre de 2026. Borradores anteriores apuntaban a URL que no hacen lo que se afirmaba — este centro las corrige:</span></p>
+  <ul>
+    <li><span class="en"><strong>StopICE:</strong> the live site is <a href="https://www.stopice.net/" target="_blank" rel="noopener">stopice.net</a> with a SEND ALERT form, plus text <strong>REPORT</strong> (or <strong>JOIN + ZIP</strong>) to <strong>877-322-2299</strong>. There is no verified <code>stopice.net/report</code> page, so nothing here links to one.</span><span class="es"><strong>StopICE:</strong> el sitio real es <a href="https://www.stopice.net/" target="_blank" rel="noopener">stopice.net</a>, más el texto <strong>REPORT</strong> al <strong>877-322-2299</strong>. No existe una página verificada <code>stopice.net/report</code>.</span></li>
+    <li><span class="en"><strong>iceout.org</strong> is the People Over Papers community reporting map — it is <em>not</em> a call tool, and there is no <code>iceout.org/call</code>. Calls route through Indivisible, 5Calls, and the Capitol Switchboard instead.</span><span class="es"><strong>iceout.org</strong> es el mapa de reportes de People Over Papers — <em>no</em> es una herramienta de llamadas.</span></li>
+    <li><span class="en"><strong>Bills:</strong> H.R. 7284 (ICE OUT Act) = qualified-immunity reform. H.R. 7190 (Melt ICE Act) = end detention authority/funding. The script above keeps them separate and accurate.</span><span class="es"><strong>Leyes:</strong> H.R. 7284 = reforma de inmunidad calificada. H.R. 7190 = fin de la detención y sus fondos.</span></li>
+    <li><span class="en"><strong>Phone routing:</strong> no member's office number is invented here. The Capitol Switchboard (202) 224-3121 connects to any Senate/House office, and ZIP lookup uses the official <a href="https://www.house.gov/representatives/find-your-representative" target="_blank" rel="noopener">house.gov</a> and <a href="https://www.senate.gov/senators/senators-contact.htm" target="_blank" rel="noopener">senate.gov</a> finders.</span><span class="es"><strong>Teléfonos:</strong> ningún número de oficina está inventado. La centralita (202) 224-3121 conecta con cualquier oficina.</span></li>
+    <li><span class="en"><strong>The model:</strong> this dual-track design adapts the physical-touchpoint QR funnel Amazon used in its 2026 NYC packaging campaign (~130,000 council emails) — split in two, because an emergency report and a legislative call are different actions with different risks.</span><span class="es"><strong>El modelo:</strong> este diseño adapta el embudo QR de Amazon (2026, ~130,000 correos) — dividido en dos, porque un reporte de emergencia y una llamada legislativa son acciones distintas.</span></li>
+  </ul>
+</section>
+
+<footer>
+  <p><span class="en">Independent routing hub — not owned by or affiliated with StopICE, People Over Papers, Indivisible, the Immigrant Defense Project, or the End The ICE Age campaign. It links to their public tools and to official U.S. House, Senate, and Capitol Switchboard resources. Nothing entered on this page is collected, stored, or transmitted by this page. Report from a safe distance; never approach, follow, or interfere.</span><span class="es">Centro de enrutamiento independiente — no pertenece ni está afiliado a StopICE, People Over Papers, Indivisible, el Immigrant Defense Project ni la campaña End The ICE Age. Nada de lo que escribas en esta página se recopila, guarda o transmite. Reporta desde una distancia segura; nunca te acerques, sigas ni interfieras.</span></p>
+</footer>
+</div>
+
+<script>
+function setLang(l){
+  document.body.classList.toggle('lang-es', l==='es');
+  document.documentElement.lang = l;
+  document.getElementById('btnEn').setAttribute('aria-pressed', l==='en');
+  document.getElementById('btnEs').setAttribute('aria-pressed', l==='es');
+}
+if((navigator.language||'').toLowerCase().indexOf('es')===0){ setLang('es'); }
+
+(function(){
+  var now = new Date();
+  document.getElementById('rTime').value = now.toLocaleString();
+})();
+
+function checkText(){
+  var desc = document.getElementById('rDesc').value + ' ' + document.getElementById('rLoc').value;
+  var flags = [];
+  if(/\b(apt|apartment|suite|ste|unit|#)\s*\.?\s*\d+/i.test(desc)) flags.push('apartment/unit number');
+  if(/\b\d{1,5}\s+[A-Za-z]+\s+(st|street|ave|avenue|blvd|rd|road|dr|drive)\s*,?\s*(apt|#|unit)/i.test(desc)) flags.push('exact address with unit');
+  if(/\b[A-Z]{2}\s?-?\s?\d{3,4}\b|\b[A-Z]\d[A-Z]\s?\d[A-Z]\d\b/i.test(desc) || /\bplate\b/i.test(desc)) flags.push('possible license plate');
+  var w = document.getElementById('rWarn');
+  if(flags.length){
+    w.textContent = 'Hold on — this looks like it may include: ' + flags.join(', ') + '. Remove exact apartment numbers, full home addresses, and license plates before sending. Cross streets and ZIP are enough.';
+    w.classList.add('show');
+    return false;
+  }
+  w.classList.remove('show'); w.textContent='';
+  return true;
+}
+document.getElementById('rDesc').addEventListener('input', checkText);
+document.getElementById('rLoc').addEventListener('input', checkText);
+
+function buildReportText(){
+  var loc = document.getElementById('rLoc').value.trim() || '[location]';
+  var type = document.getElementById('rType').value;
+  var desc = document.getElementById('rDesc').value.trim() || '[description]';
+  var time = document.getElementById('rTime').value.trim();
+  return 'REPORT — ' + type + '\nLocation: ' + loc + '\nTime: ' + time + '\nWhat I saw: ' + desc + '\n(Reported from a safe distance. No names, faces, apartment numbers, or plates included.)';
+}
+function composeReport(mode){
+  if(!checkText()){
+    document.getElementById('rWarn').scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  var text = buildReportText();
+  var out = document.getElementById('rOut');
+  if(mode==='sms'){
+    out.textContent = text + '\n\n— Opening your messaging app now. Review before you send.';
+    out.classList.add('show');
+    var smsLink = document.createElement('a');
+    smsLink.href = 'sms:8773222299?&body=' + encodeURIComponent(text);
+    document.body.appendChild(smsLink);
+    smsLink.click();
+    smsLink.remove();
+  } else {
+    out.textContent = text;
+    out.classList.add('show');
+    if(navigator.clipboard){ navigator.clipboard.writeText(text); }
+  }
+}
+function useLocation(){
+  var hint = document.getElementById('geoHint');
+  if(!navigator.geolocation){ hint.textContent='Geolocation is not available on this device — type cross streets or ZIP instead.'; return; }
+  hint.textContent='Getting your location…';
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var v = pos.coords.latitude.toFixed(5) + ', ' + pos.coords.longitude.toFixed(5);
+    document.getElementById('rLoc').value = 'Near GPS ' + v;
+    hint.textContent='Location filled from your device. It stays in this form until you choose to send it — consider replacing it with cross streets for extra privacy.';
+  }, function(){ hint.textContent='Location was not shared — type cross streets or ZIP instead.'; });
+}
+function findReps(){
+  var zip = document.getElementById('zip').value.trim();
+  var hint = document.getElementById('zipHint');
+  if(!/^\d{5}$/.test(zip)){ hint.textContent='Enter a 5-digit ZIP so the official finders can route you.'; return; }
+  hint.textContent='Opening the official House finder and Senate contact page — or skip the lookup and call the Capitol Switchboard at (202) 224-3121 with this ZIP.';
+  window.open('https://www.house.gov/representatives/find-your-representative', '_blank');
+  window.open('https://www.senate.gov/senators/senators-contact.htm', '_blank');
+}
+</script>
+<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v1 &middot; Dec 4, 2026</p></body>
+</html>
