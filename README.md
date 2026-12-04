@@ -29,3 +29,7 @@ The print pack (posters, sticker sheet, Know Your Rights card, distributor log) 
 ## Status
 
 This is an independent routing layer. It is not owned by, affiliated with, or endorsed by StopICE, the Immigrant Defense Project, Detention Watch Network, Indivisible, or People Over Papers. Verify destinations yourself before a large print run — organizations change URLs.
+
+## Design v2 (Dec 4, 2026)
+
+Template v2 overhauled the layout without changing any content or destination: sticky top bar (brand + EN/ES) and sticky bottom action bar (Report / Call / Legal Help) on all four pages, a "What do you need right now?" situation picker on the hub, tools tucked into accordions so the hub reads as a launcher, and a breadcrumb strip on each track page. The v1 design is kept in the local `v1-backup/` folder, not in this repo.

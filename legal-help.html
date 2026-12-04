@@ -137,6 +137,25 @@
     .recbtn,.mediaactions,.btn911{break-inside:avoid}
     body{font-size:12pt}
   }
+
+.langbar{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.hotline,.right,.linkcard,.privacybox,.warnbox{box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.08)}
+.actionbar{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px)}
+.actionbar a{background:var(--red)}
+.actionbar a.b{background:#175cd3}
+.actionbar a.c{background:#b54708}
+
+/* ---- Template v2 chrome (Dec 4 2026): sticky bars, softer cards ---- */
+.wrap{padding-bottom:130px}
+.crumbs{font-size:14.5px;font-weight:700;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 8px}
+.crumbs a{color:inherit}
+.crumbs [aria-current="page"]{opacity:.55}
+.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:50;border-top:2px solid var(--ink);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.actionbar .inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.actionbar a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-weight:800;text-decoration:none;color:#fff;font-size:16px;text-align:center}
+.actionbar a[aria-current="page"]{opacity:.55}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+@media print{.actionbar,.crumbs{display:none!important}}
 </style>
 </head>
 <body>
@@ -150,6 +169,8 @@
 </div>
 
 <div class="wrap">
+  <div class="crumbs"><a href="index.html" data-i18n="nav_hub">← Hub</a><span aria-hidden="true"> · </span><a href="report.html" data-i18n="nav_report">Report</a><span aria-hidden="true"> · </span><a href="call.html" data-i18n="nav_call">Call</a><span aria-hidden="true"> · </span><span aria-current="page" data-i18n="nav_legal">Legal Help</span></div>
+
 
   <!-- Emergency strip -->
   <div class="emergency">
@@ -320,6 +341,10 @@
   var STR = {
     es: {
       brandSuffix:"Ayuda Legal",
+      nav_report: "Reportar",
+      nav_call: "Llamar",
+      nav_legal: "Ayuda Legal",
+      nav_hub: "← Centro",
       emTitle:"¿Agentes de ICE te están interrogando o deteniendo?",
       emBody:"Mantén la calma. Tienes derechos — están primero aquí abajo, luego una forma de grabar lo que está pasando, y después las líneas de ayuda legal a las que puedes llamar con un solo toque.",
       call911:"¿Peligro inmediato? Llama al 911",
@@ -573,5 +598,12 @@
 
 })();
 </script>
-<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v1 &middot; Dec 4, 2026</p></body>
+<nav class="actionbar" aria-label="Quick actions">
+  <div class="inner">
+    <a class="a" href="report.html" data-i18n="nav_report">Report</a>
+    <a class="b" href="call.html" data-i18n="nav_call">Call</a>
+    <a class="c" href="legal-help.html" data-i18n="nav_legal" aria-current="page">Legal Help</a>
+  </div>
+</nav>
+<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v2 &middot; Dec 4, 2026</p></body>
 </html>
