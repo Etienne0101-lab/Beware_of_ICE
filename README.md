@@ -33,3 +33,7 @@ This is an independent routing layer. It is not owned by, affiliated with, or en
 ## Design v2 (Dec 4, 2026)
 
 Template v2 overhauled the layout without changing any content or destination: sticky top bar (brand + EN/ES) and sticky bottom action bar (Report / Call / Legal Help) on all four pages, a "What do you need right now?" situation picker on the hub, tools tucked into accordions so the hub reads as a launcher, and a breadcrumb strip on each track page. The v1 design is kept in the local `v1-backup/` folder, not in this repo.
+
+## Landing content v3 (Dec 4, 2026)
+
+The hub gained a landing section between the hero and the situation picker, in the same v2 template: "What is this?" (a community safety hub that does three things — alert, call, legal help — free, no accounts, EN/ES), "How to use it" (three steps: open it, pick your situation, act), and "What this page does not do" (doesn't send for you, doesn't track you, isn't legal advice, isn't the organizations). No splash page in front of the tools — an extra click would slow down an emergency report.

@@ -149,6 +149,23 @@ table.log th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color
 .touch{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .touch div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
 .touch b{display:block;margin-bottom:4px}
+/* ---- landing intro (v3): what it is / how to use it ---- */
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:22px 0;box-shadow:var(--shadow)}
+.intro h2{font-size:1.8rem;margin:4px 0 12px}
+.intro p{margin:0 0 12px}
+.intro p:last-child{margin-bottom:0}
+.steps{display:grid;gap:12px;margin:18px 0 6px}
+@media(min-width:720px){.steps{grid-template-columns:1fr 1fr 1fr}}
+.stepcard{background:var(--surface2);border-radius:14px;padding:18px}
+.stepcard h3{font-size:1.15rem;margin:10px 0 6px}
+.stepcard p{margin:0;font-size:.97rem}
+.stepnum{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:900;font-size:17px;font-family:Georgia,serif}
+.stepnum.a{background:var(--red)} .stepnum.b{background:var(--blue)} .stepnum.c{background:var(--amber)}
+.notdo{background:var(--surface2);border:1px dashed var(--muted);border-radius:14px;padding:16px 18px;margin-top:18px}
+.notdo strong{display:block;margin-bottom:8px}
+.notdo ul{margin:0;padding-left:20px}
+.notdo li{margin-bottom:6px;font-size:.97rem}
+.notdo li:last-child{margin-bottom:0}
 .hotlines{display:grid;gap:10px;margin:14px 0}
 .hotlines a{display:flex;justify-content:space-between;gap:12px;background:var(--surface2);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:700}
 .hotlines a span:last-child{color:var(--red);white-space:nowrap}
@@ -198,6 +215,33 @@ footer a{color:inherit}
     <span class="es">Esta es una página estática de enrutamiento. Nada de lo que escribas aquí se guarda ni se envía a ningún servidor. La herramienta de reporte compone un mensaje de texto o un bloque copiable <em>en tu teléfono</em> — tú lo envías. La herramienta de llamada te da números y un guión — tú marcas. Este centro es independiente: enlaza a StopICE, People Over Papers (iceout.org), Indivisible y el Immigrant Defense Project / campaña End The ICE Age, y no pertenece ni está afiliado a ninguno de ellos.</span></p>
   </details>
 </header>
+
+<!-- ============ LANDING: WHAT IT IS / HOW TO USE IT ============ -->
+<section class="intro" id="about" aria-labelledby="about-h">
+  <div class="kicker red"><span class="en">What is this?</span><span class="es">¿Qué es esto?</span></div>
+  <h2 id="about-h"><span class="en">A community safety hub that fits in a pocket</span><span class="es">Un centro de seguridad comunitaria que cabe en un bolsillo</span></h2>
+  <p><span class="en">Beware of ICE is a free community safety hub. It does three things, and only three things: it helps you <strong>alert your neighbors</strong> when you see immigration enforcement in your area, it helps you <strong>call Congress</strong> to demand an end to ICE detention and funding, and it connects you to <strong>free legal help</strong> if you or someone you love is detained or questioned. There are no accounts, no downloads, and nothing to install — it opens in any phone browser, in English or Spanish, from a printed QR code, a link, or a text message.</span><span class="es">Beware of ICE es un centro comunitario de seguridad gratuito. Hace tres cosas, y solo tres cosas: te ayuda a <strong>alertar a tus vecinos</strong> cuando ves operativos de inmigración en tu zona, te ayuda a <strong>llamar al Congreso</strong> para exigir el fin de la detención y los fondos de ICE, y te conecta con <strong>ayuda legal gratuita</strong> si a ti o a alguien que quieres lo detienen o lo interrogan. No hay cuentas, no hay descargas, no hay nada que instalar — se abre en cualquier navegador de teléfono, en inglés o español, desde un código QR impreso, un enlace o un mensaje de texto.</span></p>
+  <p><span class="en">It was built for neighbors and witnesses first — the person on the street who sees something and has thirty seconds — and for families, organizers, and the groups handing out Know Your Rights cards in churches, libraries, and bodegas.</span><span class="es">Fue creado primero para vecinos y testigos — la persona en la calle que ve algo y tiene treinta segundos — y para familias, organizadores y los grupos que reparten tarjetas Conoce Tus Derechos en iglesias, bibliotecas y bodegas.</span></p>
+</section>
+
+<section class="intro" id="how" aria-labelledby="how-h">
+  <div class="kicker blue"><span class="en">How to use it</span><span class="es">Cómo se usa</span></div>
+  <h2 id="how-h"><span class="en">Three steps. No account. No waiting.</span><span class="es">Tres pasos. Sin cuenta. Sin espera.</span></h2>
+  <div class="steps">
+    <div class="stepcard"><span class="stepnum a" aria-hidden="true">1</span><h3><span class="en">Open it</span><span class="es">Ábrelo</span></h3><p><span class="en">Scan a QR code, tap a link, or type the address. No app, no account, no sign-up — it just opens.</span><span class="es">Escanea un código QR, toca un enlace o escribe la dirección. Sin aplicación, sin cuenta, sin registro — simplemente se abre.</span></p></div>
+    <div class="stepcard"><span class="stepnum b" aria-hidden="true">2</span><h3><span class="en">Pick your situation</span><span class="es">Elige tu situación</span></h3><p><span class="en">Tell the page what you need right now: report what you see, call Congress, or get legal help. Each choice opens one tool — never a menu that makes you hunt.</span><span class="es">Dile a la página qué necesitas ahora mismo: reportar lo que ves, llamar al Congreso u obtener ayuda legal. Cada opción abre una herramienta — nunca un menú que te haga buscar.</span></p></div>
+    <div class="stepcard"><span class="stepnum c" aria-hidden="true">3</span><h3><span class="en">Act — and you're done</span><span class="es">Actúa — y listo</span></h3><p><span class="en">A report takes about thirty seconds: allow location, tap Send. A call takes about two minutes: read the script. Legal help is one tap on a hotline. Nothing you type is saved — you send everything from your own phone.</span><span class="es">Un reporte toma unos treinta segundos: permite tu ubicación, toca Enviar. Una llamada toma unos dos minutos: lee el guion. La ayuda legal es un toque en una línea directa. Nada de lo que escribas se guarda — todo lo envías desde tu propio teléfono.</span></p></div>
+  </div>
+  <div class="notdo">
+    <strong><span class="en">What this page does not do</span><span class="es">Lo que esta página no hace</span></strong>
+    <ul>
+      <li><span class="en">It doesn't send anything for you — a web page can't text or call on its own, so you always press Send or dial yourself.</span><span class="es">No envía nada por ti — una página web no puede enviar mensajes ni llamar por sí sola, así que siempre presionas Enviar o marcas tú mismo.</span></li>
+      <li><span class="en">It doesn't track you — no accounts, no cookies, no analytics.</span><span class="es">No te rastrea — sin cuentas, sin cookies, sin analíticas.</span></li>
+      <li><span class="en">It doesn't give legal advice — the rights section is general information, and the hotlines connect you to real lawyers.</span><span class="es">No da asesoría legal — la sección de derechos es información general, y las líneas te conectan con abogados reales.</span></li>
+      <li><span class="en">It isn't StopICE, Indivisible, or any government agency — it's an independent page that links to their public tools.</span><span class="es">No es StopICE, Indivisible ni ninguna agencia del gobierno — es una página independiente que enlaza a sus herramientas públicas.</span></li>
+    </ul>
+  </div>
+</section>
 
 <!-- ============ SITUATION PICKER ============ -->
 <section class="picker" aria-label="What do you need right now?">
@@ -525,5 +569,5 @@ function findReps(){
   window.open('https://www.senate.gov/senators/senators-contact.htm', '_blank');
 }
 </script>
-<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v2 &middot; Dec 4, 2026</p></body>
+<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v3 &middot; Dec 4, 2026</p></body>
 </html>
