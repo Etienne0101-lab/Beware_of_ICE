@@ -19,7 +19,7 @@ and phone numbers are byte-identical to the web version.
 | `android/` | Capacitor Android project (Gradle 8.11.1, compileSdk/targetSdk 35, minSdk 23) |
 | `ios/` | Capacitor iOS project (`ios/App/App.xcworkspace`) |
 | `resources/` | Icon master + all generated sizes + splash screens (see Icons) |
-| `dist/` | Built Android artifacts — `ICEBreaker-debug-v1.0.apk` (5,250,013 bytes, sha256 `b82ada3f…`) + `ICEBreaker-release-unsigned-v1.0.aab` from the first successful Actions build (run #3, Dec 5, 2026; see Build status) |
+| `dist/` | Built Android artifacts — `ICEBreaker-debug-v1.0.apk` (5,250,013 bytes, sha256 `b82ada3f…`) + `ICEBreaker-release-unsigned-v1.0.aab` from the first successful Actions build (run #3, Dec 5, 2026); `ICEBreaker-debug-v4.apk` (5,318,124 bytes, sha256 `79cccd19…`) + `ICEBreaker-release-unsigned-v4.aab` from the v4 build (run #4, Dec 5, 2026; see Build status) |
 
 ## v4 — Dec 5, 2026: Locator, Legal Aid, Court Case, Alerts, Activity Feed
 
@@ -213,6 +213,24 @@ Notes for reproducibility:
   `pod install` anyway — see iOS steps).
 
 ## Build status — READ THIS FIRST
+
+**Dec 5, 2026 — v4 BUILD (GitHub Actions, run #4).**
+Run #4
+(https://github.com/Etienne0101-lab/Beware_of_ICE/actions/runs/47559071260,
+commit `38aa3c7f`, 2m 6s) built both v4 artifacts; they are in `dist/`:
+- `ICEBreaker-debug-v4.apk` — 5,318,124 bytes, sha256
+  `79cccd19ff622f7d1d8802bb268856f7af6f078b3f0ea6af5eb9c6d5bf6bda39`
+- `ICEBreaker-release-unsigned-v4.aab` — 4,147,324 bytes, sha256
+  `d95b768daad6b47d9e150a820d3f4fa090a2c3f8a634cd3346b11d4927b42d62`
+
+Verified before delivery: `aapt2 dump badging` — package
+`com.ecogreen.icebreaker`, version 1.0 (Android version unchanged;
+v4 is the content version), targetSdk 35, MainActivity, label
+`ICEBreaker`; `apksigner verify` — Verifies (v1 + v2); all five new
+pages (locator, legal-aid, court, alerts, feed) + alerts.json +
+sitemap.xml are packaged; packaged index + locator carry the
+"GitHub Pages build v4" stamp; packaged alerts.json has 0 alerts and
+1 update; packaged index.html md5-matches `www/index.html` exactly.
 
 **Dec 5, 2026 — FIRST SUCCESSFUL BUILD (GitHub Actions, run #3).**
 The APK exists and is verified. Run #3
@@ -427,12 +445,13 @@ and re-inject the one bridge line (see above), then `npm run sync`.
 
 ## Honest limits
 
-- **Android APK/AAB: built and verified** (GitHub Actions run #3,
-  Dec 5, 2026 — `dist/ICEBreaker-debug-v1.0.apk` + the unsigned release
-  AAB; see Build status). What is **not** yet proven is installing and
-  running it on a real phone — that is Stephen's first-install test.
-  Local Gradle builds remain blocked by the sandbox's `other_tcp`
-  denial for Java (see Build status).
+- **Android APK/AAB: built and verified** (GitHub Actions run #4,
+  Dec 5, 2026 — `dist/ICEBreaker-debug-v4.apk` + the unsigned release
+  AAB; the v1.0 APK from run #3 is also in `dist/`; see Build status).
+  What is **not** yet proven is installing and running it on a real
+  phone — that is Stephen's first-install test. Local Gradle builds
+  remain blocked by the sandbox's `other_tcp` denial for Java (see
+  Build status).
 - **No iOS binary exists** — cannot compile on Linux; needs a Mac.
 - **No store accounts, no signing keys, no payments** were created.
   Play Console ($25) and Apple Developer ($99/yr) are Stephen's.
