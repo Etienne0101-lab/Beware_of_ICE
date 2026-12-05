@@ -1,0 +1,83 @@
+name: Build Android APK
+
+# Builds the ICEBreaker debug APK (and the unsigned release AAB) with the
+# project's own Gradle setup. The app lives under icebreaker/ in this repo
+# (the Beware of ICE site lives at the repo root); the workflow itself must
+# live at the repo-root .github/workflows/ — GitHub only runs workflows
+# from there. Runs on push to main (icebreaker/**) and on manual dispatch.
+# The APK is uploaded as a build artifact — download it from the run's page.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'icebreaker/**'
+      - '.github/workflows/build-android.yml'
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: icebreaker
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      # The snapshot-push tool only carries UTF-8 text, so every binary in
+      # the app (PNG icons/splash + the Gradle wrapper jar) is stored as
+      # base64 under icebreaker/assets-b64/ and restored here first.
+      - name: Restore binary assets
+        run: bash scripts/decode-assets.sh
+
+      # Snapshot pushes do not preserve the executable bit, so restore it.
+      - name: Make gradlew executable
+        run: chmod +x android/gradlew
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: icebreaker/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync Capacitor Android
+        run: npx cap sync android
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 35
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+
+      - name: Build debug APK
+        run: cd android && ./gradlew assembleDebug --console=plain
+
+      - name: Build release AAB (unsigned)
+        run: cd android && ./gradlew bundleRelease --console=plain
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: icebreaker-debug-apk
+          path: icebreaker/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Upload release AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: icebreaker-release-aab-unsigned
+          path: icebreaker/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
