@@ -126,8 +126,44 @@ Notes for reproducibility:
 
 ## Build status — READ THIS FIRST
 
-**No Android artifact has been built yet, and the reason is specific
-and fixable — it is not the project.**
+**Dec 5, 2026 — FIRST SUCCESSFUL BUILD (GitHub Actions, run #3).**
+The APK exists and is verified. Run #3
+(https://github.com/Etienne0101-lab/Beware_of_ICE/actions/runs/47554740877,
+commit `ed56eaae`, 2m 50s) built both artifacts; they are in `dist/`:
+- `ICEBreaker-debug-v1.0.apk` — 5,250,013 bytes, sha256
+  `b82ada3f0eaf409117ee447a69d674212284e1796e7bd1aaf6e43f409b74494a`
+- `ICEBreaker-release-unsigned-v1.0.aab` — 4,089,374 bytes, sha256
+  `aec91a16c7679d0f175dad118056489e953b0c4669ac9ad66cd76e4a90c6868c`
+
+Verified before delivery: `aapt2 dump badging` — package
+`com.ecogreen.icebreaker`, version 1.0, targetSdk 35, launchable activity
+`MainActivity`, label `ICEBreaker`; `apksigner verify` — Verifies (v1 +
+v2 schemes, the normal debug signature); the packaged `index.html`
+md5-matches `www/index.html` exactly and carries the "GitHub Pages
+build v3" stamp + the `capacitor-bridge.js` line; launcher icons present
+in all densities; the AAB contains `base/manifest`, `base/dex`, and
+`base/assets/public/index.html`. What is **not** yet proven: installing
+and running it on a real phone (geolocation prompt, external links,
+tel:/sms:) — that is Stephen's first-install test.
+
+How run #3 got there (all three runs are in the repo's Actions history):
+run #1 failed at "Set up Android SDK" — `android-actions/setup-android@v3`
+is broken on current runners (tries to install the obsolete `tools`
+package); fixed by installing the SDK directly from Google's
+commandline-tools zip (`commandlinetools-linux-17093898_latest.zip`).
+Run #2 failed at "Build debug APK" — `invalid source release: 21`:
+Capacitor 7's Android library compiles with Java 21
+(`sourceCompatibility JavaVersion.VERSION_21` in
+`@capacitor/android/capacitor/build.gradle`), but the workflow installed
+JDK 17; fixed by installing JDK 21 (Gradle 8.11 + AGP 8.7.2 both run on
+21). **Capacitor 7 requires JDK 21 — do not downgrade the workflow's
+`java-version` back to 17.**
+
+**Local Gradle builds still cannot run in this sandbox** (see below) —
+the Actions path is the only working build route.
+
+No Android artifact has been built yet locally, and the reason is specific
+and fixable — it is not the project.
 
 The Gradle build fails in this sandbox with:
 
@@ -194,10 +230,14 @@ does not exist; the app lives under `icebreaker/` in `Beware_of_ICE`).
   only runs workflows from the repo-root `.github/`).
 - **What it does:** on push to `main` (paths `icebreaker/**`) or manual
   dispatch, the Ubuntu runner restores the PNG assets, runs
-  `npm ci` + `npx cap sync android`, installs JDK 17 + Android SDK 35,
+  `npm ci` + `npx cap sync android`, installs JDK 21 + Android SDK 35
+  (SDK installed directly from Google's commandline-tools zip —
+  `android-actions/setup-android@v3` is broken on current runners),
   runs `./gradlew assembleDebug` and `./gradlew bundleRelease`, and
   uploads two artifacts: `icebreaker-debug-apk` (the installable APK)
   and `icebreaker-release-aab-unsigned` (for the Play Console later).
+  First success: run #3, Dec 5, 2026 (commit `ed56eaae`) — see Build
+  status above for the verified artifacts in `dist/`.
 - **Getting the APK:** open the workflow run on GitHub → Artifacts →
   download `icebreaker-debug-apk` → install `app-debug.apk` on a phone.
 - **Binary assets:** the snapshot-push tool only carries UTF-8 text, so
@@ -299,9 +339,12 @@ and re-inject the one bridge line (see above), then `npm run sync`.
 
 ## Honest limits
 
-- **No Android APK/AAB exists yet** — blocked by the sandbox's
-  `other_tcp` denial for Java (see Build status). The project is
-  otherwise build-ready.
+- **Android APK/AAB: built and verified** (GitHub Actions run #3,
+  Dec 5, 2026 — `dist/ICEBreaker-debug-v1.0.apk` + the unsigned release
+  AAB; see Build status). What is **not** yet proven is installing and
+  running it on a real phone — that is Stephen's first-install test.
+  Local Gradle builds remain blocked by the sandbox's `other_tcp`
+  denial for Java (see Build status).
 - **No iOS binary exists** — cannot compile on Linux; needs a Mac.
 - **No store accounts, no signing keys, no payments** were created.
   Play Console ($25) and Apple Developer ($99/yr) are Stephen's.
