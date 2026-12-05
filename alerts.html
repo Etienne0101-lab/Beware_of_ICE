@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ICE Activity Alerts — Get Notified Near You | Beware of ICE</title>
+<meta name="description" content="Get alerted when ICE activity is reported near you. Subscribe by ZIP code and alert type — feed-based alerts, no account, nothing sent to a server." />
+<link rel="canonical" href="https://etienne0101-lab.github.io/Beware_of_ICE/alerts.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Beware of ICE" />
+<meta property="og:title" content="ICE Activity Alerts — Get Notified Near You | Beware of ICE" />
+<meta property="og:description" content="Get alerted when ICE activity is reported near you. Subscribe by ZIP code and alert type — feed-based alerts, no account, nothing sent to a server." />
+<meta property="og:url" content="https://etienne0101-lab.github.io/Beware_of_ICE/alerts.html" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="ICE Activity Alerts — Get Notified Near You | Beware of ICE" />
+<meta name="twitter:description" content="Get alerted when ICE activity is reported near you. Subscribe by ZIP code and alert type — feed-based alerts, no account, nothing sent to a server." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://etienne0101-lab.github.io/Beware_of_ICE/#website",
+      "name": "Beware of ICE",
+      "url": "https://etienne0101-lab.github.io/Beware_of_ICE/",
+      "inLanguage": [
+        "en",
+        "es"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "ICE Activity Alerts \u2014 Get Notified Near You | Beware of ICE",
+      "url": "https://etienne0101-lab.github.io/Beware_of_ICE/alerts.html",
+      "description": "Get alerted when ICE activity is reported near you. Subscribe by ZIP code and alert type \u2014 feed-based alerts, no account, nothing sent to a server.",
+      "isPartOf": {
+        "@id": "https://etienne0101-lab.github.io/Beware_of_ICE/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "Beware of ICE",
+      "url": "https://etienne0101-lab.github.io/Beware_of_ICE/",
+      "description": "Independent community safety hub: report ICE activity, call Congress, and find free legal help."
+    }
+  ]
+}
+</script>
+<style> + header/picker/cards/actionbar patterns
+  onto report.html, call.html and legal-help.html; keep each page's own
+  tools and copy, only the chrome changes. Content below is the v1 hub copy
+  unchanged (same verified numbers, bills, links, safety rules).
+  TOKENS: --ink #17150f, --paper #f7f5f0, track red #b42318 / blue #175cd3 /
+  amber #b54708. Radius 20px cards, 999px pills. Touch target 52px min.
+  LAYOUT: phone-first single column (max 720px), sticky top bar + sticky
+  bottom action bar; desktop widens to 1080px with 3-up cards and 2-up tools.
+  DYNAMIC: EN/ES toggle, situation picker (opens + highlights a track),
+  <details> accordions for the tools, sources and distributor log.
+-->
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece5; --ink:#17150f; --muted:#5c574c; --line:#d9d3c4;
+  --red:#b42318; --red-dark:#7a150d; --red-bg:#fdf0ee; --amber:#b54708; --amber-bg:#fef6e7;
+  --blue:#175cd3; --blue-dark:#0b3a8a; --blue-bg:#eef4ff; --teal:#067647; --teal-bg:#ecfdf3;
+  --focus:#175cd3; --radius:20px; --shadow:0 1px 2px rgba(23,21,15,.06),0 8px 24px rgba(23,21,15,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141310; --surface:#1e1d19; --surface2:#26251f; --ink:#f2efe6; --muted:#b8b2a2; --line:#3a382e;
+  --red:#ff6b5e; --red-dark:#ffb3ab; --red-bg:#2e1713; --amber:#fdb022; --amber-bg:#2c2110;
+  --blue:#84adff; --blue-dark:#b2ccff; --blue-bg:#16233d; --teal:#32d583; --teal-bg:#0e2a1d; --focus:#84adff;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+a{color:var(--blue)} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 120px}
+@media(min-width:1100px){.wrap{max-width:1080px}}
+/* ---- sticky top bar ---- */
+.topbar{position:sticky;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;margin:0 -18px;padding-left:18px;padding-right:18px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar strong{font-size:.95rem;letter-spacing:.02em}
+.langtoggle{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
+.langtoggle button{border:0;background:var(--surface);color:var(--ink);font-weight:700;padding:8px 16px;cursor:pointer;font-size:15px;min-height:40px}
+.langtoggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.es{display:none} body.lang-es .es{display:revert} body.lang-es .en{display:none}
+body.lang-es span.es{display:inline} body.lang-es p.es,body.lang-es li.es,body.lang-es h1.es,body.lang-es h2.es,body.lang-es h3.es,body.lang-es div.es,body.lang-es summary.es{display:block}
+/* ---- hero ---- */
+.hero{padding:28px 0 6px}
+.eyebrow{font-weight:800;letter-spacing:.09em;text-transform:uppercase;font-size:.78rem;color:var(--red)}
+.hero h1{font-size:clamp(2.1rem,7vw,3.6rem);letter-spacing:-.01em;margin-top:6px}
+.hero h1 .a{color:var(--red)} .hero h1 .b{color:var(--blue)}
+.hero p.lede{font-size:1.14rem;max-width:46rem;margin:14px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:600}
+.chip b{color:var(--red)} .chip:nth-child(2) b{color:var(--blue)} .chip:nth-child(3) b{color:var(--amber)}
+details.honest{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:18px 0 0;box-shadow:var(--shadow)}
+details.honest summary{cursor:pointer;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.85rem;list-style:none}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::after{content:" +";float:right;font-size:1.1rem}
+details.honest[open ] summary::after{content:" −"}
+details.honest p{margin:10px 0 0;font-size:.98rem}
+/* ---- situation picker ---- */
+.picker{margin:26px 0 6px}
+.picker h2{font-size:1.35rem;margin-bottom:10px}
+.pickgrid{display:grid;gap:10px}
+@media(min-width:720px){.pickgrid{grid-template-columns:1fr 1fr 1fr}}
+.pick{appearance:none;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:16px 18px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--shadow)}
+.pick strong{display:block;font-size:1.08rem}
+.pick span{font-size:.93rem;color:var(--muted)}
+.pick[data-track="a"].sel{border-color:var(--red);box-shadow:0 0 0 3px var(--red-bg),var(--shadow)}
+.pick[data-track="b"].sel{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-bg),var(--shadow)}
+.pick[data-track="c"].sel{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-bg),var(--shadow)}
+.pick .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.pick[data-track="a"] .dot{background:var(--red)} .pick[data-track="b"] .dot{background:var(--blue)} .pick[data-track="c"] .dot{background:var(--amber)}
+/* ---- track cards ---- */
+.split{display:grid;gap:16px;margin:22px 0}
+@media(min-width:720px){.split{grid-template-columns:1fr 1fr 1fr}}
+.trackcard{border-radius:var(--radius);padding:24px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.trackcard.a{background:linear-gradient(160deg,#d92d20,#7a150d)}
+.trackcard.b{background:linear-gradient(160deg,#175cd3,#0b3a8a)}
+.trackcard.c{background:linear-gradient(160deg,#b54708,#7a2c05)}
+.trackcard .tag{font-weight:800;letter-spacing:.08em;font-size:.78rem;text-transform:uppercase;opacity:.92}
+.trackcard h2{font-size:1.65rem;margin:8px 0 10px;color:#fff}
+.trackcard p{margin:0 0 16px;opacity:.96;flex:1}
+.trackcard .time{font-size:.85rem;font-weight:700;opacity:.9;margin-bottom:14px}
+.bigbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#17150f;font-weight:800;text-decoration:none;border-radius:999px;padding:14px 22px;font-size:1.02rem;min-height:52px;border:0;cursor:pointer;text-align:center}
+.bigbtn.ghostlink{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);margin-top:10px;padding:10px 18px;min-height:44px;font-size:.95rem}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(180,35,24,.45)}100%{box-shadow:0 0 0 18px rgba(180,35,24,0)}}
+.trackcard.flash{animation:pulse .9s ease-out 2}
+/* ---- tool accordions ---- */
+details.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:18px 0;box-shadow:var(--shadow);overflow:hidden}
+details.tool.a{border-top:8px solid var(--red)} details.tool.b{border-top:8px solid var(--blue)} details.tool.c{border-top:8px solid var(--amber)}
+details.tool summary{cursor:pointer;padding:20px 22px;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+details.tool summary::-webkit-details-marker{display:none}
+details.tool summary .kicker{font-weight:800;letter-spacing:.07em;text-transform:uppercase;font-size:.78rem}
+details.tool.a summary .kicker{color:var(--red)} details.tool.b summary .kicker{color:var(--blue)} details.tool.c summary .kicker{color:var(--amber)}
+details.tool summary h2{font-size:1.55rem;flex-basis:100%}
+details.tool summary .hintline{font-size:.93rem;color:var(--muted)}
+details.tool summary::after{content:"+";margin-left:auto;font-size:1.5rem;font-weight:700;line-height:1}
+details.tool[open ] summary::after{content:"−"}
+.toolbody{padding:0 22px 24px}
+.kicker{font-weight:800;letter-spacing:.07em;text-transform:uppercase;font-size:.78rem}
+.kicker.red{color:var(--red)} .kicker.blue{color:var(--blue)}
+.safety{background:var(--amber-bg);border:2px solid var(--amber);border-radius:12px;padding:14px 16px;font-weight:600;margin:14px 0}
+.safety strong{color:var(--amber)}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input[type="text"],input[type="tel"],select,textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:17px;font-family:inherit}
+textarea{min-height:110px}
+.hint{font-size:.9rem;color:var(--muted);margin-top:4px}
+.warnbox{display:none;background:var(--red-bg);border:2px solid var(--red);border-radius:10px;padding:12px 14px;margin-top:10px;font-weight:600}
+.warnbox.show{display:block}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 20px;font-weight:800;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;min-height:52px;text-align:center}
+.btn.red{background:var(--red);color:#fff}.btn.blue{background:var(--blue);color:#fff}
+.btn.amber{background:var(--amber);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.teal{background:var(--teal);color:#fff}
+.output{display:none;background:var(--surface2);border:1px dashed var(--muted);border-radius:12px;padding:16px;margin-top:16px;white-space:pre-wrap;word-break:break-word;font-size:1rem}
+.output.show{display:block}
+.salute{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.salute div{background:var(--red-bg);border-radius:12px;padding:12px}
+.salute b{display:block;font-size:1.3rem;color:var(--red)}
+.script{background:var(--blue-bg);border-radius:12px;padding:18px;font-size:1.08rem;margin:14px 0}
+.script p{margin:0 0 10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+.mini{background:var(--surface2);border-radius:12px;padding:16px}
+.mini h3{font-size:1.1rem;margin-bottom:6px}
+.mini p{margin:0 0 10px;font-size:.95rem}
+/* ---- track pages + misc ---- */
+.pagegrid{display:grid;gap:16px;margin-top:16px}
+@media(min-width:720px){.pagegrid{grid-template-columns:1fr 1fr 1fr}}
+.pagecard{background:var(--surface2);border-radius:14px;padding:20px}
+.pagecard.a{border-top:8px solid var(--red)} .pagecard.b{border-top:8px solid var(--blue)} .pagecard.c{border-top:8px solid var(--amber)}
+.pagecard .tag{font-weight:800;letter-spacing:.07em;font-size:.78rem;text-transform:uppercase}
+.pagecard.a .tag{color:var(--red)} .pagecard.b .tag{color:var(--blue)} .pagecard.c .tag{color:var(--amber)}
+.pagecard h3{font-size:1.3rem;margin:4px 0 8px}
+.pagecard p{margin:0 0 14px}
+.pagecard .url{font-size:.82rem;word-break:break-all;color:var(--muted);margin-top:12px}
+section.plain{margin:26px 0}
+section.plain h2{font-size:1.8rem;margin:4px 0 10px}
+table.log{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}
+table.log th,table.log td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.log th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.touch{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.touch div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.touch b{display:block;margin-bottom:4px}
+/* ---- landing intro (v3): what it is / how to use it ---- */
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:22px 0;box-shadow:var(--shadow)}
+.intro h2{font-size:1.8rem;margin:4px 0 12px}
+.intro p{margin:0 0 12px}
+.intro p:last-child{margin-bottom:0}
+.steps{display:grid;gap:12px;margin:18px 0 6px}
+@media(min-width:720px){.steps{grid-template-columns:1fr 1fr 1fr}}
+.stepcard{background:var(--surface2);border-radius:14px;padding:18px}
+.stepcard h3{font-size:1.15rem;margin:10px 0 6px}
+.stepcard p{margin:0;font-size:.97rem}
+.stepnum{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:900;font-size:17px;font-family:Georgia,serif}
+.stepnum.a{background:var(--red)} .stepnum.b{background:var(--blue)} .stepnum.c{background:var(--amber)}
+.notdo{background:var(--surface2);border:1px dashed var(--muted);border-radius:14px;padding:16px 18px;margin-top:18px}
+.notdo strong{display:block;margin-bottom:8px}
+.notdo ul{margin:0;padding-left:20px}
+.notdo li{margin-bottom:6px;font-size:.97rem}
+.notdo li:last-child{margin-bottom:0}
+.hotlines{display:grid;gap:10px;margin:14px 0}
+.hotlines a{display:flex;justify-content:space-between;gap:12px;background:var(--surface2);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:700}
+.hotlines a span:last-child{color:var(--red);white-space:nowrap}
+footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+footer a{color:inherit}
+.small{font-size:.9rem;color:var(--muted)}
+/* ---- sticky bottom action bar ---- */
+.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.actionbar .inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.actionbar a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-weight:800;text-decoration:none;color:#fff;font-size:.98rem;text-align:center}
+.actionbar a.a{background:var(--red)} .actionbar a.b{background:var(--blue)} .actionbar a.c{background:var(--amber)}
+@media(min-width:1100px){.actionbar .inner{max-width:1080px}}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .trackcard.flash{animation:none} }
+@media print{
+  body{background:#fff;color:#000;font-size:12pt}
+  .topbar,.actionbar,.picker{display:none!important}
+  details.tool,details.honest{display:block}
+  .trackcard{break-inside:avoid;border:1px solid #000}
+  a{color:#000;text-decoration:none}
+}
+</style>
+<style>
+/* ---- v4 additions: crumbs nav, directory cards, alert/feed pieces ---- */
+.crumbs{font-size:14.5px;font-weight:700;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 8px}
+.crumbs a{color:inherit}
+.crumbs [aria-current="page"]{opacity:.55}
+.orggrid{display:grid;gap:12px;margin:16px 0}
+@media(min-width:720px){.orggrid{grid-template-columns:1fr 1fr}}
+.orgcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.orgcard h3{font-size:1.15rem;margin:0 0 4px}
+.orgcard .cat{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.orgcard p{margin:0 0 12px;font-size:.96rem}
+.orgcard .tel{font-weight:800}
+.alertbanner{display:none;background:var(--red);color:#fff;border-radius:14px;padding:18px;margin:16px 0;font-weight:700}
+.alertbanner.show{display:block}
+.alertbanner a{color:#fff}
+.feeditem{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}
+.feeditem h3{font-size:1.25rem;margin:6px 0 8px}
+.feeditem p{margin:0}
+.feeditem .meta{font-size:.85rem;color:var(--muted);margin-top:10px}
+.tagpill{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-right:6px}
+.tagpill.sighting{background:var(--red-bg);color:var(--red)}
+.tagpill.detention{background:var(--amber-bg);color:var(--amber)}
+.tagpill.court{background:var(--blue-bg);color:var(--blue)}
+.tagpill.community{background:var(--teal-bg);color:var(--teal)}
+.tagpill.verified{background:var(--teal-bg);color:var(--teal)}
+.tagpill.unverified{background:var(--amber-bg);color:var(--amber)}
+.tagpill.update{background:var(--surface2);color:var(--muted)}
+.savedlist{margin:14px 0}
+.saveditem{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--surface2);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.saveditem .nm{font-weight:700}
+.saveditem .dt{font-size:.9rem;color:var(--muted)}
+.checks{list-style:none;padding:0;margin:12px 0}
+.checks li{padding:8px 0 8px 30px;position:relative}
+.checks li::before{content:"\2713";position:absolute;left:0;top:8px;font-weight:900;color:var(--teal)}
+.checkrow{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}
+.checkrow label{display:flex;align-items:center;gap:8px;font-weight:600;margin:0}
+.checkrow input[type="checkbox"]{width:20px;height:20px;accent-color:var(--red)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <strong>STOPICE &middot; ICE OUT &mdash; QR HUB</strong>
+  <div class="langtoggle" role="group" aria-label="Language / Idioma">
+    <button id="btnEn" aria-pressed="true" onclick="setLang('en')">EN</button>
+    <button id="btnEs" aria-pressed="false" onclick="setLang('es')">ES</button>
+  </div>
+</div>
+<div class="crumbs"><a href="index.html">Hub</a><span aria-hidden="true"> &middot; </span><a href="report.html">Report</a><span aria-hidden="true"> &middot; </span><a href="call.html">Call</a><span aria-hidden="true"> &middot; </span><a href="legal-help.html">Legal Help</a><span aria-hidden="true"> &middot; </span><a href="locator.html">Locator</a><span aria-hidden="true"> &middot; </span><a href="legal-aid.html">Legal Aid</a><span aria-hidden="true"> &middot; </span><a href="court.html">Court Case</a><span aria-hidden="true"> &middot; </span><span aria-current="page">Alerts</span><span aria-hidden="true"> &middot; </span><a href="feed.html">Activity Feed</a></div>
+
+
+<header class="hero">
+  <div class="eyebrow"><span class="en">Alerts &middot; Amber Alert-style, for your area</span><span class="es">Alertas &middot; Estilo Amber Alert, para tu zona</span></div>
+  <h1><span class="en">Get alerted when ICE is near you.</span><span class="es">Recibe alertas cuando ICE est&eacute; cerca de ti.</span></h1>
+  <p class="lede en">Subscribe by ZIP code and this page watches the community feed for you. When ICE activity is reported in your area, you get a banner and an alert card here &mdash; and a notification on your device if you allow them. No account, no server, nothing sent anywhere.</p>
+  <p class="lede es">Suscr&iacute;bete por c&oacute;digo postal y esta p&aacute;gina vigila el feed comunitario por ti. Cuando se reporte actividad de ICE en tu zona, ver&aacute;s un aviso y una tarjeta de alerta aqu&iacute; &mdash; y una notificaci&oacute;n en tu dispositivo si las permites. Sin cuenta, sin servidor, nada se env&iacute;a a ning&uacute;n lugar.</p>
+  <details class="honest">
+    <summary><span class="en">How alerts work &mdash; and what they can&rsquo;t do yet</span><span class="es">C&oacute;mo funcionan las alertas &mdash; y lo que a&uacute;n no pueden</span></summary>
+    <p><span class="en">This is a <strong>feed-based</strong> alert system. The platform team publishes alerts to a public feed; this page checks that feed every 5 minutes while it is open, and alerts you when a new one matches your area. It works in the browser and in the app. <strong>Full push notifications</strong> &mdash; alerts that reach your phone even when the app is closed &mdash; need a Firebase project and come later. For now, keep this page or the app open, or check back often.</span>
+    <span class="es">Este es un sistema de alertas <strong>basado en un feed</strong>. El equipo de la plataforma publica alertas en un feed p&uacute;blico; esta p&aacute;gina lo revisa cada 5 minutos mientras est&aacute; abierta, y te avisa cuando una nueva coincide con tu zona. Funciona en el navegador y en la aplicaci&oacute;n. Las <strong>notificaciones push completas</strong> &mdash; alertas que llegan aunque la aplicaci&oacute;n est&eacute; cerrada &mdash; necesitan un proyecto de Firebase y llegar&aacute;n m&aacute;s adelante.</span></p>
+  </details>
+</header>
+
+<div class="alertbanner" id="alertBanner" role="alert"></div>
+
+<details class="tool a" open>
+  <summary><span class="kicker"><span class="en">Subscribe &middot; On this device only</span><span class="es">Suscribirse &middot; Solo en este dispositivo</span></span><h2><span class="en">Alert me in my area</span><span class="es">Av&iacute;same en mi zona</span></h2><span class="hintline"><span class="en">Your ZIP stays on your phone &mdash; it is never sent to a server</span><span class="es">Tu c&oacute;digo postal queda en tu tel&eacute;fono &mdash; nunca se env&iacute;a a un servidor</span></span></summary>
+  <div class="toolbody">
+  <label for="alZip"><span class="en">ZIP code</span><span class="es">C&oacute;digo postal</span></label>
+  <input type="text" id="alZip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 10001" style="max-width:260px">
+  <label for="alArea"><span class="en">City / area (optional &mdash; e.g. Queens, NY)</span><span class="es">Ciudad / zona (opcional &mdash; p. ej. Queens, NY)</span></label>
+  <input type="text" id="alArea" autocomplete="off" placeholder="City, ST / Ciudad, estado">
+  <div class="btnrow" style="margin-top:8px">
+    <button type="button" class="btn ghost" onclick="alLocate()"><span class="en">Use my current location</span><span class="es">Usar mi ubicaci&oacute;n actual</span></button>
+  </div>
+  <p class="hint" id="alGeoHint"></p>
+  <label><span class="en">Alert me about</span><span class="es">Av&iacute;same sobre</span></label>
+  <div class="checkrow">
+    <label><input type="checkbox" class="alType" value="sighting" checked> <span class="en">Sightings</span><span class="es">Avistamientos</span></label>
+    <label><input type="checkbox" class="alType" value="detention" checked> <span class="en">Detentions</span><span class="es">Detenciones</span></label>
+    <label><input type="checkbox" class="alType" value="court" checked> <span class="en">Court dates &amp; changes</span><span class="es">Citas y cambios en la corte</span></label>
+    <label><input type="checkbox" class="alType" value="community" checked> <span class="en">Community updates</span><span class="es">Novedades comunitarias</span></label>
+  </div>
+  <div class="btnrow">
+    <button type="button" class="btn red" onclick="alSave()"><span class="en">Save my subscription</span><span class="es">Guardar mi suscripci&oacute;n</span></button>
+    <button type="button" class="btn ghost" onclick="alRemove()"><span class="en">Remove subscription</span><span class="es">Eliminar suscripci&oacute;n</span></button>
+  </div>
+  <p class="hint" id="alMsg"></p>
+  <div id="alCurrent"></div>
+  <h3 style="margin-top:20px"><span class="en">Notifications on this device</span><span class="es">Notificaciones en este dispositivo</span></h3>
+  <p><span class="en">If you allow notifications, this page can buzz you when a matching alert arrives while the page is open. In the app, alerts also appear as a banner and a card here.</span><span class="es">Si permites las notificaciones, esta p&aacute;gina puede avisarte cuando llegue una alerta para tu zona mientras la p&aacute;gina est&aacute; abierta. En la aplicaci&oacute;n, las alertas tambi&eacute;n aparecen como aviso y tarjeta aqu&iacute;.</span></p>
+  <div class="btnrow">
+    <button type="button" class="btn ghost" onclick="alNotify()"><span class="en">Allow notifications</span><span class="es">Permitir notificaciones</span></button>
+  </div>
+  <p class="hint" id="alNotifMsg"></p>
+  </div>
+</details>
+
+<section class="plain">
+  <div class="kicker red"><span class="en">Alerts for your area</span><span class="es">Alertas para tu zona</span></div>
+  <h2><span class="en">What&rsquo;s happening near you</span><span class="es">Qu&eacute; est&aacute; pasando cerca de ti</span></h2>
+  <p class="small" id="alFeedStatus"><span class="en">Checking the feed&hellip;</span><span class="es">Revisando el feed&hellip;</span></p>
+  <div id="myAlerts"></div>
+</section>
+
+<details class="tool" id="reporttool">
+  <summary><span class="kicker"><span class="en">Report a sighting &middot; Share it yourself</span><span class="es">Reporta un avistamiento &middot; Comp&aacute;rtelo t&uacute; mismo</span></span><h2><span class="en">Report ICE activity in your area</span><span class="es">Reporta actividad de ICE en tu zona</span></h2><span class="hintline"><span class="en">There is no backend intake yet &mdash; you share the report, we don&rsquo;t collect it</span><span class="es">A&uacute;n no hay recepci&oacute;n de reportes &mdash; t&uacute; compartes el reporte, nosotros no lo recopilamos</span></span></summary>
+  <div class="toolbody">
+  <div class="safety" role="alert">
+    <strong><span class="en">Safety first:</span><span class="es">Seguridad primero:</span></strong>
+    <span class="en">Do not approach, follow, or interfere. Report only from a safe distance. Do not include names, faces, exact apartment numbers, or license plates.</span>
+    <span class="es">No te acerques, no sigas, no interfieras. Reporta solo desde una distancia segura. No incluyas nombres, rostros, n&uacute;meros exactos de apartamento ni placas.</span>
+  </div>
+  <label for="rpArea"><span class="en">Area / ZIP where you saw it</span><span class="es">Zona / c&oacute;digo postal donde lo viste</span></label>
+  <input type="text" id="rpArea" autocomplete="off" placeholder="e.g. Queens, NY 11372">
+  <label for="rpType"><span class="en">What kind of report</span><span class="es">Qu&eacute; tipo de reporte</span></label>
+  <select id="rpType">
+    <option value="sighting">Sighting / Avistamiento</option>
+    <option value="detention">Detention / Detenci&oacute;n</option>
+    <option value="court">Court date or change / Cita o cambio en la corte</option>
+    <option value="community">Community update / Novedad comunitaria</option>
+  </select>
+  <label for="rpWhat"><span class="en">What did you see?</span><span class="es">&iquest;Qu&eacute; viste?</span></label>
+  <textarea id="rpWhat" placeholder="Example: 3 unmarked vans, agents in tactical gear near the intersection. No names or apartment numbers."></textarea>
+  <label for="rpWhen"><span class="en">When</span><span class="es">Cu&aacute;ndo</span></label>
+  <input type="text" id="rpWhen" autocomplete="off">
+  <label for="rpSource"><span class="en">Source (optional &mdash; e.g. &ldquo;saw it myself&rdquo;, &ldquo;neighbor told me&rdquo;)</span><span class="es">Fuente (opcional &mdash; p. ej. &ldquo;lo vi yo mismo&rdquo;, &ldquo;me lo dijo un vecino&rdquo;)</span></label>
+  <input type="text" id="rpSource" autocomplete="off" placeholder="e.g. Saw it myself">
+  <div class="btnrow">
+    <button type="button" class="btn red" onclick="rpBuild('copy')"><span class="en">Copy report</span><span class="es">Copiar reporte</span></button>
+    <button type="button" class="btn ghost" onclick="rpBuild('share')"><span class="en">Share report</span><span class="es">Compartir reporte</span></button>
+    <button type="button" class="btn ghost" onclick="rpBuild('sms')"><span class="en">Text it to StopICE</span><span class="es">Enviarlo por texto a StopICE</span></button>
+  </div>
+  <div class="output" id="rpOut" aria-live="polite"></div>
+  <p class="small"><span class="en">This page does not submit your report anywhere &mdash; there is no backend intake yet. Copy it or share it with your local rapid-response network, or text it to StopICE at 877-322-2299. The platform team reviews community reports and publishes verified ones to the feed.</span><span class="es">Esta p&aacute;gina no env&iacute;a tu reporte a ning&uacute;n lugar &mdash; a&uacute;n no hay recepci&oacute;n de reportes. C&oacute;pialo o comp&aacute;rtelo con tu red local de respuesta r&aacute;pida, o env&iacute;alo por texto a StopICE al 877-322-2299. El equipo de la plataforma revisa los reportes comunitarios y publica los verificados en el feed.</span></p>
+  </div>
+</details>
+
+<section class="plain">
+  <div class="kicker amber"><span class="en">Verify before you act</span><span class="es">Verifica antes de actuar</span></div>
+  <h2><span class="en">Alerts are community reports</span><span class="es">Las alertas son reportes comunitarios</span></h2>
+  <p><span class="en">Every alert is marked <strong>verified</strong> or <strong>unverified</strong>. A verified alert has been confirmed by the platform team or a second source. An unverified alert is a heads-up from one community report &mdash; <strong>never present it as fact</strong>. Check with a second source before you act on it or share it further, and never share names, faces, exact addresses, or plates.</span><span class="es">Cada alerta est&aacute; marcada como <strong>verificada</strong> o <strong>sin verificar</strong>. Una alerta verificada fue confirmada por el equipo de la plataforma o una segunda fuente. Una alerta sin verificar es un aviso de un solo reporte comunitario &mdash; <strong>nunca la presentes como un hecho</strong>. Verifica con una segunda fuente antes de actuar o compartirla.</span></p>
+</section>
+
+</div>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <div class="inner">
+    <a class="a" href="report.html"><span class="en">Report</span><span class="es">Reportar</span></a>
+    <a class="b" href="call.html"><span class="en">Call</span><span class="es">Llamar</span></a>
+    <a class="c" href="legal-help.html"><span class="en">Legal Help</span><span class="es">Ayuda Legal</span></a>
+  </div>
+</nav>
+
+<script>
+function setLang(l){
+  document.body.classList.toggle('lang-es', l==='es');
+  document.documentElement.lang = l;
+  document.getElementById('btnEn').setAttribute('aria-pressed', l==='en');
+  document.getElementById('btnEs').setAttribute('aria-pressed', l==='es');
+}
+if((navigator.language||'').toLowerCase().indexOf('es')===0){ setLang('es'); }
+</script>
+
+<script>
+/* ---- subscription: localStorage icebreaker-alerts-v1 ---- */
+var AL_KEY = 'icebreaker-alerts-v1';
+var SEEN_KEY = 'icebreaker-alerts-seen-v1';
+function alLoadSub(){ try { return JSON.parse(localStorage.getItem(AL_KEY) || 'null'); } catch(e){ return null; } }
+function alSaveSub(s){ try { localStorage.setItem(AL_KEY, JSON.stringify(s)); } catch(e){} }
+function alLoadSeen(){ try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); } catch(e){ return []; } }
+function alSaveSeen(ids){ try { localStorage.setItem(SEEN_KEY, JSON.stringify(ids)); } catch(e){} }
+function alRenderCurrent(){
+  var s = alLoadSub();
+  var el = document.getElementById('alCurrent');
+  if(!s){ el.innerHTML = '<p class="small">No subscription yet. / Sin suscripción todavía.</p>'; return; }
+  el.innerHTML = '<div class="saveditem"><div><div class="nm">Alerts for ZIP ' + s.zip + (s.area ? ' — ' + s.area : '') + '</div><div class="dt">Types: ' + s.types.join(', ') + '</div></div></div>';
+  document.getElementById('alZip').value = s.zip || '';
+  document.getElementById('alArea').value = s.area || '';
+  document.querySelectorAll('.alType').forEach(function(cb){ cb.checked = s.types.indexOf(cb.value) !== -1; });
+}
+function alSave(){
+  var zip = document.getElementById('alZip').value.trim();
+  var area = document.getElementById('alArea').value.trim();
+  var types = [];
+  document.querySelectorAll('.alType:checked').forEach(function(cb){ types.push(cb.value); });
+  var m = document.getElementById('alMsg');
+  if(!/^\d{5}$/.test(zip)){ m.textContent = 'Enter a valid 5-digit ZIP first. / Ingresa primero un código postal válido de 5 dígitos.'; return; }
+  if(!types.length){ m.textContent = 'Pick at least one alert type. / Elige al menos un tipo de alerta.'; return; }
+  alSaveSub({zip: zip, area: area, types: types});
+  m.textContent = 'Subscription saved on this device. This page will check the feed every 5 minutes while it is open. / Suscripción guardada en este dispositivo. Esta página revisará el feed cada 5 minutos mientras esté abierta.';
+  alRenderCurrent();
+  alPoll();
+}
+function alRemove(){
+  try { localStorage.removeItem(AL_KEY); } catch(e){}
+  document.getElementById('alMsg').textContent = 'Subscription removed. / Suscripción eliminada.';
+  alRenderCurrent();
+  alPoll();
+}
+function alLocate(){
+  var h = document.getElementById('alGeoHint');
+  if(!navigator.geolocation){ h.textContent = 'Geolocation is not available on this device — type your ZIP instead. / La geolocalización no está disponible — escribe tu código postal.'; return; }
+  h.textContent = 'Getting your location… / Obteniendo tu ubicación…';
+  navigator.geolocation.getCurrentPosition(function(pos){
+    fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + pos.coords.latitude + '&lon=' + pos.coords.longitude + '&zoom=18&addressdetails=1')
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        var a = (j && j.address) || {};
+        var zip = (a.postcode || '').replace(/\D/g, '').slice(0, 5);
+        if(zip){ document.getElementById('alZip').value = zip; }
+        var area = a.city || a.town || a.village || a.county || '';
+        if(area && a.state){ document.getElementById('alArea').value = area + ', ' + a.state; }
+        h.textContent = 'Location filled — review it, then tap “Save my subscription.” / Ubicación lista — revísala y toca “Guardar mi suscripción.”';
+      })
+      .catch(function(){ h.textContent = 'Location found, but the address lookup failed. Enter your ZIP below instead. / Ubicación encontrada, pero falló la búsqueda. Ingresa tu código postal.'; });
+  }, function(){ h.textContent = 'Location was not shared — type your ZIP instead. / No se compartió la ubicación — escribe tu código postal.'; }, { timeout: 15000, maximumAge: 600000 });
+}
+function alNotify(){
+  var m = document.getElementById('alNotifMsg');
+  if(!('Notification' in window)){ m.textContent = 'Notifications are not supported in this browser — alerts will still appear as a banner and a card on this page. / Las notificaciones no son compatibles con este navegador — las alertas seguirán apareciendo como aviso y tarjeta en esta página.'; return; }
+  if(Notification.permission === 'granted'){ m.textContent = 'Notifications are already allowed on this device. / Las notificaciones ya están permitidas en este dispositivo.'; return; }
+  Notification.requestPermission().then(function(p){
+    m.textContent = (p === 'granted')
+      ? 'Notifications allowed. You will be notified while this page is open. / Notificaciones permitidas. Te avisaremos mientras esta página esté abierta.'
+      : 'Notifications not allowed — alerts will still appear as a banner and a card on this page. / Notificaciones no permitidas — las alertas seguirán apareciendo como aviso y tarjeta en esta página.';
+  });
+}
+(function(){ var m = document.getElementById('alNotifMsg'); if(!('Notification' in window)){ m.textContent = 'Notifications are not supported in this browser — alerts will still appear as a banner and a card on this page.'; } else if(Notification.permission === 'granted'){ m.textContent = 'Notifications are allowed on this device.'; } else if(Notification.permission === 'denied'){ m.textContent = 'Notifications are blocked for this site in your browser settings — alerts will still appear as a banner and a card on this page.'; } })();
+
+/* ---- feed polling: alerts.json every 5 minutes ---- */
+function alMatches(alert, sub){
+  if(!sub) return false;
+  if(sub.types.indexOf(alert.type) === -1) return false;
+  if(alert.zip && alert.zip === sub.zip) return true;
+  var a = (alert.area || '').toLowerCase(), s = (sub.area || '').toLowerCase();
+  if(a && s && (a.indexOf(s) !== -1 || s.indexOf(a) !== -1)) return true;
+  return false;
+}
+function alCard(alert){
+  var d = document.createElement('div');
+  d.className = 'feeditem';
+  var tags = document.createElement('div');
+  var t1 = document.createElement('span'); t1.className = 'tagpill ' + alert.type; t1.textContent = alert.type;
+  var t2 = document.createElement('span'); t2.className = 'tagpill ' + (alert.status || 'unverified'); t2.textContent = alert.status || 'unverified';
+  tags.appendChild(t1); tags.appendChild(t2);
+  d.appendChild(tags);
+  var h = document.createElement('h3'); h.textContent = alert.title; d.appendChild(h);
+  var p = document.createElement('p'); p.textContent = alert.detail || ''; d.appendChild(p);
+  var meta = document.createElement('div'); meta.className = 'meta';
+  meta.textContent = (alert.area || '') + (alert.zip ? ' ' + alert.zip : '') + ' · ' + (alert.reported_at ? new Date(alert.reported_at).toLocaleString() : '') + (alert.source ? ' · Source: ' + alert.source : '');
+  d.appendChild(meta);
+  return d;
+}
+function alPoll(){
+  var status = document.getElementById('alFeedStatus');
+  var box = document.getElementById('myAlerts');
+  var banner = document.getElementById('alertBanner');
+  fetch('alerts.json', {cache: 'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('feed ' + r.status); return r.json(); })
+    .then(function(feed){
+      var sub = alLoadSub();
+      var seen = alLoadSeen();
+      var alerts = (feed.alerts || []).slice().sort(function(x, y){ return String(y.reported_at).localeCompare(String(x.reported_at)); });
+      var fresh = [];
+      alerts.forEach(function(a){
+        if(seen.indexOf(a.id) === -1){ fresh.push(a); }
+      });
+      var matched = fresh.filter(function(a){ return alMatches(a, sub); });
+      if(matched.length && sub){
+        banner.textContent = '⚠ ' + matched.length + ' new alert' + (matched.length > 1 ? 's' : '') + ' for your area (' + sub.zip + '): ' + matched[0].title;
+        banner.classList.add('show');
+        if(('Notification' in window) && Notification.permission === 'granted'){
+          try { new Notification('Beware of ICE — new alert near ' + sub.zip, {body: matched[0].title}); } catch(e){}
+        }
+      }
+      var allIds = alerts.map(function(a){ return a.id; });
+      alSaveSeen(allIds);
+      box.innerHTML = '';
+      var mine = alerts.filter(function(a){ return alMatches(a, sub); });
+      if(!sub){
+        box.innerHTML = '<p class="small">Subscribe above and alerts for your area will appear here. / Suscríbete arriba y las alertas para tu zona aparecerán aquí.</p>';
+      } else if(!mine.length){
+        box.innerHTML = '<p class="small">No alerts for your area right now. This page checks the feed every 5 minutes while it is open. / No hay alertas para tu zona ahora mismo. Esta página revisa el feed cada 5 minutos mientras esté abierta.</p>';
+      } else {
+        mine.forEach(function(a){ box.appendChild(alCard(a)); });
+      }
+      status.textContent = 'Feed checked: ' + new Date().toLocaleString() + (feed.updated ? ' · Feed updated ' + new Date(feed.updated).toLocaleString() : '');
+    })
+    .catch(function(){
+      status.textContent = 'Feed unavailable right now (offline?) — will retry in 5 minutes. / El feed no está disponible ahora — se reintentará en 5 minutos.';
+    });
+}
+document.getElementById('rpWhen').value = new Date().toLocaleString();
+function rpBuild(mode){
+  var area = document.getElementById('rpArea').value.trim() || '[area / ZIP]';
+  var type = document.getElementById('rpType').value;
+  var what = document.getElementById('rpWhat').value.trim() || '[what you saw]';
+  var when = document.getElementById('rpWhen').value.trim();
+  var src = document.getElementById('rpSource').value.trim() || 'community report';
+  var text = 'ICE ACTIVITY REPORT — ' + type + '
+Area: ' + area + '
+When: ' + when + '
+What I saw: ' + what + '
+Source: ' + src + '
+(Reported from a safe distance. No names, faces, apartment numbers, or plates included. Unverified community report — please confirm before sharing further.)';
+  var out = document.getElementById('rpOut');
+  out.textContent = text;
+  out.classList.add('show');
+  if(mode === 'copy'){
+    if(navigator.clipboard){ navigator.clipboard.writeText(text); }
+  } else if(mode === 'share'){
+    if(navigator.share){ navigator.share({title: 'ICE activity report', text: text}).catch(function(){}); }
+    else if(navigator.clipboard){ navigator.clipboard.writeText(text); out.textContent = text + '
+
+— Sharing is not supported in this browser, so the report was copied instead. Paste it where your network will see it.'; }
+  } else if(mode === 'sms'){
+    var a = document.createElement('a');
+    a.href = 'sms:8773222299?&body=' + encodeURIComponent(text);
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+}
+alRenderCurrent();
+alPoll();
+setInterval(alPoll, 300000);
+</script>
+
+<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v4 &middot; Dec 5, 2026</p></body>
+</html>

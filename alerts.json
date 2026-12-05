@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "updated": "2026-12-05T14:07:42-05:00",
+  "alerts": [],
+  "updates": [
+    {
+      "id": "2026-12-05-v4-launch",
+      "title": "Beware of ICE v4 is live",
+      "detail": "Detainee Locator, Legal Aid directory, Court Case tracker, and Alerts are now onboard \u2014 plus a live Activity Feed. Find someone detained, find free legal help, check your court date, and get alerted when ICE activity is reported near you.",
+      "posted_at": "2026-12-05T14:07:42-05:00"
+    }
+  ]
+}
