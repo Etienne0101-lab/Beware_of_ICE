@@ -19,7 +19,95 @@ and phone numbers are byte-identical to the web version.
 | `android/` | Capacitor Android project (Gradle 8.11.1, compileSdk/targetSdk 35, minSdk 23) |
 | `ios/` | Capacitor iOS project (`ios/App/App.xcworkspace`) |
 | `resources/` | Icon master + all generated sizes + splash screens (see Icons) |
-| `dist/` | Built Android artifacts land here (see Build status — empty until the first successful build) |
+| `dist/` | Built Android artifacts — `ICEBreaker-debug-v1.0.apk` (5,250,013 bytes, sha256 `b82ada3f…`) + `ICEBreaker-release-unsigned-v1.0.aab` from the first successful Actions build (run #3, Dec 5, 2026; see Build status) |
+
+## v4 — Dec 5, 2026: Locator, Legal Aid, Court Case, Alerts, Activity Feed
+
+The site grew from 3 tracks to 9 pages. All five new pages mirror the
+Template v3 design (same CSS, sticky top/bottom bars, crumbs nav, v4
+stamp) and are live in `www/` (synced to Android + iOS public/):
+
+- **`locator.html` — Detainee Locator.** Guided search: A-Number (9 digits,
+  0-prepended if 8) or name + country of birth. The search itself runs on
+  the official ICE Online Detainee Locator (locator.ice.gov — a federal
+  system with no public API), so the page prepares the details and opens
+  the locator for the user. On-device watch list (`icebreaker-detainees-v1`).
+- **`legal-aid.html` — Legal Aid directory.** ZIP search into the National
+  Immigration Legal Services Directory (Immigration Advocates Network —
+  the same directory behind ImmigrationLawHelp.org; the ZIP-prefill URL is
+  `immigrationadvocates.org/legaldirectory/search?zip=`), plus a built-in
+  directory of 10 verified organizations in four categories (legal aid:
+  AILA, CLINIC, NIPNLG, EOIR pro bono list; nonprofits: RAICES, NIJC, ACLU,
+  CLINIC; agencies: EOIR list; programs: ImmigrationLawHelp.org, IAN,
+  Pro Bono Net/Scale Justice). On-device "my list" (`icebreaker-legalaid-v1`).
+- **`court.html` — Court Case.** EOIR Automated Case Information Hotline
+  1-800-898-7180 (also 240-314-1500, TDD 800-828-1120), 24/7, EN 1 / ES 2,
+  with the full menu walkthrough (1 = next hearing, 2 = case processing,
+  3 = decision; NOT bond/motions), plus the two online routes (EOIR ACIS at
+  acis.eoir.justice.gov/en, ICE portal at portal.ice.gov/eoir). On-device
+  case tracker (`icebreaker-cases-v1`).
+- **`alerts.html` — Alerts (feed-based, no backend).** See below.
+- **`feed.html` — Activity Feed.** Renders `alerts.json` as static HTML
+  (search engines can read it) and polls it every 5 minutes for live updates.
+- **`alerts.json` / `sitemap.xml` / `robots.txt`.** The feed starts with
+  `alerts: []` (no fabricated sightings — honest) and one real update (the
+  v4 launch). Sitemap lists all 9 pages; robots allows all.
+
+### Feed alerts now — how they work
+
+No backend, no Firebase, no accounts. The platform team publishes alerts
+to `alerts.json` in the repo (each alert: id, area, zip, type
+sighting/detention/court/community, title, detail, reported_at, source,
+status verified/unverified). The Alerts page:
+
+1. **Subscribes on-device** — ZIP + city/state + alert types, stored in
+   localStorage `icebreaker-alerts-v1`. Nothing is sent to a server.
+2. **Polls the feed** — fetches `alerts.json` on load and every 5 minutes
+   while the page/app is open.
+3. **Alerts on match** — when a new alert's ZIP/area matches the
+   subscriber's area (and its type is subscribed), the page shows a
+   prominent red banner + an alert card, and fires a browser Notification
+   if permission was granted. In the app the banner + card are the alert
+   (the Notification API is a browser feature; in the WebView it may not
+   surface, so the banner is the reliable path).
+4. **Report form** — the user composes a sighting report and Copies,
+   Shares (Web Share API, copy fallback), or texts it to StopICE
+   (877-322-2299). There is **no backend intake yet**: the page does not
+   submit anything; the user shares the report with their local
+   rapid-response network, and the platform team reviews reports and
+   publishes verified ones to the feed.
+5. **Verify before you act** — every alert is marked verified or
+   unverified; an unverified report is a heads-up, never a fact.
+
+### Push notifications later — the Firebase steps (NOT done in v4)
+
+Full push (alerts that reach the phone even when the app is closed) needs
+a Firebase project. Stephen's steps, when he is ready:
+
+1. In the Firebase console (his Google account), create a project
+   (e.g. `icebreaker`) — no paid plan needed for FCM.
+2. Add an Android app with package name `com.ecogreen.icebreaker` and
+   download `google-services.json` into `android/app/`.
+3. Add an iOS app with bundle ID `com.ecogreen.icebreaker` and download
+   `GoogleService-Info.plist` into `ios/App/App/` (and add it to the Xcode
+   project on a Mac).
+4. Install the plugin: `npm install @capacitor/push-notifications`
+   (do NOT install it before the Firebase project exists), then register
+   for push + request permission in the app (wire into
+   `capacitor-bridge.js` or a small push module: `PushNotifications.requestPermissions()`,
+   `PushNotifications.register()`, listen for `registration` to capture the
+   device token).
+5. `npx cap sync` (android + ios) and rebuild via GitHub Actions.
+6. A sender: something has to call FCM when a new alert lands in
+   `alerts.json` — the simplest is a GitHub Action on changes to
+   `alerts.json` that sends an FCM message to the subscribed tokens
+   (tokens must be stored somewhere the sender can read — that is the
+   one piece that needs a real backend or a managed service; a
+   no-backend option is to send a topic message per ZIP/area and have
+   the app subscribe to its area topic).
+
+Until then, feed alerts (above) are the working system — they need the
+page/app open, and the user checking back.
 
 ## The one addition to the site: `www/capacitor-bridge.js`
 

@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Find Someone Detained — ICE Detainee Locator | Beware of ICE</title>
+<meta name="description" content="Find where a detained person is being held. Search the official ICE Online Detainee Locator by A-Number or by name and country of birth, and keep a private watch list on your device." />
+<link rel="canonical" href="https://etienne0101-lab.github.io/Beware_of_ICE/locator.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Beware of ICE" />
+<meta property="og:title" content="Find Someone Detained — ICE Detainee Locator | Beware of ICE" />
+<meta property="og:description" content="Find where a detained person is being held. Search the official ICE Online Detainee Locator by A-Number or by name and country of birth, and keep a private watch list on your device." />
+<meta property="og:url" content="https://etienne0101-lab.github.io/Beware_of_ICE/locator.html" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Find Someone Detained — ICE Detainee Locator | Beware of ICE" />
+<meta name="twitter:description" content="Find where a detained person is being held. Search the official ICE Online Detainee Locator by A-Number or by name and country of birth, and keep a private watch list on your device." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://etienne0101-lab.github.io/Beware_of_ICE/#website",
+      "name": "Beware of ICE",
+      "url": "https://etienne0101-lab.github.io/Beware_of_ICE/",
+      "inLanguage": [
+        "en",
+        "es"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "Find Someone Detained \u2014 ICE Detainee Locator | Beware of ICE",
+      "url": "https://etienne0101-lab.github.io/Beware_of_ICE/locator.html",
+      "description": "Find where a detained person is being held. Search the official ICE Online Detainee Locator by A-Number or by name and country of birth, and keep a private watch list on your device.",
+      "isPartOf": {
+        "@id": "https://etienne0101-lab.github.io/Beware_of_ICE/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "Beware of ICE",
+      "url": "https://etienne0101-lab.github.io/Beware_of_ICE/",
+      "description": "Independent community safety hub: report ICE activity, call Congress, and find free legal help."
+    }
+  ]
+}
+</script>
+<style> + header/picker/cards/actionbar patterns
+  onto report.html, call.html and legal-help.html; keep each page's own
+  tools and copy, only the chrome changes. Content below is the v1 hub copy
+  unchanged (same verified numbers, bills, links, safety rules).
+  TOKENS: --ink #17150f, --paper #f7f5f0, track red #b42318 / blue #175cd3 /
+  amber #b54708. Radius 20px cards, 999px pills. Touch target 52px min.
+  LAYOUT: phone-first single column (max 720px), sticky top bar + sticky
+  bottom action bar; desktop widens to 1080px with 3-up cards and 2-up tools.
+  DYNAMIC: EN/ES toggle, situation picker (opens + highlights a track),
+  <details> accordions for the tools, sources and distributor log.
+-->
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece5; --ink:#17150f; --muted:#5c574c; --line:#d9d3c4;
+  --red:#b42318; --red-dark:#7a150d; --red-bg:#fdf0ee; --amber:#b54708; --amber-bg:#fef6e7;
+  --blue:#175cd3; --blue-dark:#0b3a8a; --blue-bg:#eef4ff; --teal:#067647; --teal-bg:#ecfdf3;
+  --focus:#175cd3; --radius:20px; --shadow:0 1px 2px rgba(23,21,15,.06),0 8px 24px rgba(23,21,15,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141310; --surface:#1e1d19; --surface2:#26251f; --ink:#f2efe6; --muted:#b8b2a2; --line:#3a382e;
+  --red:#ff6b5e; --red-dark:#ffb3ab; --red-bg:#2e1713; --amber:#fdb022; --amber-bg:#2c2110;
+  --blue:#84adff; --blue-dark:#b2ccff; --blue-bg:#16233d; --teal:#32d583; --teal-bg:#0e2a1d; --focus:#84adff;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+a{color:var(--blue)} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 120px}
+@media(min-width:1100px){.wrap{max-width:1080px}}
+/* ---- sticky top bar ---- */
+.topbar{position:sticky;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;margin:0 -18px;padding-left:18px;padding-right:18px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar strong{font-size:.95rem;letter-spacing:.02em}
+.langtoggle{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
+.langtoggle button{border:0;background:var(--surface);color:var(--ink);font-weight:700;padding:8px 16px;cursor:pointer;font-size:15px;min-height:40px}
+.langtoggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.es{display:none} body.lang-es .es{display:revert} body.lang-es .en{display:none}
+body.lang-es span.es{display:inline} body.lang-es p.es,body.lang-es li.es,body.lang-es h1.es,body.lang-es h2.es,body.lang-es h3.es,body.lang-es div.es,body.lang-es summary.es{display:block}
+/* ---- hero ---- */
+.hero{padding:28px 0 6px}
+.eyebrow{font-weight:800;letter-spacing:.09em;text-transform:uppercase;font-size:.78rem;color:var(--red)}
+.hero h1{font-size:clamp(2.1rem,7vw,3.6rem);letter-spacing:-.01em;margin-top:6px}
+.hero h1 .a{color:var(--red)} .hero h1 .b{color:var(--blue)}
+.hero p.lede{font-size:1.14rem;max-width:46rem;margin:14px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:600}
+.chip b{color:var(--red)} .chip:nth-child(2) b{color:var(--blue)} .chip:nth-child(3) b{color:var(--amber)}
+details.honest{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:18px 0 0;box-shadow:var(--shadow)}
+details.honest summary{cursor:pointer;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.85rem;list-style:none}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::after{content:" +";float:right;font-size:1.1rem}
+details.honest[open ] summary::after{content:" −"}
+details.honest p{margin:10px 0 0;font-size:.98rem}
+/* ---- situation picker ---- */
+.picker{margin:26px 0 6px}
+.picker h2{font-size:1.35rem;margin-bottom:10px}
+.pickgrid{display:grid;gap:10px}
+@media(min-width:720px){.pickgrid{grid-template-columns:1fr 1fr 1fr}}
+.pick{appearance:none;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:16px 18px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--shadow)}
+.pick strong{display:block;font-size:1.08rem}
+.pick span{font-size:.93rem;color:var(--muted)}
+.pick[data-track="a"].sel{border-color:var(--red);box-shadow:0 0 0 3px var(--red-bg),var(--shadow)}
+.pick[data-track="b"].sel{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-bg),var(--shadow)}
+.pick[data-track="c"].sel{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-bg),var(--shadow)}
+.pick .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.pick[data-track="a"] .dot{background:var(--red)} .pick[data-track="b"] .dot{background:var(--blue)} .pick[data-track="c"] .dot{background:var(--amber)}
+/* ---- track cards ---- */
+.split{display:grid;gap:16px;margin:22px 0}
+@media(min-width:720px){.split{grid-template-columns:1fr 1fr 1fr}}
+.trackcard{border-radius:var(--radius);padding:24px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.trackcard.a{background:linear-gradient(160deg,#d92d20,#7a150d)}
+.trackcard.b{background:linear-gradient(160deg,#175cd3,#0b3a8a)}
+.trackcard.c{background:linear-gradient(160deg,#b54708,#7a2c05)}
+.trackcard .tag{font-weight:800;letter-spacing:.08em;font-size:.78rem;text-transform:uppercase;opacity:.92}
+.trackcard h2{font-size:1.65rem;margin:8px 0 10px;color:#fff}
+.trackcard p{margin:0 0 16px;opacity:.96;flex:1}
+.trackcard .time{font-size:.85rem;font-weight:700;opacity:.9;margin-bottom:14px}
+.bigbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#17150f;font-weight:800;text-decoration:none;border-radius:999px;padding:14px 22px;font-size:1.02rem;min-height:52px;border:0;cursor:pointer;text-align:center}
+.bigbtn.ghostlink{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);margin-top:10px;padding:10px 18px;min-height:44px;font-size:.95rem}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(180,35,24,.45)}100%{box-shadow:0 0 0 18px rgba(180,35,24,0)}}
+.trackcard.flash{animation:pulse .9s ease-out 2}
+/* ---- tool accordions ---- */
+details.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:18px 0;box-shadow:var(--shadow);overflow:hidden}
+details.tool.a{border-top:8px solid var(--red)} details.tool.b{border-top:8px solid var(--blue)} details.tool.c{border-top:8px solid var(--amber)}
+details.tool summary{cursor:pointer;padding:20px 22px;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+details.tool summary::-webkit-details-marker{display:none}
+details.tool summary .kicker{font-weight:800;letter-spacing:.07em;text-transform:uppercase;font-size:.78rem}
+details.tool.a summary .kicker{color:var(--red)} details.tool.b summary .kicker{color:var(--blue)} details.tool.c summary .kicker{color:var(--amber)}
+details.tool summary h2{font-size:1.55rem;flex-basis:100%}
+details.tool summary .hintline{font-size:.93rem;color:var(--muted)}
+details.tool summary::after{content:"+";margin-left:auto;font-size:1.5rem;font-weight:700;line-height:1}
+details.tool[open ] summary::after{content:"−"}
+.toolbody{padding:0 22px 24px}
+.kicker{font-weight:800;letter-spacing:.07em;text-transform:uppercase;font-size:.78rem}
+.kicker.red{color:var(--red)} .kicker.blue{color:var(--blue)}
+.safety{background:var(--amber-bg);border:2px solid var(--amber);border-radius:12px;padding:14px 16px;font-weight:600;margin:14px 0}
+.safety strong{color:var(--amber)}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input[type="text"],input[type="tel"],select,textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:17px;font-family:inherit}
+textarea{min-height:110px}
+.hint{font-size:.9rem;color:var(--muted);margin-top:4px}
+.warnbox{display:none;background:var(--red-bg);border:2px solid var(--red);border-radius:10px;padding:12px 14px;margin-top:10px;font-weight:600}
+.warnbox.show{display:block}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 20px;font-weight:800;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;min-height:52px;text-align:center}
+.btn.red{background:var(--red);color:#fff}.btn.blue{background:var(--blue);color:#fff}
+.btn.amber{background:var(--amber);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.teal{background:var(--teal);color:#fff}
+.output{display:none;background:var(--surface2);border:1px dashed var(--muted);border-radius:12px;padding:16px;margin-top:16px;white-space:pre-wrap;word-break:break-word;font-size:1rem}
+.output.show{display:block}
+.salute{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.salute div{background:var(--red-bg);border-radius:12px;padding:12px}
+.salute b{display:block;font-size:1.3rem;color:var(--red)}
+.script{background:var(--blue-bg);border-radius:12px;padding:18px;font-size:1.08rem;margin:14px 0}
+.script p{margin:0 0 10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+.mini{background:var(--surface2);border-radius:12px;padding:16px}
+.mini h3{font-size:1.1rem;margin-bottom:6px}
+.mini p{margin:0 0 10px;font-size:.95rem}
+/* ---- track pages + misc ---- */
+.pagegrid{display:grid;gap:16px;margin-top:16px}
+@media(min-width:720px){.pagegrid{grid-template-columns:1fr 1fr 1fr}}
+.pagecard{background:var(--surface2);border-radius:14px;padding:20px}
+.pagecard.a{border-top:8px solid var(--red)} .pagecard.b{border-top:8px solid var(--blue)} .pagecard.c{border-top:8px solid var(--amber)}
+.pagecard .tag{font-weight:800;letter-spacing:.07em;font-size:.78rem;text-transform:uppercase}
+.pagecard.a .tag{color:var(--red)} .pagecard.b .tag{color:var(--blue)} .pagecard.c .tag{color:var(--amber)}
+.pagecard h3{font-size:1.3rem;margin:4px 0 8px}
+.pagecard p{margin:0 0 14px}
+.pagecard .url{font-size:.82rem;word-break:break-all;color:var(--muted);margin-top:12px}
+section.plain{margin:26px 0}
+section.plain h2{font-size:1.8rem;margin:4px 0 10px}
+table.log{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}
+table.log th,table.log td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.log th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.touch{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.touch div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.touch b{display:block;margin-bottom:4px}
+/* ---- landing intro (v3): what it is / how to use it ---- */
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:22px 0;box-shadow:var(--shadow)}
+.intro h2{font-size:1.8rem;margin:4px 0 12px}
+.intro p{margin:0 0 12px}
+.intro p:last-child{margin-bottom:0}
+.steps{display:grid;gap:12px;margin:18px 0 6px}
+@media(min-width:720px){.steps{grid-template-columns:1fr 1fr 1fr}}
+.stepcard{background:var(--surface2);border-radius:14px;padding:18px}
+.stepcard h3{font-size:1.15rem;margin:10px 0 6px}
+.stepcard p{margin:0;font-size:.97rem}
+.stepnum{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:900;font-size:17px;font-family:Georgia,serif}
+.stepnum.a{background:var(--red)} .stepnum.b{background:var(--blue)} .stepnum.c{background:var(--amber)}
+.notdo{background:var(--surface2);border:1px dashed var(--muted);border-radius:14px;padding:16px 18px;margin-top:18px}
+.notdo strong{display:block;margin-bottom:8px}
+.notdo ul{margin:0;padding-left:20px}
+.notdo li{margin-bottom:6px;font-size:.97rem}
+.notdo li:last-child{margin-bottom:0}
+.hotlines{display:grid;gap:10px;margin:14px 0}
+.hotlines a{display:flex;justify-content:space-between;gap:12px;background:var(--surface2);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:700}
+.hotlines a span:last-child{color:var(--red);white-space:nowrap}
+footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+footer a{color:inherit}
+.small{font-size:.9rem;color:var(--muted)}
+/* ---- sticky bottom action bar ---- */
+.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.actionbar .inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.actionbar a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-weight:800;text-decoration:none;color:#fff;font-size:.98rem;text-align:center}
+.actionbar a.a{background:var(--red)} .actionbar a.b{background:var(--blue)} .actionbar a.c{background:var(--amber)}
+@media(min-width:1100px){.actionbar .inner{max-width:1080px}}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .trackcard.flash{animation:none} }
+@media print{
+  body{background:#fff;color:#000;font-size:12pt}
+  .topbar,.actionbar,.picker{display:none!important}
+  details.tool,details.honest{display:block}
+  .trackcard{break-inside:avoid;border:1px solid #000}
+  a{color:#000;text-decoration:none}
+}
+</style>
+<style>
+/* ---- v4 additions: crumbs nav, directory cards, alert/feed pieces ---- */
+.crumbs{font-size:14.5px;font-weight:700;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 8px}
+.crumbs a{color:inherit}
+.crumbs [aria-current="page"]{opacity:.55}
+.orggrid{display:grid;gap:12px;margin:16px 0}
+@media(min-width:720px){.orggrid{grid-template-columns:1fr 1fr}}
+.orgcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.orgcard h3{font-size:1.15rem;margin:0 0 4px}
+.orgcard .cat{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.orgcard p{margin:0 0 12px;font-size:.96rem}
+.orgcard .tel{font-weight:800}
+.alertbanner{display:none;background:var(--red);color:#fff;border-radius:14px;padding:18px;margin:16px 0;font-weight:700}
+.alertbanner.show{display:block}
+.alertbanner a{color:#fff}
+.feeditem{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}
+.feeditem h3{font-size:1.25rem;margin:6px 0 8px}
+.feeditem p{margin:0}
+.feeditem .meta{font-size:.85rem;color:var(--muted);margin-top:10px}
+.tagpill{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-right:6px}
+.tagpill.sighting{background:var(--red-bg);color:var(--red)}
+.tagpill.detention{background:var(--amber-bg);color:var(--amber)}
+.tagpill.court{background:var(--blue-bg);color:var(--blue)}
+.tagpill.community{background:var(--teal-bg);color:var(--teal)}
+.tagpill.verified{background:var(--teal-bg);color:var(--teal)}
+.tagpill.unverified{background:var(--amber-bg);color:var(--amber)}
+.tagpill.update{background:var(--surface2);color:var(--muted)}
+.savedlist{margin:14px 0}
+.saveditem{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--surface2);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.saveditem .nm{font-weight:700}
+.saveditem .dt{font-size:.9rem;color:var(--muted)}
+.checks{list-style:none;padding:0;margin:12px 0}
+.checks li{padding:8px 0 8px 30px;position:relative}
+.checks li::before{content:"\2713";position:absolute;left:0;top:8px;font-weight:900;color:var(--teal)}
+.checkrow{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}
+.checkrow label{display:flex;align-items:center;gap:8px;font-weight:600;margin:0}
+.checkrow input[type="checkbox"]{width:20px;height:20px;accent-color:var(--red)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <strong>STOPICE &middot; ICE OUT &mdash; QR HUB</strong>
+  <div class="langtoggle" role="group" aria-label="Language / Idioma">
+    <button id="btnEn" aria-pressed="true" onclick="setLang('en')">EN</button>
+    <button id="btnEs" aria-pressed="false" onclick="setLang('es')">ES</button>
+  </div>
+</div>
+<div class="crumbs"><a href="index.html">Hub</a><span aria-hidden="true"> &middot; </span><a href="report.html">Report</a><span aria-hidden="true"> &middot; </span><a href="call.html">Call</a><span aria-hidden="true"> &middot; </span><a href="legal-help.html">Legal Help</a><span aria-hidden="true"> &middot; </span><span aria-current="page">Locator</span><span aria-hidden="true"> &middot; </span><a href="legal-aid.html">Legal Aid</a><span aria-hidden="true"> &middot; </span><a href="court.html">Court Case</a><span aria-hidden="true"> &middot; </span><a href="alerts.html">Alerts</a><span aria-hidden="true"> &middot; </span><a href="feed.html">Activity Feed</a></div>
+
+
+<header class="hero">
+  <div class="eyebrow"><span class="en">Detainee Locator &middot; Find someone detained</span><span class="es">Localizador de detenidos &middot; Encuentra a alguien detenido</span></div>
+  <h1><span class="en">Find someone who was detained.</span><span class="es">Encuentra a alguien que fue detenido.</span></h1>
+  <p class="lede en">If ICE detained a family member or friend, the official ICE Online Detainee Locator can tell you where they are being held. Fill in the details below and this page opens the official locator for you.</p>
+  <p class="lede es">Si ICE detuvo a un familiar o amigo, el Localizador de Detenidos en L&iacute;nea de ICE puede decirte d&oacute;nde est&aacute; detenido. Completa los datos y esta p&aacute;gina abre el localizador oficial.</p>
+  <details class="honest">
+    <summary><span class="en">How this page works</span><span class="es">C&oacute;mo funciona esta p&aacute;gina</span></summary>
+    <p><span class="en">The search itself runs on the official locator. The ICE Online Detainee Locator (locator.ice.gov) is a federal system with no public API, so this page cannot search it directly. Fill in the details below and the page opens the official locator &mdash; you complete the search there. Nothing you type here is sent anywhere by this page.</span>
+    <span class="es">La b&uacute;squeda se realiza en el localizador oficial. El Localizador de Detenidos en L&iacute;nea de ICE (locator.ice.gov) es un sistema federal sin API p&uacute;blica, as&iacute; que esta p&aacute;gina no puede buscar directamente. Completa los datos y la p&aacute;gina abre el localizador oficial &mdash; t&uacute; completas la b&uacute;squeda all&iacute;. Nada de lo que escribas se env&iacute;a a ning&uacute;n lugar.</span></p>
+  </details>
+</header>
+
+<section class="plain">
+  <div class="kicker blue"><span class="en">What you&rsquo;ll need</span><span class="es">Lo que necesitar&aacute;s</span></div>
+  <h2><span class="en">One of these two ways to search</span><span class="es">Una de estas dos formas de buscar</span></h2>
+  <ul class="checks">
+    <li><span class="en"><strong>By A-Number</strong> &mdash; the 9-digit Alien Registration Number. It is on the Notice to Appear (top right) and on most letters from the court or DHS. If it has only 8 digits, add a 0 in front.</span><span class="es"><strong>Por N&uacute;mero A</strong> &mdash; el N&uacute;mero de Registro de Extranjero de 9 d&iacute;gitos. Est&aacute; en el Aviso de Comparecencia (arriba a la derecha) y en la mayor&iacute;a de las cartas de la corte o de DHS. Si tiene solo 8 d&iacute;gitos, agrega un 0 al principio.</span></li>
+    <li><span class="en"><strong>By name</strong> &mdash; the person&rsquo;s full legal first and last name, plus their country of birth.</span><span class="es"><strong>Por nombre</strong> &mdash; el nombre legal completo y el pa&iacute;s de nacimiento de la persona.</span></li>
+    <li><span class="en"><strong>A pen and paper</strong> &mdash; write down the facility name, address, and phone number the locator gives you.</span><span class="es"><strong>Pluma y papel</strong> &mdash; anota el nombre, la direcci&oacute;n y el tel&eacute;fono del centro que te d&eacute; el localizador.</span></li>
+  </ul>
+</section>
+
+<details class="tool b" open>
+  <summary><span class="kicker"><span class="en">Detainee Locator &middot; Official tool</span><span class="es">Localizador de detenidos &middot; Herramienta oficial</span></span><h2><span class="en">Search the official locator</span><span class="es">Busca en el localizador oficial</span></h2><span class="hintline"><span class="en">Prepare the details here, then search on locator.ice.gov</span><span class="es">Prepara los datos aqu&iacute;, luego busca en locator.ice.gov</span></span></summary>
+  <div class="toolbody">
+  <div class="checkrow" role="group" aria-label="Search method">
+    <label><input type="radio" name="locMode" value="anum" checked onchange="locMode()"> <span class="en">By A-Number</span><span class="es">Por N&uacute;mero A</span></label>
+    <label><input type="radio" name="locMode" value="name" onchange="locMode()"> <span class="en">By name + country of birth</span><span class="es">Por nombre + pa&iacute;s de nacimiento</span></label>
+  </div>
+  <div id="locAnum">
+    <label for="locA"><span class="en">A-Number (digits only &mdash; leave out the letter A)</span><span class="es">N&uacute;mero A (solo d&iacute;gitos &mdash; sin la letra A)</span></label>
+    <input type="text" id="locA" inputmode="numeric" autocomplete="off" placeholder="e.g. 234567890" style="max-width:320px">
+    <p class="hint" id="locAHint"></p>
+  </div>
+  <div id="locName" style="display:none">
+    <label for="locFirst"><span class="en">First name</span><span class="es">Nombre</span></label>
+    <input type="text" id="locFirst" autocomplete="off" placeholder="First name / Nombre">
+    <label for="locLast"><span class="en">Last name</span><span class="es">Apellido</span></label>
+    <input type="text" id="locLast" autocomplete="off" placeholder="Last name / Apellido">
+    <label for="locCob"><span class="en">Country of birth</span><span class="es">Pa&iacute;s de nacimiento</span></label>
+    <input type="text" id="locCob" autocomplete="off" placeholder="e.g. Mexico">
+  </div>
+  <div class="btnrow">
+    <button type="button" class="btn blue" onclick="openLocator()"><span class="en">Search the official locator &rarr;</span><span class="es">Buscar en el localizador oficial &rarr;</span></button>
+  </div>
+  <p class="hint" id="locMsg"></p>
+  <p class="small"><span class="en">The locator will ask for the details there &mdash; have them ready. It shows the facility name and location where the person is held, and how to contact the facility. If the person was detained very recently, they may not appear yet &mdash; check again later.</span><span class="es">El localizador te pedir&aacute; los datos all&iacute; &mdash; tenlos listos. Muestra el nombre y la ubicaci&oacute;n del centro donde est&aacute; detenida la persona, y c&oacute;mo contactarlo. Si la detenci&oacute;n fue muy reciente, es posible que a&uacute;n no aparezca &mdash; vuelve a consultar m&aacute;s tarde.</span></p>
+  </div>
+</details>
+
+<section class="plain">
+  <div class="kicker red"><span class="en">If the person is not found</span><span class="es">Si no encuentras a la persona</span></div>
+  <h2><span class="en">Don&rsquo;t panic &mdash; check these first</span><span class="es">No entres en p&aacute;nico &mdash; revisa esto primero</span></h2>
+  <ul class="checks">
+    <li><span class="en"><strong>Check the spelling and the A-Number.</strong> One wrong digit or letter is enough. If the A-Number has 8 digits, add a 0 in front so it becomes 9 digits.</span><span class="es"><strong>Revisa la ortograf&iacute;a y el N&uacute;mero A.</strong> Un solo d&iacute;gito o letra incorrecta basta. Si el N&uacute;mero A tiene 8 d&iacute;gitos, agrega un 0 al principio.</span></li>
+    <li><span class="en"><strong>Wait and check again.</strong> It can take hours for a new detention to appear in the system.</span><span class="es"><strong>Espera y vuelve a consultar.</strong> Puede tardar horas en aparecer una nueva detenci&oacute;n en el sistema.</span></li>
+    <li><span class="en"><strong>Call the ICE/ERO field office</strong> for the area where the person was detained, and ask about the person by name and A-Number.</span><span class="es"><strong>Llama a la oficina de campo de ICE/ERO</strong> de la zona donde detuvieron a la persona y pregunta por ella por nombre y N&uacute;mero A.</span></li>
+    <li><span class="en"><strong>Call a detention hotline for help finding them.</strong> The RAICES Detention Hotline helps families locate detained loved ones.</span><span class="es"><strong>Llama a una l&iacute;nea de detenci&oacute;n para ayuda.</strong> La l&iacute;nea de RAICES ayuda a las familias a localizar a sus seres queridos detenidos.</span></li>
+  </ul>
+  <div class="hotlines">
+    <a href="tel:+18004092893"><span>RAICES &mdash; Detention Hotline</span><span>1-800-409-2893</span></a>
+    <a href="legal-help.html"><span>More legal hotlines &mdash; Legal Help page</span><span>Legal Help &rarr;</span></a>
+  </div>
+  <p class="small"><span class="en">Do not share the person&rsquo;s A-Number publicly &mdash; in a post, a group chat, or a comment. It is their government ID number. Share it only with a lawyer or a trusted hotline.</span><span class="es">No compartas el N&uacute;mero A de la persona en p&uacute;blico &mdash; ni en publicaciones, ni en chats grupales, ni en comentarios. Es su n&uacute;mero de identificaci&oacute;n oficial. Comp&aacute;rtelo solo con un abogado o una l&iacute;nea de confianza.</span></p>
+</section>
+
+<details class="tool" id="watchlist">
+  <summary><span class="kicker"><span class="en">Watch list &middot; On this device only</span><span class="es">Lista de seguimiento &middot; Solo en este dispositivo</span></span><h2><span class="en">Keep track of who you&rsquo;re looking for</span><span class="es">Lleva un registro de a qui&eacute;n buscas</span></h2><span class="hintline"><span class="en">Saved on your phone only &mdash; nothing is sent anywhere</span><span class="es">Guardado solo en tu tel&eacute;fono &mdash; nada se env&iacute;a a ning&uacute;n lugar</span></span></summary>
+  <div class="toolbody">
+  <label for="wlName"><span class="en">Name</span><span class="es">Nombre</span></label>
+  <input type="text" id="wlName" autocomplete="off" placeholder="Full name / Nombre completo">
+  <label for="wlA"><span class="en">A-Number (optional &mdash; digits only)</span><span class="es">N&uacute;mero A (opcional &mdash; solo d&iacute;gitos)</span></label>
+  <input type="text" id="wlA" inputmode="numeric" autocomplete="off" placeholder="9 digits / 9 d&iacute;gitos" style="max-width:320px">
+  <label for="wlNotes"><span class="en">Notes (optional &mdash; facility, last known location)</span><span class="es">Notas (opcional &mdash; centro, &uacute;ltima ubicaci&oacute;n conocida)</span></label>
+  <input type="text" id="wlNotes" autocomplete="off" placeholder="e.g. Last seen near Roosevelt Ave">
+  <div class="btnrow">
+    <button type="button" class="btn red" onclick="wlAdd()"><span class="en">Save to watch list</span><span class="es">Guardar en la lista</span></button>
+  </div>
+  <p class="hint" id="wlMsg"></p>
+  <div class="savedlist" id="wlList"></div>
+  <p class="small"><span class="en">This list lives only on this device, in your browser. It is never sent to any server. Clear it any time by removing each entry &mdash; or clear your browser data for this site.</span><span class="es">Esta lista vive solo en este dispositivo, en tu navegador. Nunca se env&iacute;a a ning&uacute;n servidor. Borra cada entrada cuando quieras, o borra los datos del navegador para este sitio.</span></p>
+  </div>
+</details>
+
+</div>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <div class="inner">
+    <a class="a" href="report.html"><span class="en">Report</span><span class="es">Reportar</span></a>
+    <a class="b" href="call.html"><span class="en">Call</span><span class="es">Llamar</span></a>
+    <a class="c" href="legal-help.html"><span class="en">Legal Help</span><span class="es">Ayuda Legal</span></a>
+  </div>
+</nav>
+
+<script>
+function setLang(l){
+  document.body.classList.toggle('lang-es', l==='es');
+  document.documentElement.lang = l;
+  document.getElementById('btnEn').setAttribute('aria-pressed', l==='en');
+  document.getElementById('btnEs').setAttribute('aria-pressed', l==='es');
+}
+if((navigator.language||'').toLowerCase().indexOf('es')===0){ setLang('es'); }
+</script>
+
+<script>
+function locMode(){
+  var byAnum = document.querySelector('input[name="locMode"]:checked').value === 'anum';
+  document.getElementById('locAnum').style.display = byAnum ? '' : 'none';
+  document.getElementById('locName').style.display = byAnum ? 'none' : '';
+}
+function normAnum(v){
+  var d = (v || '').replace(/\D/g, '');
+  if(d.length === 8){ d = '0' + d; }
+  return d;
+}
+function openLocator(){
+  var byAnum = document.querySelector('input[name="locMode"]:checked').value === 'anum';
+  var m = document.getElementById('locMsg');
+  if(byAnum){
+    var a = normAnum(document.getElementById('locA').value);
+    if(a.length !== 9){
+      document.getElementById('locAHint').textContent = 'Enter 9 digits (or 8 — a 0 will be added in front). / Ingresa 9 dígitos (u 8 — se agrega un 0 al principio).';
+      return;
+    }
+    document.getElementById('locAHint').textContent = 'A-Number ready: A-' + a + ' — enter it on the locator. / Número A listo: A-' + a + ' — ingrésalo en el localizador.';
+  } else {
+    if(!document.getElementById('locFirst').value.trim() || !document.getElementById('locLast').value.trim() || !document.getElementById('locCob').value.trim()){
+      m.textContent = 'Fill in first name, last name, and country of birth first. / Completa nombre, apellido y país de nacimiento primero.';
+      return;
+    }
+  }
+  m.textContent = 'Opening the official ICE Online Detainee Locator in a new tab… / Abriendo el Localizador de Detenidos en Línea de ICE en una pestaña nueva…';
+  window.open('https://locator.ice.gov/odls/', '_blank', 'noopener');
+}
+/* ---- watch list: localStorage icebreaker-detainees-v1 ---- */
+var WL_KEY = 'icebreaker-detainees-v1';
+function wlLoad(){ try { return JSON.parse(localStorage.getItem(WL_KEY) || '[]'); } catch(e){ return []; } }
+function wlSave(list){ try { localStorage.setItem(WL_KEY, JSON.stringify(list)); } catch(e){} }
+function wlRender(){
+  var list = wlLoad();
+  var el = document.getElementById('wlList');
+  if(!list.length){ el.innerHTML = '<p class="small">No one saved yet. / Nadie guardado todavía.</p>'; return; }
+  el.innerHTML = '';
+  list.forEach(function(item, i){
+    var d = document.createElement('div');
+    d.className = 'saveditem';
+    var left = document.createElement('div');
+    var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = item.name;
+    left.appendChild(nm);
+    var dt = document.createElement('div'); dt.className = 'dt';
+    dt.textContent = (item.anum ? 'A-' + item.anum + ' · ' : '') + 'Last checked: ' + (item.checked || '—') + (item.notes ? ' · ' + item.notes : '');
+    left.appendChild(dt);
+    d.appendChild(left);
+    var btns = document.createElement('div'); btns.className = 'btnrow'; btns.style.marginTop = '0';
+    var up = document.createElement('button'); up.type = 'button'; up.className = 'btn ghost'; up.textContent = 'Update checked date';
+    up.onclick = function(){ var l = wlLoad(); l[i].checked = new Date().toLocaleDateString(); wlSave(l); wlRender(); };
+    var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'btn ghost'; rm.textContent = 'Remove';
+    rm.onclick = function(){ var l = wlLoad(); l.splice(i, 1); wlSave(l); wlRender(); };
+    btns.appendChild(up); btns.appendChild(rm);
+    d.appendChild(btns);
+    el.appendChild(d);
+  });
+}
+function wlAdd(){
+  var name = document.getElementById('wlName').value.trim();
+  var anum = normAnum(document.getElementById('wlA').value);
+  var notes = document.getElementById('wlNotes').value.trim();
+  var m = document.getElementById('wlMsg');
+  if(!name){ m.textContent = 'Enter a name first. / Ingresa un nombre primero.'; return; }
+  if(anum && anum.length !== 9){ m.textContent = 'A-Number must be 9 digits (or 8 — a 0 is added). / El Número A debe tener 9 dígitos (u 8 — se agrega un 0).'; return; }
+  var list = wlLoad();
+  list.push({name: name, anum: anum || '', notes: notes, checked: new Date().toLocaleDateString()});
+  wlSave(list);
+  document.getElementById('wlName').value = ''; document.getElementById('wlA').value = ''; document.getElementById('wlNotes').value = '';
+  m.textContent = 'Saved on this device. / Guardado en este dispositivo.';
+  wlRender();
+}
+wlRender();
+</script>
+
+<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v4 &middot; Dec 5, 2026</p><script src="capacitor-bridge.js"></script>
+</body>
+</html>

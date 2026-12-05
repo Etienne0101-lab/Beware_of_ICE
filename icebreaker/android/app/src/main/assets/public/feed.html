@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Activity Feed — ICE Alerts & Platform Updates | Beware of ICE</title>
+<meta name="description" content="Live community feed: ICE activity alerts and platform updates, newest first. Updated by the platform team from verified reports." />
+<link rel="canonical" href="https://etienne0101-lab.github.io/Beware_of_ICE/feed.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Beware of ICE" />
+<meta property="og:title" content="Activity Feed — ICE Alerts & Platform Updates | Beware of ICE" />
+<meta property="og:description" content="Live community feed: ICE activity alerts and platform updates, newest first. Updated by the platform team from verified reports." />
+<meta property="og:url" content="https://etienne0101-lab.github.io/Beware_of_ICE/feed.html" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Activity Feed — ICE Alerts & Platform Updates | Beware of ICE" />
+<meta name="twitter:description" content="Live community feed: ICE activity alerts and platform updates, newest first. Updated by the platform team from verified reports." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://etienne0101-lab.github.io/Beware_of_ICE/#website",
+      "name": "Beware of ICE",
+      "url": "https://etienne0101-lab.github.io/Beware_of_ICE/",
+      "inLanguage": [
+        "en",
+        "es"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "Activity Feed \u2014 ICE Alerts & Platform Updates | Beware of ICE",
+      "url": "https://etienne0101-lab.github.io/Beware_of_ICE/feed.html",
+      "description": "Live community feed: ICE activity alerts and platform updates, newest first. Updated by the platform team from verified reports.",
+      "isPartOf": {
+        "@id": "https://etienne0101-lab.github.io/Beware_of_ICE/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "Beware of ICE",
+      "url": "https://etienne0101-lab.github.io/Beware_of_ICE/",
+      "description": "Independent community safety hub: report ICE activity, call Congress, and find free legal help."
+    }
+  ]
+}
+</script>
+<style> + header/picker/cards/actionbar patterns
+  onto report.html, call.html and legal-help.html; keep each page's own
+  tools and copy, only the chrome changes. Content below is the v1 hub copy
+  unchanged (same verified numbers, bills, links, safety rules).
+  TOKENS: --ink #17150f, --paper #f7f5f0, track red #b42318 / blue #175cd3 /
+  amber #b54708. Radius 20px cards, 999px pills. Touch target 52px min.
+  LAYOUT: phone-first single column (max 720px), sticky top bar + sticky
+  bottom action bar; desktop widens to 1080px with 3-up cards and 2-up tools.
+  DYNAMIC: EN/ES toggle, situation picker (opens + highlights a track),
+  <details> accordions for the tools, sources and distributor log.
+-->
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece5; --ink:#17150f; --muted:#5c574c; --line:#d9d3c4;
+  --red:#b42318; --red-dark:#7a150d; --red-bg:#fdf0ee; --amber:#b54708; --amber-bg:#fef6e7;
+  --blue:#175cd3; --blue-dark:#0b3a8a; --blue-bg:#eef4ff; --teal:#067647; --teal-bg:#ecfdf3;
+  --focus:#175cd3; --radius:20px; --shadow:0 1px 2px rgba(23,21,15,.06),0 8px 24px rgba(23,21,15,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141310; --surface:#1e1d19; --surface2:#26251f; --ink:#f2efe6; --muted:#b8b2a2; --line:#3a382e;
+  --red:#ff6b5e; --red-dark:#ffb3ab; --red-bg:#2e1713; --amber:#fdb022; --amber-bg:#2c2110;
+  --blue:#84adff; --blue-dark:#b2ccff; --blue-bg:#16233d; --teal:#32d583; --teal-bg:#0e2a1d; --focus:#84adff;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+a{color:var(--blue)} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 120px}
+@media(min-width:1100px){.wrap{max-width:1080px}}
+/* ---- sticky top bar ---- */
+.topbar{position:sticky;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;margin:0 -18px;padding-left:18px;padding-right:18px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar strong{font-size:.95rem;letter-spacing:.02em}
+.langtoggle{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
+.langtoggle button{border:0;background:var(--surface);color:var(--ink);font-weight:700;padding:8px 16px;cursor:pointer;font-size:15px;min-height:40px}
+.langtoggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.es{display:none} body.lang-es .es{display:revert} body.lang-es .en{display:none}
+body.lang-es span.es{display:inline} body.lang-es p.es,body.lang-es li.es,body.lang-es h1.es,body.lang-es h2.es,body.lang-es h3.es,body.lang-es div.es,body.lang-es summary.es{display:block}
+/* ---- hero ---- */
+.hero{padding:28px 0 6px}
+.eyebrow{font-weight:800;letter-spacing:.09em;text-transform:uppercase;font-size:.78rem;color:var(--red)}
+.hero h1{font-size:clamp(2.1rem,7vw,3.6rem);letter-spacing:-.01em;margin-top:6px}
+.hero h1 .a{color:var(--red)} .hero h1 .b{color:var(--blue)}
+.hero p.lede{font-size:1.14rem;max-width:46rem;margin:14px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:600}
+.chip b{color:var(--red)} .chip:nth-child(2) b{color:var(--blue)} .chip:nth-child(3) b{color:var(--amber)}
+details.honest{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:18px 0 0;box-shadow:var(--shadow)}
+details.honest summary{cursor:pointer;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.85rem;list-style:none}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::after{content:" +";float:right;font-size:1.1rem}
+details.honest[open ] summary::after{content:" −"}
+details.honest p{margin:10px 0 0;font-size:.98rem}
+/* ---- situation picker ---- */
+.picker{margin:26px 0 6px}
+.picker h2{font-size:1.35rem;margin-bottom:10px}
+.pickgrid{display:grid;gap:10px}
+@media(min-width:720px){.pickgrid{grid-template-columns:1fr 1fr 1fr}}
+.pick{appearance:none;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:16px 18px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--shadow)}
+.pick strong{display:block;font-size:1.08rem}
+.pick span{font-size:.93rem;color:var(--muted)}
+.pick[data-track="a"].sel{border-color:var(--red);box-shadow:0 0 0 3px var(--red-bg),var(--shadow)}
+.pick[data-track="b"].sel{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-bg),var(--shadow)}
+.pick[data-track="c"].sel{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-bg),var(--shadow)}
+.pick .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.pick[data-track="a"] .dot{background:var(--red)} .pick[data-track="b"] .dot{background:var(--blue)} .pick[data-track="c"] .dot{background:var(--amber)}
+/* ---- track cards ---- */
+.split{display:grid;gap:16px;margin:22px 0}
+@media(min-width:720px){.split{grid-template-columns:1fr 1fr 1fr}}
+.trackcard{border-radius:var(--radius);padding:24px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.trackcard.a{background:linear-gradient(160deg,#d92d20,#7a150d)}
+.trackcard.b{background:linear-gradient(160deg,#175cd3,#0b3a8a)}
+.trackcard.c{background:linear-gradient(160deg,#b54708,#7a2c05)}
+.trackcard .tag{font-weight:800;letter-spacing:.08em;font-size:.78rem;text-transform:uppercase;opacity:.92}
+.trackcard h2{font-size:1.65rem;margin:8px 0 10px;color:#fff}
+.trackcard p{margin:0 0 16px;opacity:.96;flex:1}
+.trackcard .time{font-size:.85rem;font-weight:700;opacity:.9;margin-bottom:14px}
+.bigbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#17150f;font-weight:800;text-decoration:none;border-radius:999px;padding:14px 22px;font-size:1.02rem;min-height:52px;border:0;cursor:pointer;text-align:center}
+.bigbtn.ghostlink{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);margin-top:10px;padding:10px 18px;min-height:44px;font-size:.95rem}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(180,35,24,.45)}100%{box-shadow:0 0 0 18px rgba(180,35,24,0)}}
+.trackcard.flash{animation:pulse .9s ease-out 2}
+/* ---- tool accordions ---- */
+details.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:18px 0;box-shadow:var(--shadow);overflow:hidden}
+details.tool.a{border-top:8px solid var(--red)} details.tool.b{border-top:8px solid var(--blue)} details.tool.c{border-top:8px solid var(--amber)}
+details.tool summary{cursor:pointer;padding:20px 22px;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+details.tool summary::-webkit-details-marker{display:none}
+details.tool summary .kicker{font-weight:800;letter-spacing:.07em;text-transform:uppercase;font-size:.78rem}
+details.tool.a summary .kicker{color:var(--red)} details.tool.b summary .kicker{color:var(--blue)} details.tool.c summary .kicker{color:var(--amber)}
+details.tool summary h2{font-size:1.55rem;flex-basis:100%}
+details.tool summary .hintline{font-size:.93rem;color:var(--muted)}
+details.tool summary::after{content:"+";margin-left:auto;font-size:1.5rem;font-weight:700;line-height:1}
+details.tool[open ] summary::after{content:"−"}
+.toolbody{padding:0 22px 24px}
+.kicker{font-weight:800;letter-spacing:.07em;text-transform:uppercase;font-size:.78rem}
+.kicker.red{color:var(--red)} .kicker.blue{color:var(--blue)}
+.safety{background:var(--amber-bg);border:2px solid var(--amber);border-radius:12px;padding:14px 16px;font-weight:600;margin:14px 0}
+.safety strong{color:var(--amber)}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input[type="text"],input[type="tel"],select,textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:17px;font-family:inherit}
+textarea{min-height:110px}
+.hint{font-size:.9rem;color:var(--muted);margin-top:4px}
+.warnbox{display:none;background:var(--red-bg);border:2px solid var(--red);border-radius:10px;padding:12px 14px;margin-top:10px;font-weight:600}
+.warnbox.show{display:block}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 20px;font-weight:800;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;min-height:52px;text-align:center}
+.btn.red{background:var(--red);color:#fff}.btn.blue{background:var(--blue);color:#fff}
+.btn.amber{background:var(--amber);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.teal{background:var(--teal);color:#fff}
+.output{display:none;background:var(--surface2);border:1px dashed var(--muted);border-radius:12px;padding:16px;margin-top:16px;white-space:pre-wrap;word-break:break-word;font-size:1rem}
+.output.show{display:block}
+.salute{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.salute div{background:var(--red-bg);border-radius:12px;padding:12px}
+.salute b{display:block;font-size:1.3rem;color:var(--red)}
+.script{background:var(--blue-bg);border-radius:12px;padding:18px;font-size:1.08rem;margin:14px 0}
+.script p{margin:0 0 10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+.mini{background:var(--surface2);border-radius:12px;padding:16px}
+.mini h3{font-size:1.1rem;margin-bottom:6px}
+.mini p{margin:0 0 10px;font-size:.95rem}
+/* ---- track pages + misc ---- */
+.pagegrid{display:grid;gap:16px;margin-top:16px}
+@media(min-width:720px){.pagegrid{grid-template-columns:1fr 1fr 1fr}}
+.pagecard{background:var(--surface2);border-radius:14px;padding:20px}
+.pagecard.a{border-top:8px solid var(--red)} .pagecard.b{border-top:8px solid var(--blue)} .pagecard.c{border-top:8px solid var(--amber)}
+.pagecard .tag{font-weight:800;letter-spacing:.07em;font-size:.78rem;text-transform:uppercase}
+.pagecard.a .tag{color:var(--red)} .pagecard.b .tag{color:var(--blue)} .pagecard.c .tag{color:var(--amber)}
+.pagecard h3{font-size:1.3rem;margin:4px 0 8px}
+.pagecard p{margin:0 0 14px}
+.pagecard .url{font-size:.82rem;word-break:break-all;color:var(--muted);margin-top:12px}
+section.plain{margin:26px 0}
+section.plain h2{font-size:1.8rem;margin:4px 0 10px}
+table.log{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}
+table.log th,table.log td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.log th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.touch{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.touch div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.touch b{display:block;margin-bottom:4px}
+/* ---- landing intro (v3): what it is / how to use it ---- */
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:22px 0;box-shadow:var(--shadow)}
+.intro h2{font-size:1.8rem;margin:4px 0 12px}
+.intro p{margin:0 0 12px}
+.intro p:last-child{margin-bottom:0}
+.steps{display:grid;gap:12px;margin:18px 0 6px}
+@media(min-width:720px){.steps{grid-template-columns:1fr 1fr 1fr}}
+.stepcard{background:var(--surface2);border-radius:14px;padding:18px}
+.stepcard h3{font-size:1.15rem;margin:10px 0 6px}
+.stepcard p{margin:0;font-size:.97rem}
+.stepnum{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:900;font-size:17px;font-family:Georgia,serif}
+.stepnum.a{background:var(--red)} .stepnum.b{background:var(--blue)} .stepnum.c{background:var(--amber)}
+.notdo{background:var(--surface2);border:1px dashed var(--muted);border-radius:14px;padding:16px 18px;margin-top:18px}
+.notdo strong{display:block;margin-bottom:8px}
+.notdo ul{margin:0;padding-left:20px}
+.notdo li{margin-bottom:6px;font-size:.97rem}
+.notdo li:last-child{margin-bottom:0}
+.hotlines{display:grid;gap:10px;margin:14px 0}
+.hotlines a{display:flex;justify-content:space-between;gap:12px;background:var(--surface2);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:700}
+.hotlines a span:last-child{color:var(--red);white-space:nowrap}
+footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+footer a{color:inherit}
+.small{font-size:.9rem;color:var(--muted)}
+/* ---- sticky bottom action bar ---- */
+.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.actionbar .inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.actionbar a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-weight:800;text-decoration:none;color:#fff;font-size:.98rem;text-align:center}
+.actionbar a.a{background:var(--red)} .actionbar a.b{background:var(--blue)} .actionbar a.c{background:var(--amber)}
+@media(min-width:1100px){.actionbar .inner{max-width:1080px}}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .trackcard.flash{animation:none} }
+@media print{
+  body{background:#fff;color:#000;font-size:12pt}
+  .topbar,.actionbar,.picker{display:none!important}
+  details.tool,details.honest{display:block}
+  .trackcard{break-inside:avoid;border:1px solid #000}
+  a{color:#000;text-decoration:none}
+}
+</style>
+<style>
+/* ---- v4 additions: crumbs nav, directory cards, alert/feed pieces ---- */
+.crumbs{font-size:14.5px;font-weight:700;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 8px}
+.crumbs a{color:inherit}
+.crumbs [aria-current="page"]{opacity:.55}
+.orggrid{display:grid;gap:12px;margin:16px 0}
+@media(min-width:720px){.orggrid{grid-template-columns:1fr 1fr}}
+.orgcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.orgcard h3{font-size:1.15rem;margin:0 0 4px}
+.orgcard .cat{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.orgcard p{margin:0 0 12px;font-size:.96rem}
+.orgcard .tel{font-weight:800}
+.alertbanner{display:none;background:var(--red);color:#fff;border-radius:14px;padding:18px;margin:16px 0;font-weight:700}
+.alertbanner.show{display:block}
+.alertbanner a{color:#fff}
+.feeditem{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}
+.feeditem h3{font-size:1.25rem;margin:6px 0 8px}
+.feeditem p{margin:0}
+.feeditem .meta{font-size:.85rem;color:var(--muted);margin-top:10px}
+.tagpill{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-right:6px}
+.tagpill.sighting{background:var(--red-bg);color:var(--red)}
+.tagpill.detention{background:var(--amber-bg);color:var(--amber)}
+.tagpill.court{background:var(--blue-bg);color:var(--blue)}
+.tagpill.community{background:var(--teal-bg);color:var(--teal)}
+.tagpill.verified{background:var(--teal-bg);color:var(--teal)}
+.tagpill.unverified{background:var(--amber-bg);color:var(--amber)}
+.tagpill.update{background:var(--surface2);color:var(--muted)}
+.savedlist{margin:14px 0}
+.saveditem{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--surface2);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.saveditem .nm{font-weight:700}
+.saveditem .dt{font-size:.9rem;color:var(--muted)}
+.checks{list-style:none;padding:0;margin:12px 0}
+.checks li{padding:8px 0 8px 30px;position:relative}
+.checks li::before{content:"\2713";position:absolute;left:0;top:8px;font-weight:900;color:var(--teal)}
+.checkrow{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}
+.checkrow label{display:flex;align-items:center;gap:8px;font-weight:600;margin:0}
+.checkrow input[type="checkbox"]{width:20px;height:20px;accent-color:var(--red)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <strong>STOPICE &middot; ICE OUT &mdash; QR HUB</strong>
+  <div class="langtoggle" role="group" aria-label="Language / Idioma">
+    <button id="btnEn" aria-pressed="true" onclick="setLang('en')">EN</button>
+    <button id="btnEs" aria-pressed="false" onclick="setLang('es')">ES</button>
+  </div>
+</div>
+<div class="crumbs"><a href="index.html">Hub</a><span aria-hidden="true"> &middot; </span><a href="report.html">Report</a><span aria-hidden="true"> &middot; </span><a href="call.html">Call</a><span aria-hidden="true"> &middot; </span><a href="legal-help.html">Legal Help</a><span aria-hidden="true"> &middot; </span><a href="locator.html">Locator</a><span aria-hidden="true"> &middot; </span><a href="legal-aid.html">Legal Aid</a><span aria-hidden="true"> &middot; </span><a href="court.html">Court Case</a><span aria-hidden="true"> &middot; </span><a href="alerts.html">Alerts</a><span aria-hidden="true"> &middot; </span><span aria-current="page">Activity Feed</span></div>
+
+
+<header class="hero">
+  <div class="eyebrow"><span class="en">Activity Feed &middot; Alerts &amp; updates</span><span class="es">Feed de actividad &middot; Alertas y novedades</span></div>
+  <h1><span class="en">What&rsquo;s happening now.</span><span class="es">Qu&eacute; est&aacute; pasando ahora.</span></h1>
+  <p class="lede en">ICE activity alerts and platform updates, newest first. The feed is updated by the platform team from verified reports, and it refreshes itself every 5 minutes while this page is open.</p>
+  <p class="lede es">Alertas de actividad de ICE y novedades de la plataforma, de lo m&aacute;s reciente a lo m&aacute;s antiguo. El feed lo actualiza el equipo de la plataforma a partir de reportes verificados, y se actualiza solo cada 5 minutos mientras esta p&aacute;gina est&aacute; abierta.</p>
+  <p class="small" id="feedUpdated"><span class="en">Last updated: checking&hellip;</span><span class="es">&Uacute;ltima actualizaci&oacute;n: revisando&hellip;</span></p>
+  <details class="honest">
+    <summary><span class="en">How this feed works</span><span class="es">C&oacute;mo funciona este feed</span></summary>
+    <p><span class="en">Alerts here are community reports, each marked <strong>verified</strong> or <strong>unverified</strong>. A verified alert has been confirmed by the platform team or a second source. An unverified alert is a heads-up from one community report &mdash; never present it as fact. To get alerts for your area, subscribe on the <a href="alerts.html">Alerts page</a>. To report something you saw, use the report tool on the <a href="report.html">Report page</a> or the <a href="alerts.html">Alerts page</a>.</span>
+    <span class="es">Las alertas aqu&iacute; son reportes comunitarios, cada uno marcado como <strong>verificado</strong> o <strong>sin verificar</strong>. Una alerta verificada fue confirmada por el equipo de la plataforma o una segunda fuente. Una alerta sin verificar es un aviso de un solo reporte &mdash; nunca la presentes como un hecho. Para recibir alertas de tu zona, suscr&iacute;bete en la <a href="alerts.html">p&aacute;gina de Alertas</a>.</span></p>
+  </details>
+</header>
+
+<section class="plain" id="feedAlerts">
+  <div class="kicker red"><span class="en">Alerts</span><span class="es">Alertas</span></div>
+  <h2><span class="en">Community alerts</span><span class="es">Alertas comunitarias</span></h2>
+  <div id="feedAlertList">
+    <div class="feeditem">
+      <span class="tagpill update">No alerts</span>
+      <h3><span class="en">No alerts right now</span><span class="es">No hay alertas ahora mismo</span></h3>
+      <p><span class="en">There are no community alerts in the feed at the moment. When the platform team publishes one, it appears here &mdash; and subscribers in that area are alerted on the Alerts page.</span><span class="es">No hay alertas comunitarias en el feed en este momento. Cuando el equipo de la plataforma publique una, aparecer&aacute; aqu&iacute;.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="plain" id="feedUpdates">
+  <div class="kicker blue"><span class="en">Platform updates</span><span class="es">Novedades de la plataforma</span></div>
+  <h2><span class="en">What&rsquo;s new on this hub</span><span class="es">Qu&eacute; hay de nuevo en este centro</span></h2>
+  <div id="feedUpdateList">
+    <div class="feeditem">
+      <span class="tagpill update">Update</span>
+      <h3>Beware of ICE v4 is live</h3>
+      <p><span class="en">Detainee Locator, Legal Aid directory, Court Case tracker, and Alerts are now onboard &mdash; plus this live Activity Feed. Find someone detained, find free legal help, check your court date, and get alerted when ICE activity is reported near you.</span><span class="es">El Localizador de Detenidos, el directorio de Ayuda Legal, el seguimiento de casos en la corte y las Alertas ya est&aacute;n disponibles &mdash; adem&aacute;s de este Feed de Actividad en vivo.</span></p>
+      <div class="meta">Posted Dec 5, 2026</div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <div class="inner">
+    <a class="a" href="report.html"><span class="en">Report</span><span class="es">Reportar</span></a>
+    <a class="b" href="call.html"><span class="en">Call</span><span class="es">Llamar</span></a>
+    <a class="c" href="legal-help.html"><span class="en">Legal Help</span><span class="es">Ayuda Legal</span></a>
+  </div>
+</nav>
+
+<script>
+function setLang(l){
+  document.body.classList.toggle('lang-es', l==='es');
+  document.documentElement.lang = l;
+  document.getElementById('btnEn').setAttribute('aria-pressed', l==='en');
+  document.getElementById('btnEs').setAttribute('aria-pressed', l==='es');
+}
+if((navigator.language||'').toLowerCase().indexOf('es')===0){ setLang('es'); }
+</script>
+
+<script>
+/* ---- live feed: alerts.json every 5 minutes; static HTML above is the
+   search-engine-readable fallback and is replaced by live data on load. ---- */
+function feedCard(item, isAlert){
+  var d = document.createElement('div');
+  d.className = 'feeditem';
+  var tags = document.createElement('div');
+  if(isAlert){
+    var t1 = document.createElement('span'); t1.className = 'tagpill ' + item.type; t1.textContent = item.type;
+    var t2 = document.createElement('span'); t2.className = 'tagpill ' + (item.status || 'unverified'); t2.textContent = item.status || 'unverified';
+    tags.appendChild(t1); tags.appendChild(t2);
+  } else {
+    var t = document.createElement('span'); t.className = 'tagpill update'; t.textContent = 'Update';
+    tags.appendChild(t);
+  }
+  d.appendChild(tags);
+  var h = document.createElement('h3'); h.textContent = item.title; d.appendChild(h);
+  var p = document.createElement('p'); p.textContent = item.detail || ''; d.appendChild(p);
+  var meta = document.createElement('div'); meta.className = 'meta';
+  var when = item.reported_at || item.posted_at;
+  meta.textContent = (isAlert ? ((item.area || '') + (item.zip ? ' ' + item.zip : '') + ' · ') : '') + (when ? new Date(when).toLocaleString() : '') + (item.source ? ' · Source: ' + item.source : '');
+  d.appendChild(meta);
+  return d;
+}
+function feedPoll(){
+  var upd = document.getElementById('feedUpdated');
+  fetch('alerts.json', {cache: 'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('feed ' + r.status); return r.json(); })
+    .then(function(feed){
+      var alerts = (feed.alerts || []).slice().sort(function(x, y){ return String(y.reported_at).localeCompare(String(x.reported_at)); });
+      var updates = (feed.updates || []).slice().sort(function(x, y){ return String(y.posted_at).localeCompare(String(x.posted_at)); });
+      var al = document.getElementById('feedAlertList');
+      al.innerHTML = '';
+      if(!alerts.length){
+        al.innerHTML = '<div class="feeditem"><span class="tagpill update">No alerts</span><h3>No alerts right now</h3><p>There are no community alerts in the feed at the moment. When the platform team publishes one, it appears here.</p></div>';
+      } else {
+        alerts.forEach(function(a){ al.appendChild(feedCard(a, true)); });
+      }
+      var ul = document.getElementById('feedUpdateList');
+      ul.innerHTML = '';
+      updates.forEach(function(u){ ul.appendChild(feedCard(u, false)); });
+      upd.textContent = 'Last updated: ' + new Date().toLocaleString() + (feed.updated ? ' · Feed updated ' + new Date(feed.updated).toLocaleString() : '');
+    })
+    .catch(function(){
+      upd.textContent = 'Feed unavailable right now (offline?) — showing the last saved copy; will retry in 5 minutes.';
+    });
+}
+feedPoll();
+setInterval(feedPoll, 300000);
+</script>
+
+<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v4 &middot; Dec 5, 2026</p><script src="capacitor-bridge.js"></script>
+</body>
+</html>
