@@ -1,0 +1,313 @@
+# ICEBreaker — Capacitor app for the Beware of ICE platform
+
+**ICEBreaker** wraps the live Beware of ICE web platform
+(`~/workspace/beware-of-ice/`, GitHub Pages build v3) as a standalone
+Android + iOS app. App ID: **`com.ecogreen.icebreaker`**
+(bundle ID — keep it identical on both platforms; Stephen can change it
+before store submission, but it must stay consistent across Android and
+iOS, and changing it later means re-creating the store listings).
+
+No analytics. No tracking. No new web features. The site's copy, links,
+and phone numbers are byte-identical to the web version.
+
+## What is inside
+
+| Path | What it is |
+|---|---|
+| `www/` | The site, copied from `~/workspace/beware-of-ice/`: `index.html`, `call.html`, `report.html`, `legal-help.html`, `.nojekyll`, plus `capacitor-bridge.js` (see below) |
+| `capacitor.config.ts` | `appId com.ecogreen.icebreaker`, `appName ICEBreaker`, `webDir www`, `androidScheme https` |
+| `android/` | Capacitor Android project (Gradle 8.11.1, compileSdk/targetSdk 35, minSdk 23) |
+| `ios/` | Capacitor iOS project (`ios/App/App.xcworkspace`) |
+| `resources/` | Icon master + all generated sizes + splash screens (see Icons) |
+| `dist/` | Built Android artifacts land here (see Build status — empty until the first successful build) |
+
+## The one addition to the site: `www/capacitor-bridge.js`
+
+The copied HTML files are identical to the originals except for a single
+injected line before `</body>`:
+
+```html
+<script src="capacitor-bridge.js"></script>
+```
+
+That script (an app-shell integration, not a site change) does one thing:
+every **external `http(s)` link** (stopice.net, iceout.org,
+ziplook.house.gov, 5calls.org, …) is opened in the **system browser**
+via the `@capacitor/browser` plugin, never inside the WebView. `tel:`,
+`sms:` and `mailto:` links are left alone — the OS opens the native
+dialer / messaging app. Same-origin links navigate inside the WebView.
+When the files are served on the web (no Capacitor runtime) the script
+does nothing. Verified: `diff` of each copied file against the original
+shows only that one line.
+
+## Icons
+
+- **Source:** Stephen's screenshot
+  `~/workspace/user/files/1000018336_0_2es6.jpg` (945×2048 phone
+  screenshot, black bars top/bottom, the rainbow low-poly shield with
+  white figures on a white field).
+- **Master:** the shield was cropped out of the white field (black bars
+  removed) and placed centered on white at 1024×1024:
+  `resources/icon-master-1024.png` (visually verified).
+- **Android:** adaptive icon — foreground
+  `resources/android/ic_launcher_foreground-432.png` (shield inside the
+  66dp safe zone, verified visually) + solid-white background
+  (`#FFFFFF`, `android/app/src/main/res/values/ic_launcher_background.xml`);
+  legacy `ic_launcher.png` + `ic_launcher_round.png` at mdpi 48 / hdpi
+  72 / xhdpi 96 / xxhdpi 144 / xxxhdpi 192, wired into every
+  `mipmap-*` folder. `aapt2 compile` passes on the full `res/` tree.
+- **iOS:** full `AppIcon.appiconset` (17 entries, points × scale
+  validated: 20/29/40/60/76/83.5/1024 pt at 1x/2x/3x, including the
+  1024 App Store icon).
+- **Splash:** shield centered on white — `resources/splash-2732.png`
+  (2732×2732, iOS `Splash.imageset` at 1x/2x/3x) and
+  `resources/splash-1080x1920.png`; all Android `drawable*/splash.png`
+  variants replaced at their native sizes.
+
+## Permissions (geolocation)
+
+The site's "Use my location" buttons use `navigator.geolocation`
+(`index.html`, `report.html`, `call.html`).
+
+- **Android** (`android/app/src/main/AndroidManifest.xml`):
+  `ACCESS_COARSE_LOCATION` + `ACCESS_FINE_LOCATION` declared.
+  Capacitor's `BridgeWebChromeClient.onGeolocationPermissionsShowPrompt`
+  requests those permissions at runtime and grants the WebView callback
+  — verified in the Capacitor 7.6.11 source in `node_modules`.
+- **iOS** (`ios/App/App/Info.plist`):
+  `NSLocationWhenInUseUsageDescription` — "ICEBreaker uses your
+  location only when you tap 'Use my location' — to find your
+  representatives and the nearest legal help. Your location is never
+  stored or sent anywhere except to the public lookup services the site
+  already uses (Nominatim and the House district finder) when you
+  choose to share it."
+
+Geolocation is wired end-to-end in code. It has **not** been proven on a
+device yet — the first install on a real phone should tap "Use my
+location" once and confirm the prompt appears and the lookup works.
+
+## Toolchain (installed on this VM, Dec 4, 2026)
+
+| Tool | Location | Version |
+|---|---|---|
+| Node / npm | system | Node v24.22.1, npm 10.9.4 |
+| JDK | `~/Android/jdk-17.0.21.1+2` | Temurin 17.0.21.1+2 (OpenJDK 17) |
+| Android SDK | `~/Android` (`ANDROID_HOME`) | cmdline-tools latest, platform-tools r37.0.3, platforms;android-35, build-tools 35.0.0 |
+| Gradle | `~/Android/gradle-8.11.1` | 8.11.1 (matches the project's wrapper) |
+| Capacitor | `node_modules` | @capacitor/core + cli + android + ios 7.6.11, @capacitor/browser 7.0.5, TypeScript 5.9.3 |
+
+Notes for reproducibility:
+- `apt-get` was unusable here (its update hung for 12+ minutes), so the
+  JDK came from Adoptium (Temurin tarball) and the SDK packages were
+  downloaded directly with `curl` from `dl.google.com` (platform-tools,
+  platform-35_r02, build-tools r35) — the Android `sdkmanager` cannot
+  reach the network in this sandbox (its `HttpURLConnection` proxy
+  tunneling fails), so SDK packages were installed by hand into the
+  standard layout instead. SDK licenses were accepted via
+  `~/Android/licenses/` (standard acceptance hashes).
+- The egress proxy password rotates per shell session; before any
+  Gradle run, refresh `~/.gradle/gradle.properties` from the live
+  `$https_proxy` env var (the file is the runtime's own proxy config —
+  keep the host/port/user lines, replace only the password values).
+- The runtime's egress CA bundle was imported into the Temurin
+  `cacerts` so JVM HTTPS through the proxy verifies.
+- Low-memory note: this VM runs with ~0.5–1 GB free, so
+  `android/gradle.properties` sets `org.gradle.jvmargs=-Xmx1024m
+  -XX:MaxMetaspaceSize=384m` and `kotlin.daemon.jvmargs=-Xmx768m`;
+  build with `--max-workers=1`.
+- Two quirks worth knowing: (1) `npm install typescript` first pulled
+  TypeScript 7, which the Capacitor 7 CLI cannot parse — pinned to
+  TypeScript 5.9.3. (2) `npx cap init` refuses to run when a `.ts`
+  config already exists, so `capacitor.config.ts` was authored directly
+  (identical to what init would write). (3) The Capacitor 7.6.11 iOS
+  template ships **no** `contents.xcworkspacedata`; one was created
+  pointing at `App.xcodeproj` (CocoaPods regenerates the workspace on
+  `pod install` anyway — see iOS steps).
+
+## Build status — READ THIS FIRST
+
+**No Android artifact has been built yet, and the reason is specific
+and fixable — it is not the project.**
+
+The Gradle build fails in this sandbox with:
+
+```
+FAILURE: Build failed with an exception.
+* What went wrong:
+Could not receive a message from the daemon.
+```
+
+Root cause, proven by direct experiment (Dec 4, 2026): this sandbox
+denies **outbound TCP connections from Java processes** — the Gradle
+client (Java) cannot reach its own daemon on loopback (`127.0.0.1`),
+so every build dies a few seconds in. The matrix was tested
+explicitly: Python→Python loopback works, Python→Java works,
+Java→Java and Java→Python both return the sandbox message *"Other TCP
+connections is turned off for this assistant. To allow it, ask the user
+to open Muse settings -> Permissions -> Direct network protocols and
+switch other_tcp from Deny to Ask."*
+
+**Update Dec 5, 2026 — the setting was flipped to Ask, and the build
+still fails, on a narrower cause.** Stephen switched `other_tcp` to Ask
+at ~12:46 EST Dec 5. After the flip, external Java networking works:
+the Gradle wrapper downloaded `gradle-8.11.1-all.zip` (100%) through the
+proxy, and the Gradle daemon starts, listens on `127.0.0.1`, and
+advertises itself normally (see `/root/.gradle/daemon/8.11.1/` logs).
+What still fails is the Gradle **client → daemon loopback connection**
+(`127.0.0.1`): "A new daemon was started but could not be connected
+to" / "The first result from the daemon was empty." No permission
+prompt appears for it and no approval is pending (`permissions` shows
+none) — the loopback connection seems not to trigger an Ask prompt at
+all. Workarounds tried and proven not to work: `--no-daemon` (Gradle
+8.11 still forks a single-use daemon), matching JVM args exactly via
+`GRADLE_OPTS` and via direct `java ... GradleMain` invocation (the
+fork decision is not only about JVM args).
+
+**Dec 5, 2026, 13:00 EST — DEFINITIVE: `other_tcp` = Allow does NOT fix
+it either, and Gradle cannot build in this sandbox.** Stephen set
+`other_tcp` to Allow; two retries still failed identically. A controlled
+test proves why: a Java server listening on `127.0.0.1` + a Java client
+that `connect()`s to it — the client's `connect()` succeeds, but the
+server's `accept()` NEVER delivers the connection and no bytes flow
+(server logged "accept timeout, no connection delivered" after 30 s).
+The sandbox completes the TCP handshake but drops the connection before
+the application layer, for Java clients, on every loopback port, even
+with an Allow rule recorded for that exact port (rules for 44357 and
+35791 appeared in the permission list after the failed Gradle attempts
+and still did not let data flow). Manually starting a Gradle daemon is
+also a dead end — it reads its startup parameters from stdin (Kryo,
+EOF without the client). Do **not** retry Gradle builds in this sandbox
+and do not try to evade the permission (e.g. renaming the Java binary).
+The two remaining paths to an APK are: (1) **GitHub Actions** — the
+working path (see below); (2) **hand-assemble the APK locally** (`aapt2`
++ `d8` + `zipalign` + `apksigner`, dependencies fetched by `curl`
+through the proxy) — no repo needed, but it needs manual manifest
+merging and is the longer road. **Decided Dec 5, 2026: GitHub Actions in
+the `Beware_of_ICE` repo** (Stephen's pick — the "break the ice" repo
+does not exist; the app lives under `icebreaker/` in `Beware_of_ICE`).
+
+## GitHub Actions build — the working path
+
+- **Repo:** `Etienne0101-lab/Beware_of_ICE`, branch `main`. The app
+  lives under `icebreaker/` (the full Capacitor project); the workflow
+  lives at the repo root, `.github/workflows/build-android.yml` (GitHub
+  only runs workflows from the repo-root `.github/`).
+- **What it does:** on push to `main` (paths `icebreaker/**`) or manual
+  dispatch, the Ubuntu runner restores the PNG assets, runs
+  `npm ci` + `npx cap sync android`, installs JDK 17 + Android SDK 35,
+  runs `./gradlew assembleDebug` and `./gradlew bundleRelease`, and
+  uploads two artifacts: `icebreaker-debug-apk` (the installable APK)
+  and `icebreaker-release-aab-unsigned` (for the Play Console later).
+- **Getting the APK:** open the workflow run on GitHub → Artifacts →
+  download `icebreaker-debug-apk` → install `app-debug.apk` on a phone.
+- **Binary assets:** the snapshot-push tool only carries UTF-8 text, so
+  all 72 PNGs (launcher icons, splash screens, the shield master) are
+  stored as base64 text under `icebreaker/assets-b64/` (with a sha256
+  `MANIFEST.txt`) and restored by `icebreaker/scripts/decode-assets.sh`
+  as the workflow's first step (verified byte-identical on restore).
+  Never commit a raw `.png` through the snapshot-push tool — it rejects
+  the whole snapshot. The project's own `.github/workflows/` copy of the
+  workflow is the standalone-repo layout (project at repo root); the
+  copy at the `Beware_of_ICE` repo root is the subdir-adjusted one.
+- **Push staging:** pushes to `Beware_of_ICE` are staged from
+  `~/workspace/icebreaker-push/` (project nested under `icebreaker/` +
+  repo-root `.github/`), built from `~/workspace/icebreaker/`; sync
+  record `~/workspace/icebreaker-push.muse-github-snapshot-sync.json`.
+  The live site (Pages, main/root) is unaffected — the workflow only
+  builds the APK and does not deploy Pages.
+
+After the setting is flipped, build from `~/workspace/icebreaker`:
+
+```bash
+export JAVA_HOME=$HOME/Android/jdk-17.0.21.1+2
+export ANDROID_HOME=$HOME/Android
+export PATH=$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH
+# refresh the rotating proxy password in the same shell, then:
+PW=$(echo "$https_proxy" | sed -n 's|.*://[^:]*:\([^@]*\)@.*|\1|p')
+sed -i "s|^systemProp.http.proxyPassword=.*|systemProp.http.proxyPassword=$PW|; s|^systemProp.https.proxyPassword=.*|systemProp.https.proxyPassword=$PW|" ~/.gradle/gradle.properties
+
+npm run build:android:debug    # -> android/app/build/outputs/apk/debug/app-debug.apk
+npm run build:android:release  # -> android/app/build/outputs/bundle/release/app-release.aab (UNSIGNED, see below)
+```
+
+Or the raw commands: `cd android && ./gradlew assembleDebug` /
+`./gradlew bundleRelease` (add `--max-workers=1` on this VM).
+Copy the finished artifacts into `dist/` and record their sizes.
+
+**Emulator:** not attempted on this VM (headless, memory-constrained).
+Verify the debug APK on a real device instead: `adb install
+app-debug.apk`, then check the four pages load, "Use my location"
+prompts, and an external link opens in the browser.
+
+## Release signing (Stephen's — not done here)
+
+The release AAB built above is **unsigned**. No keystore was generated
+by Muse and none should be — the release key is Stephen's to create and
+guard. On the machine that signs the release:
+
+```bash
+keytool -genkeypair -v -keystore icebreaker-release.keystore \
+  -alias icebreaker -keyalg RSA -keysize 2048 -validity 10000
+# then in android/gradle.properties (or gradle.properties in the project):
+# storeFile, storePassword, keyAlias, keyPassword — or sign the AAB
+# afterwards with: apksigner / jarsigner from build-tools 35.0.0
+```
+
+Keep the keystore file and its passwords **outside** this repo, backed
+up in exactly one safe place. Losing it means the app can never be
+updated on Google Play under the same identity. Never commit it.
+
+## iOS (project only — cannot build on this Linux VM)
+
+`npx cap add ios` succeeded. `ios/App/App.xcworkspace` is a complete
+Xcode project (bundle ID `com.ecogreen.icebreaker`, deployment target
+iOS 14.0, icon set + splash in place, location permission in
+`Info.plist`). It **cannot** be compiled here — there is no Xcode or
+macOS on this VM, and that is not something to work around.
+
+On a Mac, Stephen (or a Mac builder) needs to:
+
+1. `cd ios/App && pod install` (installs the Capacitor pods; also
+   regenerates the `.xcworkspace` with the Pods project).
+2. Open `ios/App/App.xcworkspace` in Xcode (never the `.xcodeproj`
+   alone once pods are installed).
+3. Select the App target → Signing & Capabilities → set the
+   **Development Team** (Stephen's Apple ID team).
+4. Build & run on a device/simulator to verify.
+5. Product → Archive, then Distribute App → App Store Connect.
+
+**App Store distribution requires an Apple Developer Program
+membership — $99/year, on Stephen's own Apple ID.** Muse did not sign
+him up for anything and must not. A Google Play Console account
+($25 one-time) is likewise Stephen's for the Android submission.
+
+## Development workflow
+
+```bash
+cd ~/workspace/icebreaker
+# after any change to www/ or capacitor.config.ts:
+npm run sync            # copies www/ into android/ + ios/
+npm run open:android    # Android Studio (needs a GUI machine)
+npm run open:ios        # Xcode (Mac only)
+```
+
+Native-side edits (manifest, Info.plist, icons, splash) live in
+`android/` and `ios/` and survive `cap sync` — sync only refreshes the
+web assets and plugin files. If `www/` changes upstream in
+`~/workspace/beware-of-ice/`, re-copy the four HTML files + `.nojekyll`
+and re-inject the one bridge line (see above), then `npm run sync`.
+
+## Honest limits
+
+- **No Android APK/AAB exists yet** — blocked by the sandbox's
+  `other_tcp` denial for Java (see Build status). The project is
+  otherwise build-ready.
+- **No iOS binary exists** — cannot compile on Linux; needs a Mac.
+- **No store accounts, no signing keys, no payments** were created.
+  Play Console ($25) and Apple Developer ($99/yr) are Stephen's.
+- Geolocation, external-link handling, and tel:/sms: are wired in code
+  and verified by inspection (Capacitor source + manifest/plist +
+  bridge script), but **not yet proven on a device** — the first real
+  install is the proof.
+- The site loads Google Fonts from the network; offline it falls back
+  to system fonts (unchanged from the web version).

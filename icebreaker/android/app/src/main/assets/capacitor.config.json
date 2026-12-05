@@ -1,0 +1,8 @@
+{
+	"appId": "com.ecogreen.icebreaker",
+	"appName": "ICEBreaker",
+	"webDir": "www",
+	"server": {
+		"androidScheme": "https"
+	}
+}
