@@ -336,6 +336,41 @@ the hourly workflow refreshes the live GitHub Pages site immediately,
 but the installed app only gets a fresher feed on the next APK build.
 The live site is always the freshest copy.
 
+### v7 — full link audit (Dec 5, 2026)
+
+Stephen asked for every link on the entire app checked front to back.
+175 distinct links across the 10 pages (12 internal, 129 external,
+26 tel:, 4 sms:, 4 anchors) were extracted and each one verified.
+
+- **Fixed (2 real broken links, both in `sources.json` + `sources.html`):**
+  - NNIRR hotline list — the path was missing a hyphen
+    (`recursoscomunitarios` → `recursos-comunitarios`); corrected to
+    `https://nnirr.org/education-resources/community-resources-legal-assistance-recursos-comunitarios-asistencia-legal/immigration-hotlines-lineas-directas-de-inmigracion/`
+    (verified 200).
+  - ICIRR Eyes on ICE — the old `/EyesonICE` page is gone (404);
+    corrected to `https://www.icirr.org/fsn`, the Family Support
+    Network page (Eyes on ICE text network + hotline 1-855-435-7693,
+    verified 200).
+- **Paused (3 invalid Bluesky handles, feed only):** `bpncchicago`,
+  `ocadchicago`, `icirr_il` all return HTTP 400 on the RSS endpoint.
+  Their feed entries are commented out in `scripts/build-feed.js`
+  and `feed: null` in `sources.json` until the correct handles come
+  from the Chicago CIRR newsletter — nothing was guessed. The orgs
+  stay listed; their profile URLs return 200.
+- **Not broken (false alarms):** the bare `fonts.googleapis.com` /
+  `fonts.gstatic.com` URLs are `<link rel="preconnect">` hints, not
+  links (the real font CSS URL works); the bare `#` hrefs are
+  download buttons whose `href` is set by JS at click time; the
+  Nominatim search URL is a JS template (the ZIP is appended at
+  runtime — verified with a real ZIP); NIJC and the CLINIC affiliate
+  directory both load in a browser (curl 000/403 was bot-blocking /
+  transient); the 10 curl-403 URLs (ACIS, CLINIC, NIP, IceRaidar,
+  Deportation Data, etc.) all load in a browser.
+- `sources.html` was regenerated from the fixed `sources.json`
+  (`node scripts/build-sources-page.js`); all 10 pages now carry the
+  `GitHub Pages build v7` stamp. `build-feed.js` re-ran cleanly
+  (23 feed items, no errors from the paused handles).
+
 ## The one addition to the site: `www/capacitor-bridge.js`
 
 The copied HTML files are identical to the originals except for a single
