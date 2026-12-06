@@ -1,0 +1,46 @@
+# HOW TO INSTALL THIS WORKFLOW (Stephen — paste via the web UI, same as build-android.yml):
+# 1. Open the repo on GitHub: Etienne0101-lab/Beware_of_ICE
+# 2. Go to .github/workflows/ > Add file > Create new file
+# 3. Name the file: build-feed.yml
+# 4. Paste this whole file, then Commit directly to main.
+# Do NOT push it from the command line — the GitHub App cannot write .github/.
+#
+# What it does: every hour it runs scripts/build-feed.js from the repo root,
+# which fetches the verified RSS backbone (ACLU, NILC, American Immigration
+# Council, ICE.gov, ACLU Bluesky, Chicago Bluesky sighting accounts),
+# geocodes located items, and writes feed.json / alerts.json / data.json.
+# If any of those files changed, it commits and pushes them with
+# "feed: refresh from sources [skip ci]". No other files are touched, and
+# the commit message's [skip ci] keeps the Android build from re-running
+# on a feed-only change.
+name: Refresh feed from sources
+
+on:
+  schedule:
+    - cron: '0 * * * *' # every hour
+  workflow_dispatch:
+
+jobs:
+  build-feed:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build the feed
+        run: node scripts/build-feed.js
+
+      - name: Commit refreshed feed files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add feed.json alerts.json data.json
+          git diff --cached --quiet || git commit -m "feed: refresh from sources [skip ci]"
+          git push
