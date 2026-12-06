@@ -191,6 +191,151 @@ md5-identical across `www/`, `android/app/src/main/assets/public/`,
 and `ios/App/App/public/`. NOT pushed to GitHub yet — the parent agent
 pushes v5 and triggers the Actions build for the v5 APK.
 
+## v6 — Dec 5, 2026: in-house multi-source feed + live map data
+
+The app no longer depends on a hand-written `alerts.json`. v6 builds its
+own feed from a public inventory of 75 live sources, researched Dec 5–6,
+2026 (report: `~/workspace/research_notes/ice-sighting-sources-inventory-20261206-0147/report.md`).
+
+### The inventory — `sources.json` + `sources.html`
+
+`beware-of-ice/sources.json` lists one entry per live source: `id`,
+`name`, `url`, `category` (news / nonprofit / coalition / rapid-response
+/ government / social), `what` it publishes, `coverage`, `consumption`
+(rss / bluesky-rss / dataset / web / phone / app / manual), the exact
+verified `feed` URL where one exists (otherwise `null`), the verified
+`phone` hotline where one exists, and honest `notes` ("no public feed",
+"behind ALTCHA", "member-gated"). Every URL is verbatim from the research
+report, except Bluesky profile/RSS URLs, which are built from a handle
+the report gives plus the report-verified
+`bsky.app/profile/<handle>/rss` pattern. Deliberately NOT listed:
+defunct sources (ICEBlock, Red Dot/DEICER, the removed Facebook ICE
+Sightings Chicagoland group), the People Over Papers copycats
+(peopleoverpapers.net / peopleoverpapersmap.org — not official), and
+sources the report could not verify a URL for (Border Network for Human
+Rights, ILRC, Documented NY, Notifica). Rapid-response hotlines whose
+number is verified but which have no homepage URL in the report
+(Migrant Solidarity, Florida RAISE, Minnesota, Houston, Austin, AMOR,
+Seattle) are also left out — the inventory requires a verbatim URL per
+entry. `sources.html` renders the same inventory grouped by category in
+the Template v3 design, with the honest note up top: no single source
+shows live ICE-officer locations; crowdsourced reports are tips to
+corroborate with a local rapid-response network before treating as
+confirmed. Sitemap now lists 11 URLs; the footer stamp is
+"GitHub Pages build v6 · Dec 5, 2026" on all 10 pages.
+
+One correction to the report, verified by the parent agent: **StopICE
+does have a public API** at `https://stopice.net/api/?key=<API_KEY>`
+(JSON, CORS open) — a unique key is obtained by contacting StopICE. The
+report said "no API found"; `sources.json` records the API fact in the
+StopICE notes. People Over Papers has no RSS/API URL anywhere — it is
+behind an ALTCHA check and is web/manual only.
+
+### The feed pipeline — `scripts/build-feed.js`
+
+Plain Node 18+, built-in `fetch` only, no npm packages. Run from the
+repo root: `node scripts/build-feed.js`. It fetches the verified
+machine-readable backbone — ACLU, NILC, American Immigration Council,
+and ICE.gov RSS, plus Bluesky RSS for the ACLU and the Chicago ICE
+accounts (`@thetriibe.com`, `@unraveledpress.com`, `@djbyrnes1.bsky.social`,
+`@Mulchy.bsky.social`, `@bpncchicago`, `@ocadchicago`, `@icirr_il`) —
+keeps only items matching the ICE/raid/detention/deportation keyword
+filter, extracts a location (ZIP, or a US city/state from a built-in
+list), and forward-geocodes it with the same Nominatim-then-Photon chain
+as v5 `geo.js` (max 1 request/second, max 40 geocodes per run; no
+location or failed geocode → the item stays feed-only with null
+coordinates, never a fabricated pin).
+
+Two kinds, load-bearing. **`news`** — ACLU/NILC/AIC/ICE.gov items and
+the ACLU's own Bluesky posts: policy, litigation, and official releases.
+News is NEVER a sighting and is never plotted on the map. **`sighting`**
+— ONLY the Chicago Bluesky sighting-account posts (crowdsourced tips)
+and merged community alerts. Every crowdsourced sighting is
+`verified=false`; `verified=true` only where the feed itself is the
+publishing organisation's own feed. The builder merges the existing
+community alerts from `alerts.json` (kept, kind `sighting`, source
+`community`) and dedupes by link and by normalised title+source, sorts
+newest first, caps at 200 items. It also fetches the Strait Research
+JSON and the Vera Institute current-detained CSV ONLY to record their
+latest figures in `data.json` — statistics, never alerts. It never
+crashes on one source failing, and never scrapes StopICE, People Over
+Papers, FireICE, ICE Radar, IceRaidar, ICE in My Area, Reddit, or any
+Signal/WhatsApp/Facebook/Instagram group.
+
+Outputs: `feed.json` (`{version, updated, sources, counts: {sighting,
+news}, items[]}` — items carry `id, kind, title, summary, link, source,
+sourceName, published, area, zip, lat, lon, verified`) and `alerts.json`
+(unchanged schema — `alerts[]` now holds the feed's kind=`sighting`
+items that have coordinates, so the Alerts map and the subscription
+matching keep working; the v4 launch update stays in `updates[]`).
+
+First real run (Dec 6, 2026, 01:56 UTC): 23 items (6 sightings, 17
+news); 6 alerts with coordinates. Per-source: ACLU RSS 2/10, NILC RSS
+0/0 (the feed is genuinely empty — channel only, last build Dec 4),
+American Immigration Council 6/10, ICE.gov 3/10 (fresh — latest Dec 2,
+2026; the report's Feb 2025 crawl was stale), ACLU Bluesky 6/28,
+@thetriibe 0/21, @unraveledpress 5/11, @djbyrnes1 1/1, @Mulchy 0/10.
+Three Chicago handles FAIL with HTTP 400 and are skipped per run:
+`@bpncchicago`, `@ocadchicago`, `@icirr_il` — Bluesky's own
+`resolveHandle` confirms they are not valid handles as written
+(`bpncchicago`/`ocadchicago` lack a domain, `icirr_il` has an
+underscore, which handles forbid). They need corrected handles from the
+source newsletter before they can feed; nothing is guessed. Two
+consecutive runs are idempotent (identical counts) — the builder skips
+previous feed-derived alerts instead of re-merging them as community
+items.
+
+### Scheduled refresh — `.github/workflows/build-feed.yml` (PASTE THIS)
+
+The workflow is NOT in the repo yet — the GitHub App cannot write
+`.github/`, so Stephen pastes it via the web UI, exactly like
+`build-android.yml`. The file itself carries the paste steps in a
+comment at the top; short version:
+
+1. Open the repo on GitHub: **Etienne0101-lab/Beware_of_ICE**
+2. Go to **.github/workflows/ > Add file > Create new file**
+3. Name the file: **build-feed.yml**
+4. Paste the whole file, then **Commit directly to main**.
+
+The workflow runs every hour (`0 * * * *`) plus `workflow_dispatch`,
+checks out main, runs `node scripts/build-feed.js` from the repo root
+(Node 20), and if `feed.json` / `alerts.json` / `data.json` changed,
+commits and pushes them as `feed: refresh from sources [skip ci]`.
+The `[skip ci]` keeps a feed-only change from triggering the Android
+build. Do NOT touch `build-android.yml`.
+
+### Alerts map + feed page (v6)
+
+- **`alerts.html` map** now plots `feed.json` sightings that carry
+  coordinates (no more ZIP-geocoding for feed items). Each popup shows
+  title, source name, time, and "UNVERIFIED tip — corroborate before
+  acting" where `verified=false`. A small kind filter sits under the
+  map — **All / Sightings / News**. News is never pinned: choosing News
+  shows "News items are listed in the Activity Feed — they are never
+  pinned on the map, because news is not a sighting." `alerts.json`
+  items not already in the feed (e.g. a hand-added community alert with
+  a ZIP) still plot via the v5 ZIP-geocode fallback. Live-location
+  marker, tap-to-set, subscription, report, and call logic are
+  untouched — same element IDs, localStorage keys, phone numbers, URLs.
+- **`feed.html`** now renders the multi-source feed grouped by kind —
+  Sightings first, then News — each item with source name, time, area,
+  a link to the original, and its verified/unverified label, polling
+  `feed.json` as well as `alerts.json` every 5 minutes. Platform updates
+  still come from `alerts.json`.
+
+### App copy — one honest limit
+
+`www/` carries `sources.json`, `sources.html`, the freshly built
+`feed.json` and `data.json`, and the 10 updated HTML pages plus
+`geo.js`/`map.js` (each HTML page keeps exactly one
+`capacitor-bridge.js` line), synced with `npx cap sync android` +
+`npx cap sync ios` and md5-verified across `www/`,
+`android/app/src/main/assets/public/`, and `ios/App/App/public/`.
+**Limit:** the app bundles a snapshot of `feed.json` at build time —
+the hourly workflow refreshes the live GitHub Pages site immediately,
+but the installed app only gets a fresher feed on the next APK build.
+The live site is always the freshest copy.
+
 ## The one addition to the site: `www/capacitor-bridge.js`
 
 The copied HTML files are identical to the originals except for a single

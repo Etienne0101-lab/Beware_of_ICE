@@ -269,6 +269,7 @@ footer a{color:inherit}
 .mapbox{height:320px;border-radius:14px;border:2px solid var(--line);overflow:hidden;background:var(--surface2)}
 .mapbox .leaflet-container{background:var(--surface2);font:inherit}
 .mapstatus{font-size:.9rem;color:var(--muted);margin-top:6px}
+.btnrow .btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
@@ -282,7 +283,7 @@ footer a{color:inherit}
     <button id="btnEs" aria-pressed="false" onclick="setLang('es')">ES</button>
   </div>
 </div>
-<div class="crumbs"><a href="index.html">Hub</a><span aria-hidden="true"> &middot; </span><a href="report.html">Report</a><span aria-hidden="true"> &middot; </span><a href="call.html">Call</a><span aria-hidden="true"> &middot; </span><a href="legal-help.html">Legal Help</a><span aria-hidden="true"> &middot; </span><a href="locator.html">Locator</a><span aria-hidden="true"> &middot; </span><a href="legal-aid.html">Legal Aid</a><span aria-hidden="true"> &middot; </span><a href="court.html">Court Case</a><span aria-hidden="true"> &middot; </span><span aria-current="page">Alerts</span><span aria-hidden="true"> &middot; </span><a href="feed.html">Activity Feed</a></div>
+<div class="crumbs"><a href="index.html">Hub</a><span aria-hidden="true"> &middot; </span><a href="report.html">Report</a><span aria-hidden="true"> &middot; </span><a href="call.html">Call</a><span aria-hidden="true"> &middot; </span><a href="legal-help.html">Legal Help</a><span aria-hidden="true"> &middot; </span><a href="locator.html">Locator</a><span aria-hidden="true"> &middot; </span><a href="legal-aid.html">Legal Aid</a><span aria-hidden="true"> &middot; </span><a href="court.html">Court Case</a><span aria-hidden="true"> &middot; </span><span aria-current="page">Alerts</span><span aria-hidden="true"> &middot; </span><a href="feed.html">Activity Feed</a><span aria-hidden="true"> &middot; </span><a href="sources.html">Sources</a></div>
 
 
 <header class="hero">
@@ -337,6 +338,12 @@ footer a{color:inherit}
   <div class="mapbox" id="alMap" role="application" aria-label="Live map / Mapa en vivo"></div>
   <p class="mapstatus" id="alMapStatus" role="status" aria-live="polite"><span class="en">Finding your location…</span><span class="es">Buscando tu ubicación…</span></p>
   <div class="btnrow"><button type="button" class="btn ghost" id="alMapCentre"><span class="en">Centre on me</span><span class="es">Centrar en mí</span></button></div>
+  <div class="btnrow" role="group" aria-label="Map filter / Filtro del mapa">
+    <button type="button" class="btn ghost" id="alFilterAll" aria-pressed="true" onclick="alSetMapFilter('all')"><span class="en">All</span><span class="es">Todo</span></button>
+    <button type="button" class="btn ghost" id="alFilterSighting" aria-pressed="false" onclick="alSetMapFilter('sighting')"><span class="en">Sightings</span><span class="es">Avistamientos</span></button>
+    <button type="button" class="btn ghost" id="alFilterNews" aria-pressed="false" onclick="alSetMapFilter('news')"><span class="en">News</span><span class="es">Noticias</span></button>
+  </div>
+  <p class="mapstatus" id="alMapFilterNote" role="status" aria-live="polite"></p>
   <p class="mapstatus" id="alMapFallback" style="display:none"><span class="en">The map could not load (offline or blocked) — your location and alerts still work above and below.</span><span class="es">El mapa no pudo cargar (sin conexión o bloqueado) — tu ubicación y las alertas siguen funcionando arriba y abajo.</span></p>
 </section>
 
@@ -567,10 +574,29 @@ function rpBuild(mode){
 alRenderCurrent();
 alPoll();
 setInterval(alPoll, 300000);
-/* ---- v5: live map + alert markers from the feed ---- */
+/* ---- v6: live map + feed markers (feed.json sightings with coordinates) ---- */
+var alKindFilter = 'all';
+function alSetMapFilter(k){
+  alKindFilter = k;
+  ['all', 'sighting', 'news'].forEach(function(f){
+    var b = document.getElementById('alFilter' + f.charAt(0).toUpperCase() + f.slice(1));
+    if(b) b.setAttribute('aria-pressed', f === k ? 'true' : 'false');
+  });
+  if(window.__alPlotAlerts) window.__alPlotAlerts();
+}
+function alEsc(s){
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function alPopup(title, area, zip, sourceName, when, verified){
+  var h = '<strong>' + alEsc(title) + '</strong><br>' + alEsc(area || '') + (zip ? ' ' + alEsc(zip) : '') + '<br>'
+    + alEsc(sourceName || '') + (when ? ' &middot; ' + alEsc(new Date(when).toLocaleString()) : '');
+  h += verified ? '<br><em>Verified</em>' : '<br><em>UNVERIFIED tip &mdash; corroborate before acting</em>';
+  return h;
+}
 (function(){
   if(!(window.BOI && window.BOI.initMap)) return;
   var alertMarkers = [];
+  var plottedIds = {};
   var m = window.BOI.initMap('alMap', {
     statusEl: 'alMapStatus',
     centreBtnId: 'alMapCentre',
@@ -581,29 +607,67 @@ setInterval(alPoll, 300000);
     }
   });
   if(!m) return;
+  function addPin(lat, lon, popupHtml){
+    if(!window.L) return;
+    var mk = window.L.marker([lat, lon]).addTo(m.map);
+    mk.bindPopup(popupHtml);
+    alertMarkers.push(mk);
+  }
   function plotAlerts(){
-    fetch('alerts.json', {cache: 'no-store'})
+    var note = document.getElementById('alMapFilterNote');
+    alertMarkers.forEach(function(mk){ m.map.removeLayer(mk); });
+    alertMarkers = [];
+    plottedIds = {};
+    if(alKindFilter === 'news'){
+      if(note) note.textContent = 'News items are listed in the Activity Feed — they are never pinned on the map, because news is not a sighting. / Las noticias están en el Feed de Actividad — nunca se marcan en el mapa, porque una noticia no es un avistamiento.';
+      return;
+    }
+    /* Primary source: feed.json — sightings that already carry coordinates.
+       News items never get pins. */
+    fetch('feed.json', {cache: 'no-store'})
       .then(function(r){ return r.json(); })
       .then(function(feed){
-        alertMarkers.forEach(function(mk){ m.map.removeLayer(mk); });
-        alertMarkers = [];
+        var n = 0;
+        (feed.items || []).forEach(function(it){
+          if(it.kind !== 'sighting') return;
+          if(typeof it.lat !== 'number' || typeof it.lon !== 'number') return;
+          plottedIds[it.id] = true;
+          addPin(it.lat, it.lon, alPopup(it.title, it.area, it.zip, it.sourceName, it.published, it.verified));
+          n++;
+        });
+        if(note) note.textContent = 'Showing ' + n + ' sighting pin' + (n === 1 ? '' : 's') + ' from the feed. Red markers are community tips — always unverified unless marked verified.';
+        /* Fallback: alerts.json — any alert not already plotted (e.g. a
+           hand-added community alert with a ZIP but no coordinates) is
+           geocoded by ZIP, exactly as v5 did. */
+        return fetch('alerts.json', {cache: 'no-store'}).then(function(r){ return r.json(); });
+      })
+      .then(function(feed){
         (feed.alerts || []).forEach(function(a){
+          if(plottedIds[a.id]) return;
+          /* Alerts now carry their own coordinates (v6) — plot them
+             directly. Only geocode by ZIP for a hand-added community
+             alert that has no coordinates. */
+          if(typeof a.lat === 'number' && typeof a.lon === 'number' && window.L){
+            plottedIds[a.id] = true;
+            addPin(a.lat, a.lon, alPopup(a.title, a.area, a.zip, a.source, a.reported_at, a.status === 'verified'));
+            return;
+          }
           if(!a.zip || !window.BOI || !window.BOI.geocodeZip) return;
           window.BOI.geocodeZip(a.zip).then(function(g){
             if(!g || !window.L) return;
-            var mk = window.L.marker([g.lat, g.lon]).addTo(m.map);
-            mk.bindPopup('<strong>' + a.title + '</strong><br>' + (a.area || '') + ' ' + (a.zip || ''));
-            alertMarkers.push(mk);
+            plottedIds[a.id] = true;
+            addPin(g.lat, g.lon, alPopup(a.title, a.area, a.zip, a.source, a.reported_at, a.status === 'verified'));
           });
         });
       })
       .catch(function(){});
   }
+  window.__alPlotAlerts = plotAlerts;
   plotAlerts();
   setInterval(plotAlerts, 300000);
 })();
 </script>
 
-<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v5 &middot; Dec 5, 2026</p><script src="capacitor-bridge.js"></script>
+<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v6 &middot; Dec 5, 2026</p><script src="capacitor-bridge.js"></script>
 </body>
 </html>

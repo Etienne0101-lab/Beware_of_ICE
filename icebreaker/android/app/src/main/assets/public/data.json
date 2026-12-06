@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "updated": "2026-12-06T02:02:24.564Z",
+  "strait": {
+    "source": "Strait Research — Removal Numbers, Honest",
+    "url": "https://removal-numbers.straitresearch.org/removal-numbers.json",
+    "latest": [
+      {
+        "measure": "CBP returns",
+        "agency": "CBP",
+        "period_type": "FY",
+        "period_label": "FY2024",
+        "fy": 2024,
+        "value": 440720,
+        "definition_short": "Returns executed by CBP components (U.S. Border Patrol + Office of Field Operations): administrative returns plus enforcement returns. Computed by Strait Research from the OHSS KHSM workbook's published type-by-agency cells (each rounded to the nearest ten by the source); not a figure CBP publishes as a single total.",
+        "source_title": "DHS Office of Homeland Security Statistics, KHSM Repatriations workbook (data through November 2024)",
+        "source_url": "https://ohss.dhs.gov/sites/default/files/2025-01/KHSM%20Repatriations%20fy25m11.xlsx"
+      },
+      {
+        "measure": "CBP Title 42 expulsions",
+        "agency": "CBP",
+        "period_type": "FY",
+        "period_label": "FY2023",
+        "fy": 2023,
+        "value": 579080,
+        "definition_short": "Individuals encountered by U.S. Border Patrol and the Office of Field Operations and expelled to the country of last transit or home country under Title 42 U.S.C. 265, March 21, 2020 to May 11, 2023 (CBP's published definition). No order of removal is issued; repeat encounters are counted per event.",
+        "source_title": "DHS Office of Homeland Security Statistics, Yearbook of Immigration Statistics 2023, Table 39 (DHS Repatriations)",
+        "source_url": "https://ohss.dhs.gov/system/files/2026-08/2026_0806_ohss_yearbook_enforcement_fy2023.xlsx"
+      },
+      {
+        "measure": "CBP Title 42 expulsions",
+        "agency": "CBP",
+        "period_type": "month",
+        "period_label": "Oct 2022",
+        "fy": 2023,
+        "value": 85100,
+        "definition_short": "Title 42 expulsions by CBP (USBP/OFO), monthly value as published in the OHSS KHSM workbook (rounded to the nearest ten). The measure ran March 21, 2020 to May 11, 2023; no order of removal is issued.",
+        "source_title": "DHS Office of Homeland Security Statistics, KHSM Repatriations workbook (data through November 2024)",
+        "source_url": "https://ohss.dhs.gov/sites/default/files/2025-01/KHSM%20Repatriations%20fy25m11.xlsx"
+      },
+      {
+        "measure": "ICE removals",
+        "agency": "ICE",
+        "period_type": "FY",
+        "period_label": "FY2025",
+        "fy": 2025,
+        "value": 319980,
+        "definition_short": "Removals performed by ICE ERO; ICE's printed note: ICE Removals include Returns (voluntary returns, voluntary departure, withdrawals under docket control) and noncitizens processed for expedited removal or voluntary return who were turned over to ERO for detention; the chart 'does not capture total removals or returns by DHS'.",
+        "source_title": "ICE Detention Statistics, FY2025 workbook (Detention FY25 sheet, 'ICE Removals: FY2025')",
+        "source_url": "https://www.ice.gov/doclib/detention/FY25_detentionStats.xlsx"
+      },
+      {
+        "measure": "ICE removals",
+        "agency": "ICE",
+        "period_type": "FYTD",
+        "period_label": "FY2026 YTD (workbook dated Jul 20, 2026)",
+        "fy": 2026,
+        "value": 356389,
+        "definition_short": "Removals performed by ICE ERO; ICE's printed note: ICE Removals include Returns (voluntary returns, voluntary departure, withdrawals under docket control) and noncitizens processed for expedited removal or voluntary return who were turned over to ERO for detention; the chart 'does not capture total removals or returns by DHS'. Cumulative fiscal-year-to-date figure as published in the FY2026 workbook; not a monthly series and not a full fiscal year.",
+        "source_title": "ICE Detention Statistics, FY2026 workbook dated 2026-07-20 (Detention FY26 sheet, 'ICE Removals: FY2026')",
+        "source_url": "https://www.ice.gov/doclib/detention/FY26_detentionStats07202026.xlsx"
+      },
+      {
+        "measure": "ICE removals (monthly, OHSS)",
+        "agency": "ICE",
+        "period_type": "month",
+        "period_label": "Oct 2024",
+        "fy": 2025,
+        "value": 31750,
+        "definition_short": "Monthly repatriations performed by ICE, as published in the OHSS KHSM workbook (rounded to the nearest ten). Annual sums match the ICE removals series within rounding. Through November 2024.",
+        "source_title": "DHS Office of Homeland Security Statistics, KHSM Repatriations workbook (data through November 2024)",
+        "source_url": "https://ohss.dhs.gov/sites/default/files/2025-01/KHSM%20Repatriations%20fy25m11.xlsx"
+      },
+      {
+        "measure": "OIS removals",
+        "agency": "DHS (OHSS)",
+        "period_type": "FY",
+        "period_label": "FY2024",
+        "fy": 2024,
+        "value": 329990,
+        "definition_short": "Removals as OHSS defines them DHS-wide: the compulsory and confirmed movement of an inadmissible or deportable noncitizen out of the United States based on an order of removal (ICE- and CBP-executed). Cells rounded to the nearest ten by the source. FY2024 is from the OHSS KHSM workbook: the 2024 Yearbook enforcement tables were not published as of October 23, 2026.",
+        "source_title": "DHS Office of Homeland Security Statistics, KHSM Repatriations workbook (data through November 2024)",
+        "source_url": "https://ohss.dhs.gov/sites/default/files/2025-01/KHSM%20Repatriations%20fy25m11.xlsx"
+      },
+      {
+        "measure": "OIS repatriations",
+        "agency": "DHS (OHSS)",
+        "period_type": "FY",
+        "period_label": "FY2024",
+        "fy": 2024,
+        "value": 777580,
+        "definition_short": "Total repatriations as OHSS defines them in Yearbook Table 39: administrative returns + enforcement returns + removals + Title 42 expulsions. DHS-wide (ICE and CBP). Cells rounded to the nearest ten by the source. FY2024 is from the OHSS KHSM workbook: the 2024 Yearbook enforcement tables were not published as of October 23, 2026.",
+        "source_title": "DHS Office of Homeland Security Statistics, KHSM Repatriations workbook (data through November 2024)",
+        "source_url": "https://ohss.dhs.gov/sites/default/files/2025-01/KHSM%20Repatriations%20fy25m11.xlsx"
+      }
+    ]
+  },
+  "vera": {
+    "source": "Vera Institute of Justice — ICE FYTD Detention Statistics (processed_data/current_detained.csv)",
+    "url": "https://raw.githubusercontent.com/vera-institute/ice-fytd-stats/main/processed_data/current_detained.csv",
+    "latest": {
+      "table_date": "2026-07-11",
+      "fiscal_year": "2026",
+      "total_currently_detained": 65765,
+      "arrested_by_ice": 58231,
+      "arrested_by_cbp": 7534,
+      "criminal_conviction": 19329,
+      "criminal_pending_charge": 20247,
+      "no_criminal_conviction_or_pending_charge": 26189,
+      "file_date": "2026-07-21"
+    }
+  },
+  "notes": []
+}
