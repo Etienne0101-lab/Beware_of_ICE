@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Sources — Beware of ICE</title>
+<meta name="description" content="Every source behind the Beware of ICE feed and map: 75 live sources — news trackers, nonprofits, coalitions, rapid-response hotlines, government data, and social channels — with how each one is consumed." />
+<link rel="canonical" href="https://etienne0101-lab.github.io/Beware_of_ICE/sources.html" />
+<style> + header/picker/cards/actionbar patterns
+  onto report.html, call.html and legal-help.html; keep each page's own
+  tools and copy, only the chrome changes. Content below is the v1 hub copy
+  unchanged (same verified numbers, bills, links, safety rules).
+  TOKENS: --ink #17150f, --paper #f7f5f0, track red #b42318 / blue #175cd3 /
+  amber #b54708. Radius 20px cards, 999px pills. Touch target 52px min.
+  LAYOUT: phone-first single column (max 720px), sticky top bar + sticky
+  bottom action bar; desktop widens to 1080px with 3-up cards and 2-up tools.
+  DYNAMIC: EN/ES toggle, situation picker (opens + highlights a track),
+  <details> accordions for the tools, sources and distributor log.
+-->
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece5; --ink:#17150f; --muted:#5c574c; --line:#d9d3c4;
+  --red:#b42318; --red-dark:#7a150d; --red-bg:#fdf0ee; --amber:#b54708; --amber-bg:#fef6e7;
+  --blue:#175cd3; --blue-dark:#0b3a8a; --blue-bg:#eef4ff; --teal:#067647; --teal-bg:#ecfdf3;
+  --focus:#175cd3; --radius:20px; --shadow:0 1px 2px rgba(23,21,15,.06),0 8px 24px rgba(23,21,15,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141310; --surface:#1e1d19; --surface2:#26251f; --ink:#f2efe6; --muted:#b8b2a2; --line:#3a382e;
+  --red:#ff6b5e; --red-dark:#ffb3ab; --red-bg:#2e1713; --amber:#fdb022; --amber-bg:#2c2110;
+  --blue:#84adff; --blue-dark:#b2ccff; --blue-bg:#16233d; --teal:#32d583; --teal-bg:#0e2a1d; --focus:#84adff;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+a{color:var(--blue)} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 120px}
+@media(min-width:1100px){.wrap{max-width:1080px}}
+/* ---- sticky top bar ---- */
+.topbar{position:sticky;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;margin:0 -18px;padding-left:18px;padding-right:18px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar strong{font-size:.95rem;letter-spacing:.02em}
+.langtoggle{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
+.langtoggle button{border:0;background:var(--surface);color:var(--ink);font-weight:700;padding:8px 16px;cursor:pointer;font-size:15px;min-height:40px}
+.langtoggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.es{display:none} body.lang-es .es{display:revert} body.lang-es .en{display:none}
+body.lang-es span.es{display:inline} body.lang-es p.es,body.lang-es li.es,body.lang-es h1.es,body.lang-es h2.es,body.lang-es h3.es,body.lang-es div.es,body.lang-es summary.es{display:block}
+/* ---- hero ---- */
+.hero{padding:28px 0 6px}
+.eyebrow{font-weight:800;letter-spacing:.09em;text-transform:uppercase;font-size:.78rem;color:var(--red)}
+.hero h1{font-size:clamp(2.1rem,7vw,3.6rem);letter-spacing:-.01em;margin-top:6px}
+.hero h1 .a{color:var(--red)} .hero h1 .b{color:var(--blue)}
+.hero p.lede{font-size:1.14rem;max-width:46rem;margin:14px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:600}
+.chip b{color:var(--red)} .chip:nth-child(2) b{color:var(--blue)} .chip:nth-child(3) b{color:var(--amber)}
+details.honest{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:18px 0 0;box-shadow:var(--shadow)}
+details.honest summary{cursor:pointer;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.85rem;list-style:none}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::after{content:" +";float:right;font-size:1.1rem}
+details.honest[open ] summary::after{content:" −"}
+details.honest p{margin:10px 0 0;font-size:.98rem}
+/* ---- situation picker ---- */
+.picker{margin:26px 0 6px}
+.picker h2{font-size:1.35rem;margin-bottom:10px}
+.pickgrid{display:grid;gap:10px}
+@media(min-width:720px){.pickgrid{grid-template-columns:1fr 1fr 1fr}}
+.pick{appearance:none;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:16px 18px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--shadow)}
+.pick strong{display:block;font-size:1.08rem}
+.pick span{font-size:.93rem;color:var(--muted)}
+.pick[data-track="a"].sel{border-color:var(--red);box-shadow:0 0 0 3px var(--red-bg),var(--shadow)}
+.pick[data-track="b"].sel{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-bg),var(--shadow)}
+.pick[data-track="c"].sel{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-bg),var(--shadow)}
+.pick .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.pick[data-track="a"] .dot{background:var(--red)} .pick[data-track="b"] .dot{background:var(--blue)} .pick[data-track="c"] .dot{background:var(--amber)}
+/* ---- track cards ---- */
+.split{display:grid;gap:16px;margin:22px 0}
+@media(min-width:720px){.split{grid-template-columns:1fr 1fr 1fr}}
+.trackcard{border-radius:var(--radius);padding:24px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.trackcard.a{background:linear-gradient(160deg,#d92d20,#7a150d)}
+.trackcard.b{background:linear-gradient(160deg,#175cd3,#0b3a8a)}
+.trackcard.c{background:linear-gradient(160deg,#b54708,#7a2c05)}
+.trackcard .tag{font-weight:800;letter-spacing:.08em;font-size:.78rem;text-transform:uppercase;opacity:.92}
+.trackcard h2{font-size:1.65rem;margin:8px 0 10px;color:#fff}
+.trackcard p{margin:0 0 16px;opacity:.96;flex:1}
+.trackcard .time{font-size:.85rem;font-weight:700;opacity:.9;margin-bottom:14px}
+.bigbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#17150f;font-weight:800;text-decoration:none;border-radius:999px;padding:14px 22px;font-size:1.02rem;min-height:52px;border:0;cursor:pointer;text-align:center}
+.bigbtn.ghostlink{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);margin-top:10px;padding:10px 18px;min-height:44px;font-size:.95rem}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(180,35,24,.45)}100%{box-shadow:0 0 0 18px rgba(180,35,24,0)}}
+.trackcard.flash{animation:pulse .9s ease-out 2}
+/* ---- tool accordions ---- */
+details.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:18px 0;box-shadow:var(--shadow);overflow:hidden}
+details.tool.a{border-top:8px solid var(--red)} details.tool.b{border-top:8px solid var(--blue)} details.tool.c{border-top:8px solid var(--amber)}
+details.tool summary{cursor:pointer;padding:20px 22px;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+details.tool summary::-webkit-details-marker{display:none}
+details.tool summary .kicker{font-weight:800;letter-spacing:.07em;text-transform:uppercase;font-size:.78rem}
+details.tool.a summary .kicker{color:var(--red)} details.tool.b summary .kicker{color:var(--blue)} details.tool.c summary .kicker{color:var(--amber)}
+details.tool summary h2{font-size:1.55rem;flex-basis:100%}
+details.tool summary .hintline{font-size:.93rem;color:var(--muted)}
+details.tool summary::after{content:"+";margin-left:auto;font-size:1.5rem;font-weight:700;line-height:1}
+details.tool[open ] summary::after{content:"−"}
+.toolbody{padding:0 22px 24px}
+.kicker{font-weight:800;letter-spacing:.07em;text-transform:uppercase;font-size:.78rem}
+.kicker.red{color:var(--red)} .kicker.blue{color:var(--blue)}
+.safety{background:var(--amber-bg);border:2px solid var(--amber);border-radius:12px;padding:14px 16px;font-weight:600;margin:14px 0}
+.safety strong{color:var(--amber)}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input[type="text"],input[type="tel"],select,textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:17px;font-family:inherit}
+textarea{min-height:110px}
+.hint{font-size:.9rem;color:var(--muted);margin-top:4px}
+.warnbox{display:none;background:var(--red-bg);border:2px solid var(--red);border-radius:10px;padding:12px 14px;margin-top:10px;font-weight:600}
+.warnbox.show{display:block}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 20px;font-weight:800;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;min-height:52px;text-align:center}
+.btn.red{background:var(--red);color:#fff}.btn.blue{background:var(--blue);color:#fff}
+.btn.amber{background:var(--amber);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.teal{background:var(--teal);color:#fff}
+.output{display:none;background:var(--surface2);border:1px dashed var(--muted);border-radius:12px;padding:16px;margin-top:16px;white-space:pre-wrap;word-break:break-word;font-size:1rem}
+.output.show{display:block}
+.salute{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.salute div{background:var(--red-bg);border-radius:12px;padding:12px}
+.salute b{display:block;font-size:1.3rem;color:var(--red)}
+.script{background:var(--blue-bg);border-radius:12px;padding:18px;font-size:1.08rem;margin:14px 0}
+.script p{margin:0 0 10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+.mini{background:var(--surface2);border-radius:12px;padding:16px}
+.mini h3{font-size:1.1rem;margin-bottom:6px}
+.mini p{margin:0 0 10px;font-size:.95rem}
+/* ---- track pages + misc ---- */
+.pagegrid{display:grid;gap:16px;margin-top:16px}
+@media(min-width:720px){.pagegrid{grid-template-columns:1fr 1fr 1fr}}
+.pagecard{background:var(--surface2);border-radius:14px;padding:20px}
+.pagecard.a{border-top:8px solid var(--red)} .pagecard.b{border-top:8px solid var(--blue)} .pagecard.c{border-top:8px solid var(--amber)}
+.pagecard .tag{font-weight:800;letter-spacing:.07em;font-size:.78rem;text-transform:uppercase}
+.pagecard.a .tag{color:var(--red)} .pagecard.b .tag{color:var(--blue)} .pagecard.c .tag{color:var(--amber)}
+.pagecard h3{font-size:1.3rem;margin:4px 0 8px}
+.pagecard p{margin:0 0 14px}
+.pagecard .url{font-size:.82rem;word-break:break-all;color:var(--muted);margin-top:12px}
+section.plain{margin:26px 0}
+section.plain h2{font-size:1.8rem;margin:4px 0 10px}
+table.log{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}
+table.log th,table.log td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.log th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.touch{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.touch div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.touch b{display:block;margin-bottom:4px}
+/* ---- landing intro (v3): what it is / how to use it ---- */
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:22px 0;box-shadow:var(--shadow)}
+.intro h2{font-size:1.8rem;margin:4px 0 12px}
+.intro p{margin:0 0 12px}
+.intro p:last-child{margin-bottom:0}
+.steps{display:grid;gap:12px;margin:18px 0 6px}
+@media(min-width:720px){.steps{grid-template-columns:1fr 1fr 1fr}}
+.stepcard{background:var(--surface2);border-radius:14px;padding:18px}
+.stepcard h3{font-size:1.15rem;margin:10px 0 6px}
+.stepcard p{margin:0;font-size:.97rem}
+.stepnum{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:900;font-size:17px;font-family:Georgia,serif}
+.stepnum.a{background:var(--red)} .stepnum.b{background:var(--blue)} .stepnum.c{background:var(--amber)}
+.notdo{background:var(--surface2);border:1px dashed var(--muted);border-radius:14px;padding:16px 18px;margin-top:18px}
+.notdo strong{display:block;margin-bottom:8px}
+.notdo ul{margin:0;padding-left:20px}
+.notdo li{margin-bottom:6px;font-size:.97rem}
+.notdo li:last-child{margin-bottom:0}
+.hotlines{display:grid;gap:10px;margin:14px 0}
+.hotlines a{display:flex;justify-content:space-between;gap:12px;background:var(--surface2);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:700}
+.hotlines a span:last-child{color:var(--red);white-space:nowrap}
+footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+footer a{color:inherit}
+.small{font-size:.9rem;color:var(--muted)}
+/* ---- sticky bottom action bar ---- */
+.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.actionbar .inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.actionbar a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-weight:800;text-decoration:none;color:#fff;font-size:.98rem;text-align:center}
+.actionbar a.a{background:var(--red)} .actionbar a.b{background:var(--blue)} .actionbar a.c{background:var(--amber)}
+@media(min-width:1100px){.actionbar .inner{max-width:1080px}}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .trackcard.flash{animation:none} }
+@media print{
+  body{background:#fff;color:#000;font-size:12pt}
+  .topbar,.actionbar,.picker{display:none!important}
+  details.tool,details.honest{display:block}
+  .trackcard{break-inside:avoid;border:1px solid #000}
+  a{color:#000;text-decoration:none}
+}
+.crumbs{font-size:14.5px;font-weight:700;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 8px}
+.crumbs a{color:inherit}
+.crumbs [aria-current="page"]{opacity:.55}
+/* ---- v5: live map (Leaflet + OpenStreetMap) ---- */
+.mapwrap{margin:18px 0}
+.mapbox{height:320px;border-radius:14px;border:2px solid var(--line);overflow:hidden;background:var(--surface2)}
+.mapbox .leaflet-container{background:var(--surface2);font:inherit}
+.mapstatus{font-size:.9rem;color:var(--muted);margin-top:6px}
+</style>
+<style>
+/* ---- v4 additions: crumbs nav, directory cards, alert/feed pieces ---- */
+.crumbs{font-size:14.5px;font-weight:700;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 8px}
+.crumbs a{color:inherit}
+.crumbs [aria-current="page"]{opacity:.55}
+.orggrid{display:grid;gap:12px;margin:16px 0}
+@media(min-width:720px){.orggrid{grid-template-columns:1fr 1fr}}
+.orgcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.orgcard h3{font-size:1.15rem;margin:0 0 4px}
+.orgcard .cat{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.orgcard p{margin:0 0 12px;font-size:.96rem}
+.orgcard .tel{font-weight:800}
+.alertbanner{display:none;background:var(--red);color:#fff;border-radius:14px;padding:18px;margin:16px 0;font-weight:700}
+.alertbanner.show{display:block}
+.alertbanner a{color:#fff}
+.feeditem{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}
+.feeditem h3{font-size:1.25rem;margin:6px 0 8px}
+.feeditem p{margin:0}
+.feeditem .meta{font-size:.85rem;color:var(--muted);margin-top:10px}
+.tagpill{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-right:6px}
+.tagpill.sighting{background:var(--red-bg);color:var(--red)}
+.tagpill.detention{background:var(--amber-bg);color:var(--amber)}
+.tagpill.court{background:var(--blue-bg);color:var(--blue)}
+.tagpill.community{background:var(--teal-bg);color:var(--teal)}
+.tagpill.verified{background:var(--teal-bg);color:var(--teal)}
+.tagpill.unverified{background:var(--amber-bg);color:var(--amber)}
+.tagpill.update{background:var(--surface2);color:var(--muted)}
+.savedlist{margin:14px 0}
+.saveditem{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--surface2);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.saveditem .nm{font-weight:700}
+.saveditem .dt{font-size:.9rem;color:var(--muted)}
+.checks{list-style:none;padding:0;margin:12px 0}
+.checks li{padding:8px 0 8px 30px;position:relative}
+.checks li::before{content:"\2713";position:absolute;left:0;top:8px;font-weight:900;color:var(--teal)}
+.checkrow{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}
+.checkrow label{display:flex;align-items:center;gap:8px;font-weight:600;margin:0}
+.checkrow input[type="checkbox"]{width:20px;height:20px;accent-color:var(--red)}
+/* ---- v5: live map (Leaflet + OpenStreetMap) ---- */
+.mapwrap{margin:18px 0}
+.mapbox{height:320px;border-radius:14px;border:2px solid var(--line);overflow:hidden;background:var(--surface2)}
+.mapbox .leaflet-container{background:var(--surface2);font:inherit}
+.mapstatus{font-size:.9rem;color:var(--muted);margin-top:6px}
+.btnrow .btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <strong>STOPICE &middot; ICE OUT &mdash; QR HUB</strong>
+  <div class="langtoggle" role="group" aria-label="Language / Idioma">
+    <button id="btnEn" aria-pressed="true" onclick="setLang('en')">EN</button>
+    <button id="btnEs" aria-pressed="false" onclick="setLang('es')">ES</button>
+  </div>
+</div>
+<div class="crumbs"><a href="index.html">Hub</a><span aria-hidden="true"> &middot; </span><a href="report.html">Report</a><span aria-hidden="true"> &middot; </span><a href="call.html">Call</a><span aria-hidden="true"> &middot; </span><a href="legal-help.html">Legal Help</a><span aria-hidden="true"> &middot; </span><a href="locator.html">Locator</a><span aria-hidden="true"> &middot; </span><a href="legal-aid.html">Legal Aid</a><span aria-hidden="true"> &middot; </span><a href="court.html">Court Case</a><span aria-hidden="true"> &middot; </span><a href="alerts.html">Alerts</a><span aria-hidden="true"> &middot; </span><a href="feed.html">Activity Feed</a><span aria-hidden="true"> &middot; </span><span aria-current="page">Sources</span></div>
+
+<header class="hero">
+  <div class="eyebrow"><span class="en">Sources &middot; Where every alert comes from</span><span class="es">Fuentes &middot; De d&oacute;nde viene cada alerta</span></div>
+  <h1><span class="en">Every source, in the open.</span><span class="es">Todas las fuentes, a la vista.</span></h1>
+  <p class="lede en">75 live sources feed this hub — 13 by RSS, the rest by dataset, web link, phone, or app. Each entry says what the source publishes, where it covers, and exactly how our feed consumes it.</p>
+  <p class="lede es">75 fuentes en vivo alimentan este centro — 13 por RSS, el resto por conjunto de datos, enlace web, teléfono o aplicación. Cada entrada dice qué publica la fuente, qué zona cubre y exactamente cómo la consume nuestro feed.</p>
+  <details class="honest">
+    <summary><span class="en">Read this first — what no source can show you</span><span class="es">Lee esto primero — lo que ninguna fuente puede mostrarte</span></summary>
+    <p><span class="en">No single source shows live ICE-officer locations, and no government agency publishes them. Crowdsourced reports are <strong>tips</strong>, not confirmations — corroborate every one with a local rapid-response network before treating it as confirmed or sharing it further. Our feed labels every item by its source and whether it is a <strong>sighting</strong> (a crowdsourced tip, always marked unverified) or <strong>news</strong> (policy, litigation, or an official release — never plotted as a sighting). Statistics from datasets (removals, detention counts) are numbers about the system, never map alerts. Sources that were removed, shut down, or never had a verified address are not listed here at all.</span>
+    <span class="es">Ninguna fuente muestra la ubicación en vivo de los agentes de ICE, y ninguna agencia del gobierno las publica. Los reportes comunitarios son <strong>avisos</strong>, no confirmaciones — corrobora cada uno con una red local de respuesta rápida antes de tratarlo como confirmado o compartirlo. Nuestro feed etiqueta cada elemento por su fuente y si es un <strong>avistamiento</strong> (un aviso comunitario, siempre marcado sin verificar) o una <strong>noticia</strong> (política, litigio o comunicado oficial — nunca se marca como avistamiento). Las estadísticas de los conjuntos de datos (deportaciones, cifras de detención) son números sobre el sistema, nunca alertas en el mapa. Las fuentes eliminadas, cerradas o sin dirección verificada no aparecen aquí.</span></p>
+  </details>
+</header>
+
+<section class="plain">
+  <div class="kicker blue"><span class="en">News &amp; trackers</span><span class="es">Noticias y rastreadores</span></div>
+  <h2><span class="en">News &amp; trackers (9)</span><span class="es">Noticias y rastreadores (9)</span></h2>
+  <div class="orggrid">
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://fireice.info/" target="_blank" rel="noopener">FireICE — Immigrant Defense Action Hub</a></h3>
+      <p>Live news heatmap of ICE enforcement mentions by state, aggregated from 100+ sources, plus a documented-reports list</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National, by state</p>
+      <p class="small">No RSS/API stated; JS-loaded pages. Best aggregator starting point.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://icefree.app/community-history" target="_blank" rel="noopener">ICE Radar (icefree.app)</a></h3>
+      <p>Sourced reports by state/city plus community reports, labelled single-source vs corroborated</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National, state/city pages</p>
+      <p class="small">No RSS/API found. State guides at /states/texas, /states/california, /states/florida, /states/new-york.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.iceraidar.com/new-york-ice-raids" target="_blank" rel="noopener">IceRaidar</a></h3>
+      <p>Per-state pages of community tips and curated news, with confidence labels and legal-help links</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National, by state</p>
+      <p class="small">No RSS/API found.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://hiproject.org/patterns/trend/code-courthouse-arrest" target="_blank" rel="noopener">Human Impact Project</a></h3>
+      <p>Documented enforcement stories database: courthouse arrests, raid timelines, arrest data and trends</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">No RSS/API found.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://civicshieldproject.org/" target="_blank" rel="noopener">Civic Shield Project</a></h3>
+      <p>Nonpartisan, every-number-sourced enforcement record: detention trajectory, arrests, removals, 287(g), deaths in custody</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">No RSS/API found.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Dataset</div>
+      <h3><a href="https://removal-numbers.straitresearch.org/" target="_blank" rel="noopener">Strait Research — Removal Numbers, Honest</a></h3>
+      <p>Reconciled removal/arrest series from ICE/OHSS/CBP, with definitions</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National · <a href="https://removal-numbers.straitresearch.org/removal-numbers.json" target="_blank" rel="noopener">Feed</a></p>
+      <p class="small">CSV + JSON downloads; statistics only, not live alerts.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.cnycentral.com" target="_blank" rel="noopener">CNY Central</a></h3>
+      <p>Local TV news; cited in trackers for local raid/detention reporting</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Central New York</p>
+      <p class="small">Local outlet; per-outlet RSS not verified in the report.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.13wham.com" target="_blank" rel="noopener">13WHAM</a></h3>
+      <p>Local TV news; cited in trackers for local raid/detention reporting</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Rochester, NY</p>
+      <p class="small">Local outlet; per-outlet RSS not verified in the report.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.houstonpublicmedia.com" target="_blank" rel="noopener">Houston Public Media</a></h3>
+      <p>Local public media; cited in trackers for Houston-area enforcement reporting</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Houston, TX</p>
+      <p class="small">Local outlet; per-outlet RSS not verified in the report.</p>
+    </div>
+  </div>
+</section>
+
+<section class="plain">
+  <div class="kicker blue"><span class="en">Nonprofits &amp; legal aid</span><span class="es">Organizaciones sin fines de lucro y ayuda legal</span></div>
+  <h2><span class="en">Nonprofits &amp; legal aid (23)</span><span class="es">Organizaciones sin fines de lucro y ayuda legal (23)</span></h2>
+  <div class="orggrid">
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.raicestexas.org/" target="_blank" rel="noopener">RAICES</a></h3>
+      <p>Legal aid, detained-person services, detention reporting and advocacy</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Texas + national advocacy</p>
+      <p class="small">No RSS/API verified; Squarespace site.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">RSS feed</div>
+      <h3><a href="https://immigrantjustice.org/" target="_blank" rel="noopener">National Immigrant Justice Center (NIJC)</a></h3>
+      <p>Legal services, detention project, Know Your Rights, policy and ICE-detention news</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Illinois/Indiana (Chicago, Goshen, Indianapolis) + national · <a class="tel" href="tel:+17736726599">773-672-6599</a> · <a href="https://www.nilc.org/feed/" target="_blank" rel="noopener">Feed</a></p>
+      <p class="small">RSS verified Dec 6, 2026. Detention Project Tue 11-2; collect 312-583-9721.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">RSS feed</div>
+      <h3><a href="https://www.aclu.org/" target="_blank" rel="noopener">ACLU — Immigrants' Rights</a></h3>
+      <p>Litigation, press releases, Know Your Rights, ICE and local-police enforcement reporting</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National + state chapters · <a href="https://www.aclu.org/feed/" target="_blank" rel="noopener">Feed</a></p>
+      <p class="small">RSS verified Dec 6, 2026. Also on Bluesky (see aclu-bluesky).</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.aila.org/" target="_blank" rel="noopener">American Immigration Lawyers Association (AILA)</a></h3>
+      <p>Policy briefs, ICE practice resources, lawyer directory</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National (38 chapters)</p>
+      <p class="small">No public RSS/API verified; much content member-gated.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.cliniclegal.org/resources/field-alerts" target="_blank" rel="noopener">CLINIC</a></h3>
+      <p>Field Alerts (rapid-response policy updates) and immigration policy updates</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National affiliate network</p>
+      <p class="small">No RSS/API verified; email subscription for policy updates.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://nipnlg.org/sites/default/files/2025-12/2025_Strategies-Identifying-People-Raids.pdf" target="_blank" rel="noopener">National Immigration Project (NIP-NLG)</a></h3>
+      <p>Raid-response guides, habeas and detention litigation</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National, focus LA/MS/TX/Southeast</p>
+      <p class="small">No RSS/API verified; raid reporting via United We Dream hotline 1-844-363-1423.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.immigrationadvocates.org/embedded/lirs/index" target="_blank" rel="noopener">Immigration Advocates Network</a></h3>
+      <p>National Immigration Legal Services Directory (900-1,000+ free/low-cost providers) and practice alerts</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">No RSS/API verified; searchable directory.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.probono.org/" target="_blank" rel="noopener">Pro Bono Net / Scale Justice</a></h3>
+      <p>Legal-tech tools, LawHelp.org, Justicia Lab immigrant-justice tools</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">Renamed Pro Bono Net to Scale Justice Mar 2026 (scalejustice.org); no RSS/API verified.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">RSS feed</div>
+      <h3><a href="https://www.nilc.org/resources/?work_tax%5B0%5D=enforcement&amp;pg=2" target="_blank" rel="noopener">National Immigration Law Center (NILC)</a></h3>
+      <p>Community Alerts and Know Your Rights, enforcement litigation and press releases</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National · <a href="https://www.nilc.org/feed/" target="_blank" rel="noopener">Feed</a></p>
+      <p class="small">RSS verified Dec 6, 2026.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">RSS feed</div>
+      <h3><a href="https://www.americanimmigrationcouncil.org/topic/interior-enforcement/page/5/" target="_blank" rel="noopener">American Immigration Council / Immigration Impact</a></h3>
+      <p>Interior-enforcement research, detention-expansion reports, litigation and daily reporting</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National · <a href="https://www.americanimmigrationcouncil.org/feed/" target="_blank" rel="noopener">Feed</a></p>
+      <p class="small">RSS verified Dec 6, 2026; also a tag feed for office-of-refugee-resettlement.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.detentionwatchnetwork.org/" target="_blank" rel="noopener">Detention Watch Network (DWN)</a></h3>
+      <p>Detention-facility tracking, conditions and contracts, ICE-in-custody death tracker</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">No RSS/API found.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.freedomforimmigrants.org/map" target="_blank" rel="noopener">Freedom for Immigrants</a></h3>
+      <p>Interactive National Immigration Detention Map (200+ sites), Lost in Detention toolkit</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National · <a class="tel" href="tel:+12097573733">1-209-757-3733</a></p>
+      <p class="small">No RSS/API found; dial 9233# from inside detention.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.immigrantdefenseproject.org" target="_blank" rel="noopener">Immigrant Defense Project (IDP)</a></h3>
+      <p>Raid toolkit, ICEwatch, Know Your Rights, detention and deportation legal help</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> New York / national · <a class="tel" href="tel:+12127256422">212-725-6422</a></p>
+      <p class="small">No RSS/API found; NY/NJ rapid response 1-800-308-0878.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://unitedwedream.org" target="_blank" rel="noopener">United We Dream</a></h3>
+      <p>MigraWatch raid reporting, Know Your Rights, organising</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National · <a class="tel" href="tel:+18443631423">1-844-363-1423</a></p>
+      <p class="small">No RSS/API found; hotline is the national raid-reporting line; text 877877.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://immigrationforum.org" target="_blank" rel="noopener">National Immigration Forum</a></h3>
+      <p>Policy advocacy, enforcement and immigration news and analysis</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">No RSS/API verified.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://americasvoice.org/highlights/watch-immigration-experts-lay-out-how-the-new-congress-can-rein-in-ice-and-deliver-affirmative-solutions/" target="_blank" rel="noopener">America's Voice</a></h3>
+      <p>ICE accountability reporting and advocacy, expert briefings</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">No RSS/API verified; WordPress site, /feed/ pattern not verified in the report.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.nnirr.org/education-resources/community-resources-legal-assistance-recursoscomunitarios-asistencia-legal/immigration-hotlines-lineas-directas-de-inmigracion/" target="_blank" rel="noopener">National Network for Immigrant and Refugee Rights (NNIRR)</a></h3>
+      <p>National list of immigration hotlines by state (raids, detentions, deportations)</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National, by state</p>
+      <p class="small">No RSS/API found; the master directory for finding local rapid-response numbers.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://nomoredeaths.org/en/author/nomore/" target="_blank" rel="noopener">No More Deaths / No Mas Muertes</a></h3>
+      <p>Border-death database and map, Border Patrol abuse documentation, Disappeared report</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> US-Mexico border, esp. Arizona/Texas</p>
+      <p class="small">No RSS/API found; downloadable database/map.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Phone hotline</div>
+      <h3><a href="https://wearecasa.org/" target="_blank" rel="noopener">We Are CASA</a></h3>
+      <p>Raid-tip reporting, legal services, organising</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Maryland/Virginia/Pennsylvania (+46 states members) · <a class="tel" href="tel:+18882146016">1-888-214-6016</a></p>
+      <p class="small">No RSS/API found; also 301-431-4185.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Phone hotline</div>
+      <h3><a href="https://www.chirla.org" target="_blank" rel="noopener">CHIRLA</a></h3>
+      <p>Legal services, Know Your Rights, rapid-response coordination</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Los Angeles / Southern California · <a class="tel" href="tel:+18886244752">888-624-4752</a></p>
+      <p class="small">No RSS/API found; leads the Los Angeles Rapid Response Network.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://ccrjustice.org/home/press-center/press-releases/lawsuit-filed-over-migrant-deaths-us-mexico-border" target="_blank" rel="noopener">Center for Constitutional Rights</a></h3>
+      <p>Litigation on border deaths and ICE raids</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">No RSS/API verified.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Dataset</div>
+      <h3><a href="https://raw.githubusercontent.com/vera-institute/ice-fytd-stats/main/README.md" target="_blank" rel="noopener">Vera Institute of Justice — ICE FYTD stats</a></h3>
+      <p>Archived ICE detention statistics (biweekly reports Sep 2020-present, cleaned panel datasets)</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National · <a href="https://raw.githubusercontent.com/vera-institute/ice-fytd-stats/main/processed_data/current_detained.csv" target="_blank" rel="noopener">Feed</a></p>
+      <p class="small">GitHub repo, raw + cleaned CSVs; statistics only, not live alerts.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.prisonpolicy.org/blog/2025/04/30/crimmigration_resource_roundup/" target="_blank" rel="noopener">Prison Policy Initiative</a></h3>
+      <p>Crimmigration resource roundup linking TRAC, Freedom for Immigrants, ICE stats and DWN</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">No RSS/API verified.</p>
+    </div>
+  </div>
+</section>
+
+<section class="plain">
+  <div class="kicker blue"><span class="en">Coalitions &amp; alert networks</span><span class="es">Coaliciones y redes de alerta</span></div>
+  <h2><span class="en">Coalitions &amp; alert networks (14)</span><span class="es">Coaliciones y redes de alerta (14)</span></h2>
+  <div class="orggrid">
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.stopice.net/" target="_blank" rel="noopener">StopICE / Stop ICE Raids Alert Network</a></h3>
+      <p>Crowdsourced ICE sightings and raid alerts (confirmed vs UNCONFIRMED), vehicle details, live map; 560,333+ subscribers</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National, ZIP-code · <a class="tel" href="tel:+18773222299">877-322-2299</a></p>
+      <p class="small">Public API exists: https://stopice.net/api/?key=&lt;API_KEY&gt; — a unique key is obtained by contacting StopICE. No public RSS. SMS: text REPORT or JOIN+ZIP to 877-322-2299; Signal groups.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://iceout.org/en/" target="_blank" rel="noopener">People Over Papers / iceout.org</a></h3>
+      <p>Volunteer-reviewed crowdsourced map: ICE sighting, raid, checkpoint, detention/warehouse, legal help; approximate locations only</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">No RSS/API. Web map only, behind an ALTCHA anti-bot check — scraping will likely be blocked. EN/ES at /en/ /es/. Official map is only at iceout.org; peopleoverpapers.net and peopleoverpapersmap.org are NOT official.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.indivisible.org/" target="_blank" rel="noopener">Indivisible</a></h3>
+      <p>ICE Watch trainings, rapid-response teams, Eyes on ICE documentation trainings, ICE Out / No Kings actions</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National, local chapters</p>
+      <p class="small">No RSS/API found; local chapters are the actionable layer.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://indivisiblesf.org/ice" target="_blank" rel="noopener">Indivisible San Francisco</a></h3>
+      <p>Local ICE rapid-response and documentation work</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> San Francisco, CA</p>
+      <p class="small">No RSS/API found; local chapter.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.indivisiblegwlchi.org/" target="_blank" rel="noopener">Indivisible Greater Chicago (GWL)</a></h3>
+      <p>Local ICE rapid-response and documentation work</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Chicago, IL</p>
+      <p class="small">No RSS/API found; local chapter.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.iceinmyarea.org/" target="_blank" rel="noopener">ICE in My Area</a></h3>
+      <p>Crowdsourced sighting map</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">No RSS/API found.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">App</div>
+      <h3><a href="https://dryiceapp.com/" target="_blank" rel="noopener">DryICE</a></h3>
+      <p>Community sighting map, 4-hour-expiring pins, facilities layer</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">No public RSS/API; web/Android app + push alerts; account needed to report.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">App</div>
+      <h3><a href="https://peopleoverpapersmap.org/ice-alert-apps/" target="_blank" rel="noopener">Eyes Up / ICEbreaker (apps)</a></h3>
+      <p>Video documentation and public map (Eyes Up); crowdsourced map and alerts (ICEbreaker)</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">App-only (Google Play); reappeared Jan 2026; availability changes frequently; listed via the independent peopleoverpapersmap.org apps guide (not the official People Over Papers project).</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">App</div>
+      <h3><a href="https://peopleoverpapersmap.org/ice-alert-apps/" target="_blank" rel="noopener">Coqui</a></h3>
+      <p>Phone app showing reported ICE activity near you</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">App-only; launched nationwide July 2025; store status not confirmed Oct 2026; listed via the independent peopleoverpapersmap.org apps guide (not the official People Over Papers project).</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.theicelist.org" target="_blank" rel="noopener">ICE List</a></h3>
+      <p>Public database of 1,600+ ICE/CBP/HSI agents (names, photos, incidents)</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">No RSS/API found.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://lacronica.iceout.org/" target="_blank" rel="noopener">La Cronica (People Over Papers data stories)</a></h3>
+      <p>Data stories from People Over Papers reports</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">No RSS/API found.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.codepink.org/iceresponse" target="_blank" rel="noopener">CODEPINK — ICE Raids Rapid Response Toolkit</a></h3>
+      <p>National + local hotline list, Know Your Rights, raid-response toolkit</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National, by state/city</p>
+      <p class="small">No RSS/API found.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Phone hotline</div>
+      <h3><a href="https://ortega.asmdc.org/know-your-rights-resources" target="_blank" rel="noopener">PaseLaVoz</a></h3>
+      <p>Free text-alert program for ICE activity</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Northern/Central California · <a class="tel" href="tel:+14157159990">415-715-9990</a></p>
+      <p class="small">SMS/text only; also listed via CCIJ (ccijustice.org/carrn).</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.fuckice.app/" target="_blank" rel="noopener">Fuck ICE / ICE List Wiki</a></h3>
+      <p>Aggregates ICE In My Area reports, legal info, ICE List Wiki</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">No RSS/API found.</p>
+    </div>
+  </div>
+</section>
+
+<section class="plain">
+  <div class="kicker blue"><span class="en">Rapid-response hotlines</span><span class="es">Líneas directas de respuesta rápida</span></div>
+  <h2><span class="en">Rapid-response hotlines (10)</span><span class="es">Líneas directas de respuesta rápida (10)</span></h2>
+  <div class="orggrid">
+    <div class="orgcard">
+      <div class="cat">Phone hotline</div>
+      <h3><a href="https://www.immdef.org/blog/los-angeles-launches-rapid-response-network-and-hotline-to-respond-to-ice-enforcement-actions" target="_blank" rel="noopener">Los Angeles Rapid Response Network (LARRN, CHIRLA-led)</a></h3>
+      <p>Rapid-response hotline for ICE enforcement actions</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Greater Los Angeles · <a class="tel" href="tel:+18886244752">888-624-4752</a></p>
+      <p class="small">Phone only; no RSS/API.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Phone hotline</div>
+      <h3><a href="https://peopleoverpapersmap.org/immigration-rapid-response-hotlines/" target="_blank" rel="noopener">San Francisco Rapid Response Network (SFILEN)</a></h3>
+      <p>Rapid-response hotline</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> San Francisco · <a class="tel" href="tel:+14152001548">415-200-1548</a></p>
+      <p class="small">Phone (24h); listed via the independent peopleoverpapersmap.org hotlines directory (not the official People Over Papers project).</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Manual / link only</div>
+      <h3><a href="https://www.ccijustice.org/carrn" target="_blank" rel="noopener">California Collaborative for Immigrant Justice (CCIJ)</a></h3>
+      <p>County-by-county California rapid-response directory</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> California, by county</p>
+      <p class="small">Phone per county, e.g. Alameda 510-241-4011; Marin 415-991-4545; San Diego 619-536-0823; Orange County 714-881-1558; updated Feb 2026.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Phone hotline</div>
+      <h3><a href="https://icirr.org/EyesonICE" target="_blank" rel="noopener">ICIRR — Illinois / Chicago</a></h3>
+      <p>Eyes on ICE text network and rapid-response hotline</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Illinois / Chicago · <a class="tel" href="tel:+18554357693">1-855-435-7693</a></p>
+      <p class="small">Phone + SMS text network; no RSS/API.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Phone hotline</div>
+      <h3><a href="https://waisn.org/" target="_blank" rel="noopener">WAISN — Washington</a></h3>
+      <p>Rapid-response hotline and text network</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Washington State · <a class="tel" href="tel:+18447243737">1-844-724-3737</a></p>
+      <p class="small">Phone + SMS; text ICE/Migra to 509-300-4959; 1-844-RAID-REP.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Phone hotline</div>
+      <h3><a href="https://peopleoverpapersmap.org/immigration-rapid-response-hotlines/" target="_blank" rel="noopener">Colorado Rapid Response Network (CIRC)</a></h3>
+      <p>Rapid-response hotline</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Colorado · <a class="tel" href="tel:+18448648341">844-864-8341</a></p>
+      <p class="small">Phone only; listed via the independent peopleoverpapersmap.org hotlines directory (not the official People Over Papers project).</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Phone hotline</div>
+      <h3><a href="https://www.washingtoncountyor.gov/cao/sanctuary-promise-and-immigration-support" target="_blank" rel="noopener">Portland Immigrant Rights Coalition (PIRC)</a></h3>
+      <p>Rapid-response hotline</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Portland, OR · <a class="tel" href="tel:+18886221510">1-888-622-1510</a></p>
+      <p class="small">Phone only; listed via Washington County sanctuary resources.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Phone hotline</div>
+      <h3><a href="https://www.civic-resilience.com/know-your-rights/resources/" target="_blank" rel="noopener">OC Rapid Response Network</a></h3>
+      <p>Rapid-response hotline</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Orange County, CA · <a class="tel" href="tel:+17148811558">714-881-1558</a></p>
+      <p class="small">Phone only.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Manual / link only</div>
+      <h3><a href="https://elgin.edu/student-services/support-for-undocumented-students/guidance-for-immigration-enforcement-activity/" target="_blank" rel="noopener">Elgin Area Rapid Response Team</a></h3>
+      <p>Rapid-response team; verifies reports before alerting</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Elgin, IL</p>
+      <p class="small">Facebook / email (elgincir@gmail.com); no phone line listed.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Manual / link only</div>
+      <h3><a href="https://www.mix1069.com/2026/10/29/the-immigration-project-speaks-on-recent-immigration-enforcement-confirms-at-least-10-detained/" target="_blank" rel="noopener">The Immigration Project (Central Illinois)</a></h3>
+      <p>Rapid-response team; verifies reports before alerting</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Peoria / Bloomington / Springfield, IL</p>
+      <p class="small">Email rapidresponse@immigrationproject.org; Facebook; no phone line listed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="plain">
+  <div class="kicker blue"><span class="en">Government &amp; official data</span><span class="es">Gobierno y datos oficiales</span></div>
+  <h2><span class="en">Government &amp; official data (8)</span><span class="es">Gobierno y datos oficiales (8)</span></h2>
+  <div class="orggrid">
+    <div class="orgcard">
+      <div class="cat">RSS feed</div>
+      <h3><a href="https://www.ice.gov/statistics" target="_blank" rel="noopener">ICE.gov — News Releases &amp; Statistics</a></h3>
+      <p>Official ICE enforcement press releases and ERO dashboards (arrests, detentions, removals)</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National · <a href="https://www.ice.gov/rss.xml" target="_blank" rel="noopener">Feed</a></p>
+      <p class="small">RSS verified live Dec 6, 2026 — latest items dated Dec 2, 2026 (the report's Feb 2025 crawl was stale; re-checked). Official source: releases are the agency's own account, never a sighting.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Manual / link only</div>
+      <h3><a href="https://locator.ice.gov/odls" target="_blank" rel="noopener">ICE Online Detainee Locator (ODLS)</a></h3>
+      <p>Whether a named adult is in ICE/CBP custody; facility name, address and phone</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">No API; web form (A-number + country, or name + DOB + country) + CAPTCHA; records up to 8h old, in 2026 often days-weeks late.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Manual / link only</div>
+      <h3><a href="https://acis.eoir.justice.gov/en/" target="_blank" rel="noopener">EOIR / ACIS</a></h3>
+      <p>Immigration-court case status: next hearing date/time/location, judge decisions, BIA info</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National · <a class="tel" href="tel:+18008987180">1-800-898-7180</a></p>
+      <p class="small">No public API; web form (A-number + nationality) + phone hotline; also justice.gov/eoir/check-case-status; TDD 800-828-1120.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Dataset</div>
+      <h3><a href="https://ohss.dhs.gov/topics/immigration/immigration-enforcement/annual-flow-report" target="_blank" rel="noopener">DHS Office of Homeland Security Statistics (OHSS)</a></h3>
+      <p>Enforcement Actions Annual Flow Report, ICE Detentions, Yearbook, monthly tables</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">Downloadable datasets (XLS/CSV via site); no API found.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://tracreports.org/immigration/quickfacts/detention.html" target="_blank" rel="noopener">TRAC Immigration (Syracuse)</a></h3>
+      <p>FOIA-based detention, court and arrest quick facts and monthly reports</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National, by state/facility</p>
+      <p class="small">No public RSS/API found; web pages and tables; some datasets by subscription/purchase.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Dataset</div>
+      <h3><a href="https://deportationdata.org/data/ice.html" target="_blank" rel="noopener">Deportation Data Project (UCLA / UC Berkeley)</a></h3>
+      <p>Individual-level ICE arrest, detention, removal, encounter and detainer data via FOIA</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National, by AOR/state · <a href="https://huggingface.co/datasets/24601p/deportation-data" target="_blank" rel="noopener">Feed</a></p>
+      <p class="small">Downloadable datasets (ZIP/CSV/Parquet); queryable mirror at huggingface.co/datasets/Nason/ice-database (23.5M rows); latest release through early Aug 2026.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Phone hotline</div>
+      <h3><a href="https://insideimmigration.com/finding-and-helping-a-detained-person" target="_blank" rel="noopener">ICE Detention Reporting &amp; Information Line</a></h3>
+      <p>Detention questions, abuse and family-separation reports</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National · <a class="tel" href="tel:+18883514024">1-888-351-4024</a></p>
+      <p class="small">Phone Mon-Fri 8am-8pm ET; number via the Inside Immigration guide to finding a detained person.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.dhs.gov/publication/dhsicepia-019-online-detainee-locator-system" target="_blank" rel="noopener">DHS / ICE Privacy Impact Assessment for ODLS</a></h3>
+      <p>System description and limits for the Online Detainee Locator</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">Web/PDF; reference only.</p>
+    </div>
+  </div>
+</section>
+
+<section class="plain">
+  <div class="kicker blue"><span class="en">Social &amp; community channels</span><span class="es">Canales sociales y comunitarios</span></div>
+  <h2><span class="en">Social &amp; community channels (11)</span><span class="es">Canales sociales y comunitarios (11)</span></h2>
+  <div class="orggrid">
+    <div class="orgcard">
+      <div class="cat">Bluesky RSS</div>
+      <h3><a href="https://bsky.app/profile/did:plc:bg5vuqejktlwjgcdsm3jyv73" target="_blank" rel="noopener">ACLU on Bluesky</a></h3>
+      <p>ACLU posts including ICE enforcement litigation and news</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National · <a href="https://bsky.app/profile/did:plc:bg5vuqejktlwjgcdsm3jyv73/rss" target="_blank" rel="noopener">Feed</a></p>
+      <p class="small">RSS verified Dec 6, 2026; profile URL is the same account as the verified RSS feed.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Bluesky RSS</div>
+      <h3><a href="https://bsky.app/profile/thetriibe.com" target="_blank" rel="noopener">The TRiiBE (Chicago) on Bluesky</a></h3>
+      <p>Chicago ICE sightings and enforcement reporting</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Chicago, IL · <a href="https://bsky.app/profile/thetriibe.com/rss" target="_blank" rel="noopener">Feed</a></p>
+      <p class="small">RSS via the verified bsky.app/profile/&lt;handle&gt;/rss pattern; crowdsourced tips — always unverified.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Bluesky RSS</div>
+      <h3><a href="https://bsky.app/profile/unraveledpress.com" target="_blank" rel="noopener">Unraveled Press (Chicago) on Bluesky</a></h3>
+      <p>Chicago ICE sightings and enforcement reporting</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Chicago, IL · <a href="https://bsky.app/profile/unraveledpress.com/rss" target="_blank" rel="noopener">Feed</a></p>
+      <p class="small">RSS via the verified bsky.app/profile/&lt;handle&gt;/rss pattern; crowdsourced tips — always unverified.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Bluesky RSS</div>
+      <h3><a href="https://bsky.app/profile/djbyrnes1.bsky.social" target="_blank" rel="noopener">DJ Byrnes (Chicago) on Bluesky</a></h3>
+      <p>Chicago ICE sightings and enforcement reporting</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Chicago, IL · <a href="https://bsky.app/profile/djbyrnes1.bsky.social/rss" target="_blank" rel="noopener">Feed</a></p>
+      <p class="small">RSS via the verified bsky.app/profile/&lt;handle&gt;/rss pattern; crowdsourced tips — always unverified.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Bluesky RSS</div>
+      <h3><a href="https://bsky.app/profile/Mulchy.bsky.social" target="_blank" rel="noopener">Mulchy (Chicago) on Bluesky</a></h3>
+      <p>Chicago ICE sightings and enforcement reporting</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Chicago, IL · <a href="https://bsky.app/profile/Mulchy.bsky.social/rss" target="_blank" rel="noopener">Feed</a></p>
+      <p class="small">RSS via the verified bsky.app/profile/&lt;handle&gt;/rss pattern; crowdsourced tips — always unverified.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Bluesky RSS</div>
+      <h3><a href="https://bsky.app/profile/bpncchicago" target="_blank" rel="noopener">Brighton Park Neighborhood Council (Chicago) on Bluesky</a></h3>
+      <p>Chicago ICE sightings and enforcement reporting</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Chicago, IL · <a href="https://bsky.app/profile/bpncchicago/rss" target="_blank" rel="noopener">Feed</a></p>
+      <p class="small">RSS via the verified bsky.app/profile/&lt;handle&gt;/rss pattern; crowdsourced tips — always unverified.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Bluesky RSS</div>
+      <h3><a href="https://bsky.app/profile/ocadchicago" target="_blank" rel="noopener">Organized Communities Against Deportation (Chicago) on Bluesky</a></h3>
+      <p>Chicago ICE sightings and enforcement reporting</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Chicago, IL · <a href="https://bsky.app/profile/ocadchicago/rss" target="_blank" rel="noopener">Feed</a></p>
+      <p class="small">RSS via the verified bsky.app/profile/&lt;handle&gt;/rss pattern; crowdsourced tips — always unverified.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Bluesky RSS</div>
+      <h3><a href="https://bsky.app/profile/icirr_il" target="_blank" rel="noopener">ICIRR (Illinois) on Bluesky</a></h3>
+      <p>Illinois ICE sightings and rapid-response posts</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> Illinois / Chicago · <a href="https://bsky.app/profile/icirr_il/rss" target="_blank" rel="noopener">Feed</a></p>
+      <p class="small">RSS via the verified bsky.app/profile/&lt;handle&gt;/rss pattern; crowdsourced tips — always unverified.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://redlib.freedit.eu/r/ICE_Raids" target="_blank" rel="noopener">r/ICE_Raids</a></h3>
+      <p>Real-time raid and sighting posts and discussion</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">Reddit RSS/JSON fetch was blocked in the research run — NOT verified; do not build on it. Mirror link shown; reddit.com/r/ICE_Raids is the community.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://www.threads.com/@peopleoverpapers.app/post/DgliIOthF1g" target="_blank" rel="noopener">People Over Papers on Threads</a></h3>
+      <p>Daily video summary of People Over Papers reports (174 reports in 24h on Dec 5, 2026)</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> National</p>
+      <p class="small">Web/social; no RSS.</p>
+    </div>
+    <div class="orgcard">
+      <div class="cat">Web link</div>
+      <h3><a href="https://jhimmigrantsolidarity.org/tag/nyc/page/2/" target="_blank" rel="noopener">NYC ICE Watch / Jackson Heights Immigrant Solidarity</a></h3>
+      <p>Local sightings and rapid-response posts</p>
+      <p class="small"><strong><span class="en">Coverage:</span><span class="es">Cobertura:</span></strong> New York City (Queens)</p>
+      <p class="small">Instagram DM @nycicewatch; phone via IDP rapid response 1-800-308-0878; no RSS/API.</p>
+    </div>
+  </div>
+</section>
+
+<section class="plain">
+  <div class="kicker"><span class="en">How the feed uses them</span><span class="es">Cómo las usa el feed</span></div>
+  <h2><span class="en">Machine-readable first, human-verified always</span><span class="es">Primero lo legible por máquina, siempre verificado por personas</span></h2>
+  <p><span class="en">The automated feed polls the verified RSS feeds (ACLU, NILC, American Immigration Council, ICE.gov, and the Bluesky accounts listed above) and the Strait Research and Vera Institute datasets. Everything else on this page is link-out or phone-only: it is here so you can check it yourself, and so a local rapid-response network can confirm a tip. 17 hotlines are listed with their numbers. The full inventory lives in <a href="sources.json">sources.json</a>, and the feed itself in <a href="feed.html">the Activity Feed</a>.</span><span class="es">El feed automático consulta los feeds RSS verificados (ACLU, NILC, American Immigration Council, ICE.gov y las cuentas de Bluesky listadas arriba) y los conjuntos de datos de Strait Research y Vera Institute. Todo lo demás en esta página es solo enlace o teléfono: está aquí para que puedas consultarlo tú mismo y para que una red local de respuesta rápida pueda confirmar un aviso. Hay 17 líneas directas con sus números. El inventario completo está en <a href="sources.json">sources.json</a>, y el feed en <a href="feed.html">el Feed de Actividad</a>.</span></p>
+</section>
+
+</div>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <div class="inner">
+    <a class="a" href="report.html"><span class="en">Report</span><span class="es">Reportar</span></a>
+    <a class="b" href="call.html"><span class="en">Call</span><span class="es">Llamar</span></a>
+    <a class="c" href="legal-help.html"><span class="en">Legal Help</span><span class="es">Ayuda Legal</span></a>
+  </div>
+</nav>
+
+<script>
+function setLang(l){
+  document.body.classList.toggle('lang-es', l==='es');
+  document.documentElement.lang = l;
+  document.getElementById('btnEn').setAttribute('aria-pressed', l==='en');
+  document.getElementById('btnEs').setAttribute('aria-pressed', l==='es');
+}
+if((navigator.language||'').toLowerCase().indexOf('es')===0){ setLang('es'); }
+</script>
+
+<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v6 · Dec 5, 2026</p></body>
+</html>

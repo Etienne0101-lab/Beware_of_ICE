@@ -248,6 +248,7 @@ footer a{color:inherit}
 .feeditem .meta{font-size:.85rem;color:var(--muted);margin-top:10px}
 .tagpill{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-right:6px}
 .tagpill.sighting{background:var(--red-bg);color:var(--red)}
+.tagpill.news{background:var(--blue-bg);color:var(--blue)}
 .tagpill.detention{background:var(--amber-bg);color:var(--amber)}
 .tagpill.court{background:var(--blue-bg);color:var(--blue)}
 .tagpill.community{background:var(--teal-bg);color:var(--teal)}
@@ -276,19 +277,19 @@ footer a{color:inherit}
     <button id="btnEs" aria-pressed="false" onclick="setLang('es')">ES</button>
   </div>
 </div>
-<div class="crumbs"><a href="index.html">Hub</a><span aria-hidden="true"> &middot; </span><a href="report.html">Report</a><span aria-hidden="true"> &middot; </span><a href="call.html">Call</a><span aria-hidden="true"> &middot; </span><a href="legal-help.html">Legal Help</a><span aria-hidden="true"> &middot; </span><a href="locator.html">Locator</a><span aria-hidden="true"> &middot; </span><a href="legal-aid.html">Legal Aid</a><span aria-hidden="true"> &middot; </span><a href="court.html">Court Case</a><span aria-hidden="true"> &middot; </span><a href="alerts.html">Alerts</a><span aria-hidden="true"> &middot; </span><span aria-current="page">Activity Feed</span></div>
+<div class="crumbs"><a href="index.html">Hub</a><span aria-hidden="true"> &middot; </span><a href="report.html">Report</a><span aria-hidden="true"> &middot; </span><a href="call.html">Call</a><span aria-hidden="true"> &middot; </span><a href="legal-help.html">Legal Help</a><span aria-hidden="true"> &middot; </span><a href="locator.html">Locator</a><span aria-hidden="true"> &middot; </span><a href="legal-aid.html">Legal Aid</a><span aria-hidden="true"> &middot; </span><a href="court.html">Court Case</a><span aria-hidden="true"> &middot; </span><a href="alerts.html">Alerts</a><span aria-hidden="true"> &middot; </span><span aria-current="page">Activity Feed</span><span aria-hidden="true"> &middot; </span><a href="sources.html">Sources</a></div>
 
 
 <header class="hero">
   <div class="eyebrow"><span class="en">Activity Feed &middot; Alerts &amp; updates</span><span class="es">Feed de actividad &middot; Alertas y novedades</span></div>
   <h1><span class="en">What&rsquo;s happening now.</span><span class="es">Qu&eacute; est&aacute; pasando ahora.</span></h1>
-  <p class="lede en">ICE activity alerts and platform updates, newest first. The feed is updated by the platform team from verified reports, and it refreshes itself every 5 minutes while this page is open.</p>
-  <p class="lede es">Alertas de actividad de ICE y novedades de la plataforma, de lo m&aacute;s reciente a lo m&aacute;s antiguo. El feed lo actualiza el equipo de la plataforma a partir de reportes verificados, y se actualiza solo cada 5 minutos mientras esta p&aacute;gina est&aacute; abierta.</p>
+  <p class="lede en">Community sightings and enforcement news from 75 sources, newest first — each item labelled by its source and whether it is a sighting or news. The feed rebuilds every hour from the sources in our <a href="sources.html">public inventory</a>, and refreshes itself every 5 minutes while this page is open.</p>
+  <p class="lede es">Avistamientos comunitarios y noticias de operativos de 75 fuentes, de lo m&aacute;s reciente a lo m&aacute;s antiguo — cada elemento etiquetado por su fuente y si es un avistamiento o una noticia. El feed se reconstruye cada hora desde las fuentes de nuestro <a href="sources.html">inventario p&uacute;blico</a>, y se actualiza solo cada 5 minutos mientras esta p&aacute;gina est&aacute; abierta.</p>
   <p class="small" id="feedUpdated"><span class="en">Last updated: checking&hellip;</span><span class="es">&Uacute;ltima actualizaci&oacute;n: revisando&hellip;</span></p>
   <details class="honest">
     <summary><span class="en">How this feed works</span><span class="es">C&oacute;mo funciona este feed</span></summary>
-    <p><span class="en">Alerts here are community reports, each marked <strong>verified</strong> or <strong>unverified</strong>. A verified alert has been confirmed by the platform team or a second source. An unverified alert is a heads-up from one community report &mdash; never present it as fact. To get alerts for your area, subscribe on the <a href="alerts.html">Alerts page</a>. To report something you saw, use the report tool on the <a href="report.html">Report page</a> or the <a href="alerts.html">Alerts page</a>.</span>
-    <span class="es">Las alertas aqu&iacute; son reportes comunitarios, cada uno marcado como <strong>verificado</strong> o <strong>sin verificar</strong>. Una alerta verificada fue confirmada por el equipo de la plataforma o una segunda fuente. Una alerta sin verificar es un aviso de un solo reporte &mdash; nunca la presentes como un hecho. Para recibir alertas de tu zona, suscr&iacute;bete en la <a href="alerts.html">p&aacute;gina de Alertas</a>.</span></p>
+    <p><span class="en">This feed has two kinds of items, and they are never mixed. A <strong>sighting</strong> is a crowdsourced tip — from a Chicago Bluesky sighting account or a community report — always marked <strong>unverified</strong> unless a second source confirms it. A <strong>news</strong> item is policy, litigation, or an official release from the ACLU, NILC, the American Immigration Council, ICE.gov, or the ACLU on Bluesky — it is never plotted on the map as a sighting. Every item shows its source and a link to the original. To get alerts for your area, subscribe on the <a href="alerts.html">Alerts page</a>. To report something you saw, use the report tool on the <a href="report.html">Report page</a> or the <a href="alerts.html">Alerts page</a>.</span>
+    <span class="es">Este feed tiene dos tipos de elementos, y nunca se mezclan. Un <strong>avistamiento</strong> es un aviso comunitario — de una cuenta de Bluesky de Chicago o de un reporte comunitario — siempre marcado como <strong>sin verificar</strong> salvo que una segunda fuente lo confirme. Una <strong>noticia</strong> es política, litigio o un comunicado oficial de ACLU, NILC, American Immigration Council, ICE.gov o ACLU en Bluesky — nunca se marca en el mapa como avistamiento. Cada elemento muestra su fuente y un enlace al original. Para recibir alertas de tu zona, suscríbete en la <a href="alerts.html">página de Alertas</a>.</span></p>
   </details>
 </header>
 
@@ -300,6 +301,19 @@ footer a{color:inherit}
       <span class="tagpill update">No alerts</span>
       <h3><span class="en">No alerts right now</span><span class="es">No hay alertas ahora mismo</span></h3>
       <p><span class="en">There are no community alerts in the feed at the moment. When the platform team publishes one, it appears here &mdash; and subscribers in that area are alerted on the Alerts page.</span><span class="es">No hay alertas comunitarias en el feed en este momento. Cuando el equipo de la plataforma publique una, aparecer&aacute; aqu&iacute;.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="plain" id="feedNews">
+  <div class="kicker blue"><span class="en">News</span><span class="es">Noticias</span></div>
+  <h2><span class="en">Enforcement news — never a sighting</span><span class="es">Noticias de operativos — nunca un avistamiento</span></h2>
+  <p class="small"><span class="en">Policy, litigation, and official releases from the ACLU, NILC, the American Immigration Council, ICE.gov, and the ACLU on Bluesky. News is listed here only — it is never plotted on the map as a sighting.</span><span class="es">Política, litigios y comunicados oficiales de ACLU, NILC, American Immigration Council, ICE.gov y ACLU en Bluesky. Las noticias aparecen solo aquí — nunca se marcan en el mapa como avistamientos.</span></p>
+  <div id="feedNewsList">
+    <div class="feeditem">
+      <span class="tagpill update">News</span>
+      <h3><span class="en">Loading news…</span><span class="es">Cargando noticias…</span></h3>
+      <p><span class="en">The news feed loads with the page. If it stays here, the feed file could not be reached (offline?).</span><span class="es">El feed de noticias carga con la página. Si sigue aquí, no se pudo cargar el feed (¿sin conexión?).</span></p>
     </div>
   </div>
 </section>
@@ -338,7 +352,8 @@ if((navigator.language||'').toLowerCase().indexOf('es')===0){ setLang('es'); }
 </script>
 
 <script>
-/* ---- live feed: alerts.json every 5 minutes; static HTML above is the
+/* ---- live feed v6: feed.json (sightings + news, grouped by kind) and
+   alerts.json (platform updates). Static HTML above is the
    search-engine-readable fallback and is replaced by live data on load. ---- */
 function feedCard(item, isAlert){
   var d = document.createElement('div');
@@ -361,20 +376,56 @@ function feedCard(item, isAlert){
   d.appendChild(meta);
   return d;
 }
+function feedItemCard(it){
+  var d = document.createElement('div');
+  d.className = 'feeditem';
+  var tags = document.createElement('div');
+  var t1 = document.createElement('span');
+  t1.className = 'tagpill ' + (it.kind === 'sighting' ? 'sighting' : 'news');
+  t1.textContent = it.kind === 'sighting' ? 'Sighting' : 'News';
+  var t2 = document.createElement('span');
+  t2.className = 'tagpill ' + (it.verified ? 'verified' : 'unverified');
+  t2.textContent = it.verified ? 'verified' : 'unverified';
+  tags.appendChild(t1); tags.appendChild(t2);
+  d.appendChild(tags);
+  var h = document.createElement('h3'); h.textContent = it.title; d.appendChild(h);
+  var p = document.createElement('p'); p.textContent = it.summary || ''; d.appendChild(p);
+  var meta = document.createElement('div'); meta.className = 'meta';
+  meta.textContent = (it.area || '') + (it.zip ? ' ' + it.zip : '') + ' · ' + (it.published ? new Date(it.published).toLocaleString() : '') + ' · Source: ' + (it.sourceName || it.source || '');
+  d.appendChild(meta);
+  if(it.link){
+    var a = document.createElement('a');
+    a.href = it.link; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'Read the original \u2192';
+    d.appendChild(a);
+  }
+  return d;
+}
 function feedPoll(){
   var upd = document.getElementById('feedUpdated');
-  fetch('alerts.json', {cache: 'no-store'})
-    .then(function(r){ if(!r.ok) throw new Error('feed ' + r.status); return r.json(); })
-    .then(function(feed){
-      var alerts = (feed.alerts || []).slice().sort(function(x, y){ return String(y.reported_at).localeCompare(String(x.reported_at)); });
-      var updates = (feed.updates || []).slice().sort(function(x, y){ return String(y.posted_at).localeCompare(String(x.posted_at)); });
+  var feedP = fetch('feed.json', {cache: 'no-store'}).then(function(r){ if(!r.ok) throw new Error('feed ' + r.status); return r.json(); });
+  var alertsP = fetch('alerts.json', {cache: 'no-store'}).then(function(r){ if(!r.ok) throw new Error('alerts ' + r.status); return r.json(); });
+  Promise.all([feedP, alertsP])
+    .then(function(res){
+      var feed = res[0], alertsFeed = res[1];
+      var items = (feed.items || []).slice().sort(function(x, y){ return String(y.published).localeCompare(String(x.published)); });
+      var sightings = items.filter(function(i){ return i.kind === 'sighting'; });
+      var news = items.filter(function(i){ return i.kind === 'news'; });
       var al = document.getElementById('feedAlertList');
       al.innerHTML = '';
-      if(!alerts.length){
-        al.innerHTML = '<div class="feeditem"><span class="tagpill update">No alerts</span><h3>No alerts right now</h3><p>There are no community alerts in the feed at the moment. When the platform team publishes one, it appears here.</p></div>';
+      if(!sightings.length){
+        al.innerHTML = '<div class="feeditem"><span class="tagpill update">No alerts</span><h3>No alerts right now</h3><p>There are no community sightings in the feed at the moment. When one is published, it appears here.</p></div>';
       } else {
-        alerts.forEach(function(a){ al.appendChild(feedCard(a, true)); });
+        sightings.forEach(function(a){ al.appendChild(feedItemCard(a)); });
       }
+      var nl = document.getElementById('feedNewsList');
+      nl.innerHTML = '';
+      if(!news.length){
+        nl.innerHTML = '<div class="feeditem"><span class="tagpill update">No news</span><h3>No news right now</h3><p>There are no enforcement news items in the feed at the moment.</p></div>';
+      } else {
+        news.forEach(function(a){ nl.appendChild(feedItemCard(a)); });
+      }
+      var updates = (alertsFeed.updates || []).slice().sort(function(x, y){ return String(y.posted_at).localeCompare(String(x.posted_at)); });
       var ul = document.getElementById('feedUpdateList');
       ul.innerHTML = '';
       updates.forEach(function(u){ ul.appendChild(feedCard(u, false)); });
@@ -388,5 +439,5 @@ feedPoll();
 setInterval(feedPoll, 300000);
 </script>
 
-<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v5 &middot; Dec 5, 2026</p></body>
+<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v6 &middot; Dec 5, 2026</p></body>
 </html>
