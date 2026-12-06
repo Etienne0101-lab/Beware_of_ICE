@@ -371,6 +371,59 @@ Stephen asked for every link on the entire app checked front to back.
   `GitHub Pages build v7` stamp. `build-feed.js` re-ran cleanly
   (23 feed items, no errors from the paused handles).
 
+### v8 — Evidence Kit (Dec 6, 2026)
+
+Stephen asked for a way to get witness reports of ICE activity to the
+right nonprofits, legal orgs, and coalitions faster — with no API
+access to StopICE or People Over Papers, and with the record preserved
+even if the app or site goes down. The answer is an on-device package,
+not a server upload.
+
+- **New shared module `evidence.js`** (site + `www/`, no build step):
+  `BOI.evidence` holds the recipient directory, `buildReportText()`
+  (the formatted witness report), `sharePackage()` (native share
+  sheet with a fallback chain), `downloadReport()` (saves the report
+  as `icebreaker-report-YYYYMMDD-HHmm.txt` on the phone),
+  `localHotlineFor(state, city, area)` (state-matched rapid-response
+  line), and `SAFETY_NOTE`. **Nothing is uploaded anywhere.**
+- **Report page — new "Evidence Kit" section (step 4):** structured
+  fields (type Sighting/Raid/Checkpoint/Detention/Other, editable
+  date/time prefilled with now, location prefilled from auto-locate,
+  description, optional agents/vehicles), a video input (file size
+  shown; video is sent as recorded — metadata is NOT stripped, and
+  the page says so), the safety note, a "Send to" recipient picker,
+  a "Share package" button, and a "Save a copy on this phone" button.
+  The existing photo input + EXIF strip is reused (the cleaned photo
+  is included in the package automatically). Existing composer, SMS,
+  iceout handoff, map, and auto-locate behaviour is untouched.
+- **Recipients (verified channels only, nothing invented):** StopICE
+  by SMS (877-322-2299, report text in the body — same SMS path as the
+  existing compose flow), People Over Papers (copy + open iceout.org
+  form, reusing the existing handoff function), NIJC (call
+  1-773-672-6599), RAICES (call 1-800-409-2893), the state-matched
+  local rapid-response line (IL/WA/CO/OR + CA by city: LA, SF, Orange
+  County, else the CCIJ county directory; no match → the NNIRR
+  national list), representatives (opens the Call page), and emailing
+  a copy to yourself (mailto, user types their own address). No ACLU
+  — no verified intake channel for it in v8.
+- **Alerts page:** one link in the report section — "Open the full
+  Evidence Kit (photos, video, send to legal orgs)" → report.html.
+- **New plugins:** `@capacitor/share@7.0.4` + `@capacitor/filesystem@7.1.9`
+  (v7, matching Capacitor 7.6.11 — the unversioned install pulled v9,
+  which needs Capacitor 9, so the versions are pinned `@7`). Both
+  sync cleanly (`cap sync android` + `cap sync ios` list all 3
+  plugins). Share fallback chain: (1) Capacitor Share + Filesystem
+  in the app (media written to the app cache as base64, then shared
+  by URI), (2) `navigator.share` with files, (3) copy the report text
+  and tell the user to attach the media manually. Every path returns
+  a visible status string; nothing fails silently.
+- **Stamps:** all 10 pages now carry `GitHub Pages build v8 · Dec 6,
+  2026`; `scripts/build-sources-page.js` STAMP is v8 too.
+- **Not built:** no backend relay, no upload endpoint, no keystore.
+  A server relay would need org consent and a privacy review first —
+  the on-device kit is the resilient path (the record lives on the
+  phone and in the recipient's inbox, not on our servers).
+
 ## The one addition to the site: `www/capacitor-bridge.js`
 
 The copied HTML files are identical to the originals except for a single
@@ -475,6 +528,34 @@ Notes for reproducibility:
   `pod install` anyway — see iOS steps).
 
 ## Build status — READ THIS FIRST
+
+**Dec 5, 2026 — v7 BUILD (GitHub Actions, run #7) — current.**
+Run #7
+(https://github.com/Etienne0101-lab/Beware_of_ICE/actions/runs/47598971121,
+commit `e2d3e389`, 2m 14s) built both v7 artifacts; they are in `dist/`:
+- `ICEBreaker-debug-v7.apk` — 5,367,258 bytes, sha256
+  `0c3263c09b76cca3dc56a629958ff66e584fdb6262403aa587018534ff6e79d4`
+- `ICEBreaker-release-unsigned-v7.aab` — 4,189,916 bytes, sha256
+  `7c442ecd74651f826c02a7ba646db82012c1954afa255c5524022e9f8ad1a41b`
+
+Verified before delivery: `aapt2 dump badging` — package
+`com.ecogreen.icebreaker`, version 1.0 (Android version unchanged;
+v7 is the content version), targetSdk 35, label `ICEBreaker`;
+`apksigner verify` — Verifies (v1 + v2); all 10 pages + all data
+files + `capacitor-bridge.js` packaged; packaged index/sources.html/
+sources.json/feed.json/geo.js/map.js/alerts.html md5-match `www/`;
+v7 stamp in packaged files; fixed ICIRR URL present, stale URL
+absent; packaged feed 23 items, packaged sources 75; manifest
+declares INTERNET + ACCESS_COARSE_LOCATION + ACCESS_FINE_LOCATION.
+**File-size note (Dec 6):** Stephen reported the v7 APK he received
+was only 1.79 MB. The file on disk and the file uploaded to Muse
+storage are both the full 5,367,258 bytes (sha256 above) — the 1.79 MB
+copy was a truncated download, not a truncated build. Re-delivered
+via a direct Muse-storage link (expires Dec 8, 2026) so the complete
+file downloads cleanly; the expected size and sha256 are printed in
+the delivery message so the download can be checked. Runs #5 (v5,
+5,325,729 bytes) and #6 (v6, 5,367,050 bytes) also succeeded and are
+in `dist/` with their AABs.
 
 **Dec 5, 2026 — v4 BUILD (GitHub Actions, run #4).**
 Run #4

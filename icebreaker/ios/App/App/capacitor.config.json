@@ -6,6 +6,8 @@
 		"androidScheme": "https"
 	},
 	"packageClassList": [
-		"CAPBrowserPlugin"
+		"CAPBrowserPlugin",
+		"FilesystemPlugin",
+		"SharePlugin"
 	]
 }

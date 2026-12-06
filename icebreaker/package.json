@@ -1,7 +1,7 @@
 {
   "name": "icebreaker",
   "version": "1.0.0",
-  "description": "ICEBreaker \u2014 Capacitor wrapper for the Beware of ICE web platform (com.ecogreen.icebreaker)",
+  "description": "ICEBreaker — Capacitor wrapper for the Beware of ICE web platform (com.ecogreen.icebreaker)",
   "main": "index.js",
   "scripts": {
     "sync": "cap sync",
@@ -20,7 +20,9 @@
     "@capacitor/browser": "^7.0.5",
     "@capacitor/cli": "^7.6.11",
     "@capacitor/core": "^7.6.11",
-    "@capacitor/ios": "^7.6.11"
+    "@capacitor/filesystem": "^7.1.9",
+    "@capacitor/ios": "^7.6.11",
+    "@capacitor/share": "^7.0.4"
   },
   "devDependencies": {
     "typescript": "^5.9.3"
