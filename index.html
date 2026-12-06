@@ -231,7 +231,13 @@ footer a{color:inherit}
 .crumbs{font-size:14.5px;font-weight:700;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 8px}
 .crumbs a{color:inherit}
 .crumbs [aria-current="page"]{opacity:.55}
+/* ---- v5: live map (Leaflet + OpenStreetMap) ---- */
+.mapwrap{margin:18px 0}
+.mapbox{height:320px;border-radius:14px;border:2px solid var(--line);overflow:hidden;background:var(--surface2)}
+.mapbox .leaflet-container{background:var(--surface2);font:inherit}
+.mapstatus{font-size:.9rem;color:var(--muted);margin-top:6px}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
 <div class="wrap">
@@ -325,6 +331,16 @@ footer a{color:inherit}
     <a class="bigbtn ghostlink" href="#tool-c" onclick="openTool('c')"><span class="en">Or see the hotlines below ↓</span><span class="es">O ve las líneas directas ↓</span></a>
   </div>
 </div>
+
+<section class="plain mapwrap" aria-labelledby="map-h">
+  <div class="kicker blue"><span class="en">Live map</span><span class="es">Mapa en vivo</span></div>
+  <h2 id="map-h"><span class="en">Your location, live</span><span class="es">Tu ubicación, en vivo</span></h2>
+  <p><span class="en">Your live location is the blue dot. Tap the map to fill the report location below.</span><span class="es">Tu ubicación en vivo es el punto azul. Toca el mapa para completar la ubicación del reporte.</span></p>
+  <div class="mapbox" id="ixMap" role="application" aria-label="Live map / Mapa en vivo"></div>
+  <p class="mapstatus" id="ixMapStatus" role="status" aria-live="polite"><span class="en">Finding your location…</span><span class="es">Buscando tu ubicación…</span></p>
+  <div class="btnrow"><button type="button" class="btn ghost" id="ixMapCentre"><span class="en">Centre on me</span><span class="es">Centrar en mí</span></button></div>
+  <p class="mapstatus" id="ixMapFallback" style="display:none"><span class="en">The map could not load (offline or blocked) — the location tools below still work.</span><span class="es">El mapa no pudo cargar (sin conexión o bloqueado) — las herramientas de ubicación de abajo siguen funcionando.</span></p>
+</section>
 
 <!-- ============ TRACK A TOOL ============ -->
 <details class="tool a" id="tool-a">
@@ -564,6 +580,9 @@ footer a{color:inherit}
   </div>
 </nav>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="geo.js"></script>
+<script src="map.js"></script>
 <script>
 function setLang(l){
   document.body.classList.toggle('lang-es', l==='es');
@@ -645,9 +664,18 @@ function useLocation(){
   if(!navigator.geolocation){ hint.textContent='Geolocation is not available on this device — type cross streets or ZIP instead.'; return; }
   hint.textContent='Getting your location…';
   navigator.geolocation.getCurrentPosition(function(pos){
-    var v = pos.coords.latitude.toFixed(5) + ', ' + pos.coords.longitude.toFixed(5);
+    var lat = pos.coords.latitude, lon = pos.coords.longitude;
+    var v = lat.toFixed(5) + ', ' + lon.toFixed(5);
     document.getElementById('rLoc').value = 'Near GPS ' + v;
     hint.textContent='Location filled from your device. It stays in this form until you choose to send it — consider replacing it with cross streets for extra privacy.';
+    /* Upgrade to a readable address and fill the ZIP for the finders (v5: geo.js fallback chain). */
+    if(window.BOI && window.BOI.reverseGeocode){
+      window.BOI.reverseGeocode(lat, lon).then(function(r){
+        if(!r) return;
+        if(r.label){ document.getElementById('rLoc').value = r.label; }
+        if(r.zip){ var z = document.getElementById('zip'); if(z && !z.value) z.value = r.zip; }
+      });
+    }
   }, function(){ hint.textContent='Location was not shared — type cross streets or ZIP instead.'; });
 }
 function findReps(){
@@ -658,6 +686,19 @@ function findReps(){
   window.open('https://www.house.gov/representatives/find-your-representative', '_blank');
   window.open('https://www.senate.gov/senators/senators-contact.htm', '_blank');
 }
+/* ---- v5: live map on the hub, tap to set the report location ---- */
+(function(){
+  if(!(window.BOI && window.BOI.initMap)) return;
+  window.BOI.initMap('ixMap', {
+    statusEl: 'ixMapStatus',
+    centreBtnId: 'ixMapCentre',
+    onPick: function(pk){
+      document.getElementById('rLoc').value = pk.label;
+      if(pk.zip){ var z = document.getElementById('zip'); if(z) z.value = pk.zip; }
+      document.getElementById('geoHint').textContent = 'Map location set: ' + pk.label + ' — review it before you send.';
+    }
+  });
+})();
 </script>
-<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v4 &middot; Dec 5, 2026</p></body>
+<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v5 &middot; Dec 5, 2026</p></body>
 </html>

@@ -202,7 +202,13 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .actionbar a[aria-current="page"]{opacity:.55}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 @media print{.actionbar,.crumbs{display:none!important}}
+/* ---- v5: live map (Leaflet + OpenStreetMap) ---- */
+.mapwrap{margin:18px 0}
+.mapbox{height:320px;border-radius:14px;border:2px solid var(--line);overflow:hidden;background:var(--surface2)}
+.mapbox .leaflet-container{background:var(--surface2);font:inherit}
+.mapstatus{font-size:.9rem;color:var(--muted);margin-top:6px}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
 
@@ -271,6 +277,13 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       <div style="margin-top:10px">
         <button type="button" class="geo-btn" id="geoBtn">📍 <span data-i18n="geoBtn">Use my current location (optional)</span></button>
         <div class="geo-status" id="geoStatus" aria-live="polite"></div>
+      </div>
+
+      <div class="mapwrap" style="margin-top:16px">
+        <div class="mapbox" id="rpMap" role="application" aria-label="Live map / Mapa en vivo"></div>
+        <p class="mapstatus" id="rpMapStatus" role="status" aria-live="polite"><span data-i18n="mapFinding">Finding your location…</span></p>
+        <div class="btnrow"><button type="button" class="btn ghost" id="rpMapCentre"><span data-i18n="mapCentre">Centre on me</span></button></div>
+        <p class="mapstatus" id="rpMapFallback" style="display:none"><span data-i18n="mapFallback">The map could not load (offline or blocked) — your location still works above.</span></p>
       </div>
 
       <label for="desc" data-i18n="labelDesc">What are you seeing?</label>
@@ -372,6 +385,9 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   </footer>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="geo.js"></script>
+<script src="map.js"></script>
 <script>
 var I18N = {
 en:{
@@ -403,6 +419,7 @@ en:{
   mapTitle:"Send this to the iceout.org map", mapText:"iceout.org is the People Over Papers community map of ICE activity. This button copies your report (built above) and opens the map, where you paste it into the official report form and drop the map's own \u201CMy location\u201D pin.", mapBtn:"Copy report & open iceout.org ↗", mapNote:"Honest limit: there is no public submission API for iceout.org, so this page prepares and hands off your report — it does not submit it directly. You finish the form on iceout.org. The map rounds locations to about 1 km and moderates every report before publishing it.", mapCopied:"✓ Report copied. Paste it into the report form on iceout.org.", mapCopyFail:"Copy didn't work — compose the report above and copy it, then paste it on iceout.org.",
   photoTitle:"Add a photo for the map (optional)", photoWarnTitle:"Never send a photo with people in it to the map.", photoWarn:"The map's own rule: no faces, no names, no license plates, no exact addresses. Vehicles and the scene only — and only if you can take it from a safe distance.", photoLabel:"Take or choose a photo", photoConfirm:"I confirm this photo shows NO faces, names, license plates, or exact addresses.", photoShare:"Share cleaned photo…", photoDownload:"Download cleaned photo", photoHelp:"The photo never leaves your device from this page. Before sharing, this page re-encodes it in your browser to strip embedded location (EXIF) data. Then share it or download it, and attach it yourself in the iceout.org report form.", photoStripped:"Photo cleaned — embedded location (EXIF) data stripped. Confirm the checkbox to enable sharing.", photoShareNo:"Sharing isn't available in this browser — use “Download cleaned photo” and attach it in the iceout.org form.",
   geoGetting:"Getting your location…", geoDenied:"Location not shared. Type a ZIP or cross streets instead.", geoNo:"Geolocation is not available on this device.",
+  mapH:"Your location, live", mapP:"Your live location is the blue dot. Tap the map to set the report location.", mapCentre:"Centre on me", mapFallback:"The map could not load (offline or blocked) — your location still works above.", mapFinding:"Finding your location…",
   flagApt:"Looks like an exact apartment / unit number: ", flagPlate:"Looks like a license plate: ",
   copied:"✓ Copied. Paste it into the SEND ALERT form at stopice.net.", copyFail:"Copy didn't work — long-press the report text above to copy it manually.",
   typeLabels:{sighting:"Sighting",confirmed:"Confirmed enforcement",unconfirmed:"Unconfirmed report",past:"Past incident"},
@@ -437,6 +454,7 @@ es:{
   mapTitle:"Envía esto al mapa de iceout.org", mapText:"iceout.org es el mapa comunitario de People Over Papers sobre actividad de ICE. Este botón copia tu reporte (armado arriba) y abre el mapa, donde lo pegas en el formulario oficial de reporte y colocas el pin «Mi ubicación» del propio mapa.", mapBtn:"Copiar reporte y abrir iceout.org ↗", mapNote:"Límite honesto: no existe una API pública de envío para iceout.org, así que esta página prepara y entrega tu reporte — no lo envía directamente. Tú terminas el formulario en iceout.org. El mapa redondea las ubicaciones a aproximadamente 1 km y modera cada reporte antes de publicarlo.", mapCopied:"✓ Reporte copiado. Pégalo en el formulario de reporte en iceout.org.", mapCopyFail:"La copia no funcionó — arma el reporte arriba, cópialo y pégalo en iceout.org.",
   photoTitle:"Agrega una foto para el mapa (opcional)", photoWarnTitle:"Nunca envíes al mapa una foto con personas.", photoWarn:"La regla del propio mapa: sin rostros, sin nombres, sin placas, sin direcciones exactas. Solo vehículos y la escena — y solo si puedes tomarla desde una distancia segura.", photoLabel:"Toma o elige una foto", photoConfirm:"Confirmo que esta foto NO muestra rostros, nombres, placas ni direcciones exactas.", photoShare:"Compartir foto limpia…", photoDownload:"Descargar foto limpia", photoHelp:"La foto nunca sale de tu dispositivo desde esta página. Antes de compartirla, esta página la vuelve a codificar en tu navegador para eliminar los datos de ubicación incrustados (EXIF). Luego compártela o descárgala y adjúntala tú mismo en el formulario de reporte de iceout.org.", photoStripped:"Foto limpia — datos de ubicación incrustados (EXIF) eliminados. Marca la casilla de confirmación para habilitar el compartir.", photoShareNo:"Compartir no está disponible en este navegador — usa «Descargar foto limpia» y adjúntala en el formulario de iceout.org.",
   geoGetting:"Obteniendo tu ubicación…", geoDenied:"Ubicación no compartida. Escribe un código postal o las calles que se cruzan.", geoNo:"La geolocalización no está disponible en este dispositivo.",
+  mapH:"Tu ubicación, en vivo", mapP:"Tu ubicación en vivo es el punto azul. Toca el mapa para fijar la ubicación del reporte.", mapCentre:"Centrar en mí", mapFallback:"El mapa no pudo cargar (sin conexión o bloqueado) — tu ubicación sigue funcionando arriba.", mapFinding:"Buscando tu ubicación…",
   flagApt:"Parece un número exacto de apartamento / unidad: ", flagPlate:"Parece una placa / matrícula: ",
   copied:"✓ Copiado. Pégalo en el formulario SEND ALERT en stopice.net.", copyFail:"La copia no funcionó — mantén presionado el texto del reporte arriba para copiarlo manualmente.",
   typeLabels:{sighting:"Avistamiento",confirmed:"Operativo confirmado",unconfirmed:"Reporte no confirmado",past:"Incidente pasado"},
@@ -487,10 +505,19 @@ document.getElementById('geoBtn').addEventListener('click', function(){
   if(!navigator.geolocation){ status.textContent = t('geoNo'); return; }
   status.textContent = t('geoGetting');
   navigator.geolocation.getCurrentPosition(function(pos){
-    var lat = pos.coords.latitude.toFixed(5), lon = pos.coords.longitude.toFixed(5);
-    document.getElementById('location').value = lat + ', ' + lon;
-    status.textContent = (lang==='es' ? 'Ubicación agregada: ' : 'Location added: ') + lat + ', ' + lon;
+    var lat = pos.coords.latitude, lon = pos.coords.longitude;
+    document.getElementById('location').value = lat.toFixed(5) + ', ' + lon.toFixed(5);
+    status.textContent = (lang==='es' ? 'Ubicación agregada: ' : 'Location added: ') + lat.toFixed(5) + ', ' + lon.toFixed(5);
     checkFlags(); refreshAutoBtn();
+    /* Upgrade the coordinates to a readable address when the lookup returns. */
+    if(window.BOI && window.BOI.reverseGeocode){
+      window.BOI.reverseGeocode(lat, lon).then(function(r){
+        if(!r || !r.label) return;
+        document.getElementById('location').value = r.label;
+        status.textContent = (lang==='es' ? 'Ubicación agregada: ' : 'Location added: ') + r.label;
+        checkFlags(); refreshAutoBtn();
+      });
+    }
   }, function(){ status.textContent = t('geoDenied'); }, {timeout:10000, maximumAge:60000});
 });
 
@@ -547,35 +574,27 @@ document.getElementById('type').addEventListener('change', refreshAutoBtn);
 document.getElementById('location').addEventListener('input', refreshAutoBtn);
 document.getElementById('desc').addEventListener('input', refreshAutoBtn);
 
-/* Auto-locate on load + Nominatim reverse geocode */
+/* Auto-locate on load: coordinates first, then a readable address (v5: geo.js fallback chain). */
 function autoLocate(){
   var status = document.getElementById('autoStatus');
   if(!navigator.geolocation){ status.textContent = t('autoNo'); return; }
   status.textContent = t('autoLocating');
   navigator.geolocation.getCurrentPosition(function(pos){
     var lat = pos.coords.latitude, lon = pos.coords.longitude;
-    fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lon + '&zoom=18&addressdetails=1')
-      .then(function(r){ return r.json(); })
-      .then(function(data){
-        var a = (data && data.address) || {};
-        var parts = [];
-        if(a.road) parts.push(a.road);
-        var area = a.neighbourhood || a.suburb || a.quarter || a.city_district;
-        if(area) parts.push(area);
-        var city = a.city || a.town || a.village;
-        if(city) parts.push(city);
-        if(a.postcode) parts.push(a.postcode);
-        var label = parts.length ? parts.join(', ') : (data.display_name || (lat.toFixed(5) + ', ' + lon.toFixed(5)));
-        document.getElementById('location').value = label;
-        status.textContent = t('autoFound') + ' ' + label;
-        checkFlags(); refreshAutoBtn();
-      })
-      .catch(function(){
-        var label = lat.toFixed(5) + ', ' + lon.toFixed(5);
-        document.getElementById('location').value = label;
-        status.textContent = t('autoFound') + ' ' + label;
+    var coordLabel = lat.toFixed(5) + ', ' + lon.toFixed(5);
+    /* Fill immediately with coordinates so the user sees it worked at once. */
+    document.getElementById('location').value = coordLabel;
+    status.textContent = t('autoFound') + ' ' + coordLabel;
+    checkFlags(); refreshAutoBtn();
+    /* Upgrade to a human-readable address when the lookup returns. */
+    if(window.BOI && window.BOI.reverseGeocode){
+      window.BOI.reverseGeocode(lat, lon).then(function(r){
+        if(!r || !r.label) return;
+        document.getElementById('location').value = r.label;
+        status.textContent = t('autoFound') + ' ' + r.label;
         checkFlags(); refreshAutoBtn();
       });
+    }
   }, function(){ status.textContent = t('autoDenied'); }, {timeout:10000, maximumAge:60000});
 }
 refreshAutoBtn();
@@ -634,6 +653,19 @@ photoShareBtn.addEventListener('click', function(){
     status.textContent = t('photoShareNo');
   }
 });
+/* ---- v5: live map, tap to set the report location ---- */
+(function(){
+  if(!(window.BOI && window.BOI.initMap)) return;
+  window.BOI.initMap('rpMap', {
+    statusEl: 'rpMapStatus',
+    centreBtnId: 'rpMapCentre',
+    onPick: function(pk){
+      document.getElementById('location').value = pk.label;
+      document.getElementById('geoStatus').textContent = (lang==='es' ? 'Ubicación del mapa: ' : 'Map location: ') + pk.label;
+      checkFlags(); refreshAutoBtn();
+    }
+  });
+})();
 </script>
 <nav class="actionbar" aria-label="Quick actions">
   <div class="inner">
@@ -642,5 +674,5 @@ photoShareBtn.addEventListener('click', function(){
     <a class="c" href="legal-help.html" data-i18n="navLegal">Legal Help</a>
   </div>
 </nav>
-<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v4 &middot; Dec 5, 2026</p></body>
+<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v5 &middot; Dec 5, 2026</p></body>
 </html>

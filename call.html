@@ -178,7 +178,13 @@ footer p{font-size:14.5px;color:var(--ink2)}
 .actionbar a[aria-current="page"]{opacity:.55}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 @media print{.actionbar,.crumbs{display:none!important}}
+/* ---- v5: live map (Leaflet + OpenStreetMap) ---- */
+.mapwrap{margin:18px 0}
+.mapbox{height:320px;border-radius:14px;border:2px solid var(--line);overflow:hidden;background:var(--surface2)}
+.mapbox .leaflet-container{background:var(--surface2);font:inherit}
+.mapstatus{font-size:.9rem;color:var(--muted);margin-top:6px}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
 
@@ -239,6 +245,16 @@ footer p{font-size:14.5px;color:var(--ink2)}
       <p class="small" data-i18n="zip_note" style="margin:8px 0 0">Some ZIP codes cross district lines — the House finder may ask for your street address to pinpoint your district. That happens on house.gov, not on this page.</p>
       <p class="small" style="margin:8px 0 0"><span data-i18n="five_p">Want numbers and scripts for all your officials in one place?</span> <a href="https://5calls.org" target="_blank" rel="noopener">5calls.org</a></p>
     </div>
+  </section>
+
+  <!-- LIVE MAP -->
+  <section class="mapwrap" aria-labelledby="map-h">
+    <h2 id="map-h"><span data-i18n="map_h">Your location, live</span></h2>
+    <p><span data-i18n="map_p">Your live location is the blue dot. Tap the map to set your ZIP and area from that point.</span></p>
+    <div class="mapbox" id="clMap" role="application" aria-label="Live map / Mapa en vivo"></div>
+    <p class="mapstatus" id="clMapStatus" role="status" aria-live="polite"></p>
+    <div class="btnrow"><button type="button" class="btn ghost" id="clMapCentre"><span data-i18n="map_centre">Centre on me</span></button></div>
+    <p class="mapstatus" id="clMapFallback" style="display:none"><span data-i18n="map_fallback">The map could not load (offline or blocked) — your location and ZIP lookup still work above.</span></p>
   </section>
 
   <!-- SCRIPT -->
@@ -342,6 +358,9 @@ footer p{font-size:14.5px;color:var(--ink2)}
 
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="geo.js"></script>
+<script src="map.js"></script>
 <script>
 var I18N = {
   es: {
@@ -405,6 +424,10 @@ var I18N = {
     ver_t: "Lo que verificamos",
     ver_p: "Verificado contra fuentes primarias en diciembre de 2026: el número de la centralita del Capitolio (202) 224-3121 publicado por el Senado de EE. UU.; los números, patrocinadores y temas de los proyectos H.R. 7284 y H.R. 7190 en Congress.gov; las páginas ICE OUT For Good y del Senado de Indivisible; OpenStreetMap Nominatim, usado en vivo arriba para encontrar tu código postal y tu zona a partir de tu ubicación; el buscador por ZIP de la Cámara en ziplook.house.gov, que muestra el nombre, el teléfono y el distrito de tu representante; el servicio de texto RESIST de Resistbot al 50409; y iceout.org, que es el mapa de reportes de People Over Papers — no existe una página iceout.org/call, por lo que esta página dirige las llamadas a través de la centralita.",
     ind_t: "Página independiente:", ind_p: "Esta es una página independiente de enrutamiento creada para facilitar las llamadas al Congreso. No es propiedad de, ni está afiliada a, Immigrant Defense Project, Detention Watch Network ni Indivisible. Los enlaces van a las páginas públicas de esas organizaciones.",
+    map_h: "Tu ubicación, en vivo",
+    map_p: "Tu ubicación en vivo es el punto azul. Toca el mapa para fijar tu código postal y tu zona desde ese punto.",
+    map_centre: "Centrar en mí",
+    map_fallback: "El mapa no pudo cargar (sin conexión o bloqueado) — tu ubicación y el buscador por código postal siguen funcionando arriba.",
     foot: "Llama en horario laboral del Este para tener más posibilidades de hablar con un miembro del personal. Si puedes, llama una vez por cada conversación sobre los proyectos — y vuelve a llamar cuando se programe una votación de financiación. Cada llamada se cuenta."
   }
 };
@@ -478,17 +501,27 @@ document.getElementById('btn-loc').addEventListener('click', function(){
   m.textContent = T('Finding your location…', 'Buscando tu ubicación…');
   navigator.geolocation.getCurrentPosition(function(pos){
     var lat = pos.coords.latitude, lon = pos.coords.longitude;
-    fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lon + '&zoom=18&addressdetails=1')
-      .then(function(r){ return r.json(); })
-      .then(function(j){
-        var a = (j && j.address) || {};
-        var zip = (a.postcode || '').replace(/\D/g, '').slice(0, 5);
+    /* Fill immediately with coordinates so the user sees it worked at once. */
+    document.getElementById('loc-result').hidden = false;
+    document.getElementById('loc-state').textContent = '—';
+    document.getElementById('loc-area').textContent = lat.toFixed(5) + ', ' + lon.toFixed(5);
+    document.getElementById('loc-zip').textContent = '—';
+    m.textContent = T('Location found — looking up your ZIP and area…', 'Ubicación encontrada — buscando tu código postal y tu zona…');
+    if(window.BOI && window.BOI.reverseGeocode){
+      window.BOI.reverseGeocode(lat, lon).then(function(r){
+        if(!r){
+          m.textContent = T('Location found, but the address lookup failed. Your coordinates are shown above — enter your ZIP below instead.', 'Se encontró la ubicación, pero falló la búsqueda de dirección. Tus coordenadas están arriba — ingresa tu código postal abajo.');
+          return;
+        }
+        var zip = r.zip || '';
         if(zip){ document.getElementById('zip').value = zip; }
-        found = { stateName: a.state || '', area: areaFrom(a), zip: zip };
+        found = { stateName: r.state || '', area: r.city || r.area || '', zip: zip };
         renderResult();
         m.textContent = T('✓ Found your ZIP and area — tap the House finder button and it opens with your ZIP filled in, showing your Representative’s name, phone, and district.', '✓ Encontramos tu código postal y tu zona — toca el botón del buscador de la Cámara y se abrirá con tu código postal, mostrando el nombre, el teléfono y el distrito de tu representante.');
-      })
-      .catch(function(){ m.textContent = T('Location found, but the address lookup failed. Enter your ZIP below instead.', 'Se encontró la ubicación, pero falló la búsqueda de dirección. Ingresa tu código postal abajo.'); });
+      });
+    } else {
+      m.textContent = T('Location found, but the address lookup failed. Enter your ZIP below instead.', 'Se encontró la ubicación, pero falló la búsqueda de dirección. Ingresa tu código postal abajo.');
+    }
   }, function(){
     m.textContent = T('Location was not shared. No problem — enter your ZIP below and tap “Look up by ZIP.”', 'No se compartió la ubicación. No hay problema — ingresa tu código postal abajo y toca «Buscar por código postal».');
   }, { timeout: 15000, maximumAge: 600000 });
@@ -521,6 +554,20 @@ document.getElementById('btn-copy').addEventListener('click', function(){
   if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, function(){ m.textContent = t; }); }
   else { m.textContent = t; }
 });
+/* ---- v5: live map, tap to set ZIP/area ---- */
+(function(){
+  if(!(window.BOI && window.BOI.initMap)) return;
+  window.BOI.initMap('clMap', {
+    statusEl: 'clMapStatus',
+    centreBtnId: 'clMapCentre',
+    onPick: function(pk){
+      if(pk.zip){ document.getElementById('zip').value = pk.zip; }
+      found = { stateName: pk.state || '', area: pk.city || pk.area || '', zip: pk.zip || '' };
+      renderResult();
+      document.getElementById('loc-msg').textContent = T('Map location set — review it, then tap the House finder button.', 'Ubicación del mapa fijada — revísala y toca el botón del buscador de la Cámara.');
+    }
+  });
+})();
 refreshMessage();
 </script>
 <nav class="actionbar" aria-label="Quick actions">
@@ -530,5 +577,5 @@ refreshMessage();
     <a class="c" href="legal-help.html" data-i18n="nav_legal">Legal Help</a>
   </div>
 </nav>
-<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v4 &middot; Dec 5, 2026</p></body>
+<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v5 &middot; Dec 5, 2026</p></body>
 </html>
