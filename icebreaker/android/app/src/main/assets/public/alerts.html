@@ -264,7 +264,13 @@ footer a{color:inherit}
 .checkrow{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}
 .checkrow label{display:flex;align-items:center;gap:8px;font-weight:600;margin:0}
 .checkrow input[type="checkbox"]{width:20px;height:20px;accent-color:var(--red)}
+/* ---- v5: live map (Leaflet + OpenStreetMap) ---- */
+.mapwrap{margin:18px 0}
+.mapbox{height:320px;border-radius:14px;border:2px solid var(--line);overflow:hidden;background:var(--surface2)}
+.mapbox .leaflet-container{background:var(--surface2);font:inherit}
+.mapstatus{font-size:.9rem;color:var(--muted);margin-top:6px}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
 <div class="wrap">
@@ -324,7 +330,15 @@ footer a{color:inherit}
   </div>
   <p class="hint" id="alNotifMsg"></p>
   </div>
-</details>
+<section class="plain mapwrap" aria-labelledby="map-h">
+  <div class="kicker red"><span class="en">Live map</span><span class="es">Mapa en vivo</span></div>
+  <h2 id="map-h"><span class="en">Your area, live</span><span class="es">Tu zona, en vivo</span></h2>
+  <p><span class="en">Your live location is the blue dot. Red markers are alerts from the feed. Tap the map to set your area and ZIP.</span><span class="es">Tu ubicación en vivo es el punto azul. Los marcadores rojos son alertas del feed. Toca el mapa para fijar tu zona y tu código postal.</span></p>
+  <div class="mapbox" id="alMap" role="application" aria-label="Live map / Mapa en vivo"></div>
+  <p class="mapstatus" id="alMapStatus" role="status" aria-live="polite"><span class="en">Finding your location…</span><span class="es">Buscando tu ubicación…</span></p>
+  <div class="btnrow"><button type="button" class="btn ghost" id="alMapCentre"><span class="en">Centre on me</span><span class="es">Centrar en mí</span></button></div>
+  <p class="mapstatus" id="alMapFallback" style="display:none"><span class="en">The map could not load (offline or blocked) — your location and alerts still work above and below.</span><span class="es">El mapa no pudo cargar (sin conexión o bloqueado) — tu ubicación y las alertas siguen funcionando arriba y abajo.</span></p>
+</section>
 
 <section class="plain">
   <div class="kicker red"><span class="en">Alerts for your area</span><span class="es">Alertas para tu zona</span></div>
@@ -382,6 +396,9 @@ footer a{color:inherit}
   </div>
 </nav>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="geo.js"></script>
+<script src="map.js"></script>
 <script>
 function setLang(l){
   document.body.classList.toggle('lang-es', l==='es');
@@ -433,17 +450,21 @@ function alLocate(){
   if(!navigator.geolocation){ h.textContent = 'Geolocation is not available on this device — type your ZIP instead. / La geolocalización no está disponible — escribe tu código postal.'; return; }
   h.textContent = 'Getting your location… / Obteniendo tu ubicación…';
   navigator.geolocation.getCurrentPosition(function(pos){
-    fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + pos.coords.latitude + '&lon=' + pos.coords.longitude + '&zoom=18&addressdetails=1')
-      .then(function(r){ return r.json(); })
-      .then(function(j){
-        var a = (j && j.address) || {};
-        var zip = (a.postcode || '').replace(/\D/g, '').slice(0, 5);
-        if(zip){ document.getElementById('alZip').value = zip; }
-        var area = a.city || a.town || a.village || a.county || '';
-        if(area && a.state){ document.getElementById('alArea').value = area + ', ' + a.state; }
-        h.textContent = 'Location filled — review it, then tap “Save my subscription.” / Ubicación lista — revísala y toca “Guardar mi suscripción.”';
-      })
-      .catch(function(){ h.textContent = 'Location found, but the address lookup failed. Enter your ZIP below instead. / Ubicación encontrada, pero falló la búsqueda. Ingresa tu código postal.'; });
+    var lat = pos.coords.latitude, lon = pos.coords.longitude;
+    /* Fill immediately with coordinates so the user sees it worked at once. */
+    document.getElementById('alArea').value = lat.toFixed(5) + ', ' + lon.toFixed(5);
+    h.textContent = 'Location found — looking up your ZIP… / Ubicación encontrada — buscando tu código postal…';
+    if(window.BOI && window.BOI.reverseGeocode){
+      window.BOI.reverseGeocode(lat, lon).then(function(r){
+        if(r && r.zip){ document.getElementById('alZip').value = r.zip; }
+        if(r && r.area){ document.getElementById('alArea').value = r.area; }
+        h.textContent = (r && (r.zip || r.area))
+          ? 'Location filled — review it, then tap “Save my subscription.” / Ubicación lista — revísala y toca “Guardar mi suscripción.”'
+          : 'Location found, but the address lookup failed — your coordinates are in the area box. Type your ZIP instead. / Ubicación encontrada, pero falló la búsqueda — tus coordenadas están en la casilla de zona. Ingresa tu código postal.';
+      });
+    } else {
+      h.textContent = 'Location found — your coordinates are in the area box. Type your ZIP instead. / Ubicación encontrada — tus coordenadas están en la casilla de zona. Ingresa tu código postal.';
+    }
   }, function(){ h.textContent = 'Location was not shared — type your ZIP instead. / No se compartió la ubicación — escribe tu código postal.'; }, { timeout: 15000, maximumAge: 600000 });
 }
 function alNotify(){
@@ -528,12 +549,7 @@ function rpBuild(mode){
   var what = document.getElementById('rpWhat').value.trim() || '[what you saw]';
   var when = document.getElementById('rpWhen').value.trim();
   var src = document.getElementById('rpSource').value.trim() || 'community report';
-  var text = 'ICE ACTIVITY REPORT — ' + type + '
-Area: ' + area + '
-When: ' + when + '
-What I saw: ' + what + '
-Source: ' + src + '
-(Reported from a safe distance. No names, faces, apartment numbers, or plates included. Unverified community report — please confirm before sharing further.)';
+  var text = 'ICE ACTIVITY REPORT — ' + type + '\nArea: ' + area + '\nWhen: ' + when + '\nWhat I saw: ' + what + '\nSource: ' + src + '\n(Reported from a safe distance. No names, faces, apartment numbers, or plates included. Unverified community report — please confirm before sharing further.)';
   var out = document.getElementById('rpOut');
   out.textContent = text;
   out.classList.add('show');
@@ -541,9 +557,7 @@ Source: ' + src + '
     if(navigator.clipboard){ navigator.clipboard.writeText(text); }
   } else if(mode === 'share'){
     if(navigator.share){ navigator.share({title: 'ICE activity report', text: text}).catch(function(){}); }
-    else if(navigator.clipboard){ navigator.clipboard.writeText(text); out.textContent = text + '
-
-— Sharing is not supported in this browser, so the report was copied instead. Paste it where your network will see it.'; }
+    else if(navigator.clipboard){ navigator.clipboard.writeText(text); out.textContent = text + '\n\n— Sharing is not supported in this browser, so the report was copied instead. Paste it where your network will see it.'; }
   } else if(mode === 'sms'){
     var a = document.createElement('a');
     a.href = 'sms:8773222299?&body=' + encodeURIComponent(text);
@@ -553,8 +567,43 @@ Source: ' + src + '
 alRenderCurrent();
 alPoll();
 setInterval(alPoll, 300000);
+/* ---- v5: live map + alert markers from the feed ---- */
+(function(){
+  if(!(window.BOI && window.BOI.initMap)) return;
+  var alertMarkers = [];
+  var m = window.BOI.initMap('alMap', {
+    statusEl: 'alMapStatus',
+    centreBtnId: 'alMapCentre',
+    onPick: function(pk){
+      if(pk.zip){ document.getElementById('alZip').value = pk.zip; }
+      if(pk.area){ document.getElementById('alArea').value = pk.area; }
+      document.getElementById('alGeoHint').textContent = 'Map location set: ' + pk.label + ' — review it, then tap “Save my subscription.” / Ubicación del mapa fijada: ' + pk.label + ' — revísala y toca “Guardar mi suscripción.”';
+    }
+  });
+  if(!m) return;
+  function plotAlerts(){
+    fetch('alerts.json', {cache: 'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(feed){
+        alertMarkers.forEach(function(mk){ m.map.removeLayer(mk); });
+        alertMarkers = [];
+        (feed.alerts || []).forEach(function(a){
+          if(!a.zip || !window.BOI || !window.BOI.geocodeZip) return;
+          window.BOI.geocodeZip(a.zip).then(function(g){
+            if(!g || !window.L) return;
+            var mk = window.L.marker([g.lat, g.lon]).addTo(m.map);
+            mk.bindPopup('<strong>' + a.title + '</strong><br>' + (a.area || '') + ' ' + (a.zip || ''));
+            alertMarkers.push(mk);
+          });
+        });
+      })
+      .catch(function(){});
+  }
+  plotAlerts();
+  setInterval(plotAlerts, 300000);
+})();
 </script>
 
-<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v4 &middot; Dec 5, 2026</p><script src="capacitor-bridge.js"></script>
+<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v5 &middot; Dec 5, 2026</p><script src="capacitor-bridge.js"></script>
 </body>
 </html>

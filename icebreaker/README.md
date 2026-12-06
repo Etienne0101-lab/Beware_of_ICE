@@ -1,7 +1,7 @@
 # ICEBreaker — Capacitor app for the Beware of ICE platform
 
 **ICEBreaker** wraps the live Beware of ICE web platform
-(`~/workspace/beware-of-ice/`, GitHub Pages build v3) as a standalone
+(`~/workspace/beware-of-ice/`, GitHub Pages build v5) as a standalone
 Android + iOS app. App ID: **`com.ecogreen.icebreaker`**
 (bundle ID — keep it identical on both platforms; Stephen can change it
 before store submission, but it must stay consistent across Android and
@@ -108,6 +108,88 @@ a Firebase project. Stephen's steps, when he is ready:
 
 Until then, feed alerts (above) are the working system — they need the
 page/app open, and the user checking back.
+
+## v5 — Dec 5, 2026: geolocation fix + live Leaflet/OpenStreetMap map
+
+Stephen reported "Use my location" not working on the Alerts page (the
+page rendered fine, but the location never filled in). Two causes, both
+fixed in v5:
+
+1. **A syntax error killed the whole Alerts page script.** In
+   `alerts.html` `rpBuild()`, the report text was built with literal
+   newlines inside single-quoted JS strings — a `SyntaxError`, so the
+   entire second `<script>` block never ran: no subscription save/load,
+   no feed polling, and `alLocate()` was never defined, so the button
+   did nothing at all. Fixed with `\n` escapes (two spots in `rpBuild`,
+   the report text and the share fallback). This was a pre-existing v4
+   bug — it is why the page looked fine but the button was dead. All 9
+   pages' inline scripts now pass `node --check`.
+2. **Nominatim-only reverse-geocoding.** `alLocate()`, `autoLocate()`,
+   and the Call page `btn-loc` handler all depended on a single
+   Nominatim reverse-geocode fetch to fill the ZIP/area. If that fetch
+   fails inside the Capacitor WebView (Nominatim rate-limits / enforces
+   its usage policy there), the fields stay empty and the user only sees
+   "address lookup failed". New shared `geo.js` (`BOI.reverseGeocode`)
+   tries Nominatim first, then falls back to Photon
+   (`photon.komoot.io/reverse`), and returns `{zip, area, label}` or
+   null. BigDataCloud does NOT respond — it is not used.
+
+Coordinates-first on every page: on geolocation success the visible
+location field is filled immediately with the coordinates (e.g.
+`40.71280, -74.00600`), then upgraded to the human-readable
+address/ZIP when the reverse-geocode returns. If both services fail,
+the coordinates stay visible and the page says to type the ZIP — the
+user is never left staring at "Getting your location…" with nothing
+filled in. Applied to `alLocate()` (alerts), `autoLocate()` + the
+`geoBtn` manual button (report), `btn-loc` (call), and `useLocation()`
+(index — the upgrade also fills the ZIP field for `findReps`). No
+element IDs, localStorage keys, phone numbers, URLs, or EN+ES copy
+changed; alert subscription, report composition, and call lookup logic
+are untouched.
+
+### Live map — Leaflet 1.9.4 + OpenStreetMap (no API key)
+
+New shared `map.js` (`BOI.initMap`) loads Leaflet 1.9.4 CSS + JS from
+unpkg and OSM tiles (`tile.openstreetmap.org/{z}/{x}/{y}.png`, with the
+required OpenStreetMap attribution). Live tracking via
+`navigator.geolocation.watchPosition`: the user's location shows as a
+marker + accuracy circle, updating in real time as they move, with a
+visible status line ("Live — updating as you move" / "En vivo — se
+actualiza al moverte"). The map recentres on the first fix only — it
+does not yank on every update — and a "Centre on me" button recentres
+on tap. Tap-to-set: tapping the map reverse-geocodes that point
+(through the same geo.js fallback chain) and fills the page's
+location/ZIP/area fields. If Leaflet fails to load (offline / CDN
+blocked), the map container hides and the page shows the coordinates +
+a short message — the page still works fully without the map. 320px
+tall, touch-friendly, Template v3 dark theme.
+
+Embedded on all four pages, after the location controls:
+- **`alerts.html`** — live location + a marker for each alert in
+  `alerts.json` whose ZIP forward-geocodes (Nominatim postalcode
+  search, US only; failures skipped silently). This is the page
+  Stephen reported broken — the map is the visual proof the location
+  works.
+- **`report.html`** — live location + tap-to-set the report location.
+- **`call.html`** — live location (supports the ZIP/area lookup).
+- **`index.html`** — live location on the hub.
+
+The map needs network for the Leaflet CDN + OSM tiles; without it the
+page degrades gracefully (above). The site and the app's `www/` carry
+the "GitHub Pages build v5 · Dec 5, 2026" stamp on all 9 pages.
+
+Verification (Dec 5, 2026): Node test `/tmp/test-v5.js` — **114
+passed, 0 failed** (geo/map loading on all 4 pages, Nominatim+Photon
+fallback chain, `watchPosition` + OSM tiles + Leaflet CDN, map
+containers, v5 stamp on all 9 pages, inline-JS syntax on all 9 pages,
+no invented phone numbers/URLs, no placeholder text). Reachability
+re-confirmed from this VM: Leaflet JS/CSS 200, OSM tile 200, Photon
+reverse 200, Nominatim reverse 200. `www/` (incl. `geo.js`, `map.js`,
+the 4 updated pages, bridge line exactly once per page) synced with
+`npx cap sync android` + `npx cap sync ios`; all 6 files are
+md5-identical across `www/`, `android/app/src/main/assets/public/`,
+and `ios/App/App/public/`. NOT pushed to GitHub yet — the parent agent
+pushes v5 and triggers the Actions build for the v5 APK.
 
 ## The one addition to the site: `www/capacitor-bridge.js`
 
@@ -440,8 +522,9 @@ npm run open:ios        # Xcode (Mac only)
 Native-side edits (manifest, Info.plist, icons, splash) live in
 `android/` and `ios/` and survive `cap sync` — sync only refreshes the
 web assets and plugin files. If `www/` changes upstream in
-`~/workspace/beware-of-ice/`, re-copy the four HTML files + `.nojekyll`
-and re-inject the one bridge line (see above), then `npm run sync`.
+`~/workspace/beware-of-ice/`, re-copy the four HTML files + `geo.js` +
+`map.js` + `.nojekyll` and re-inject the one bridge line (see above),
+then `npm run sync`.
 
 ## Honest limits
 
@@ -455,9 +538,13 @@ and re-inject the one bridge line (see above), then `npm run sync`.
 - **No iOS binary exists** — cannot compile on Linux; needs a Mac.
 - **No store accounts, no signing keys, no payments** were created.
   Play Console ($25) and Apple Developer ($99/yr) are Stephen's.
-- Geolocation, external-link handling, and tel:/sms: are wired in code
-  and verified by inspection (Capacitor source + manifest/plist +
-  bridge script), but **not yet proven on a device** — the first real
-  install is the proof.
+- Geolocation: v5 fixed the real cause of the Alerts-page failure (a
+  `SyntaxError` in `alerts.html` that killed the whole page script,
+  plus a Nominatim-only reverse-geocode with a Photon fallback now in
+  `geo.js`) and added a live Leaflet/OSM map — wired in code and
+  verified by the 114-check Node test, but **not yet proven on a
+  device** — the first install of the v5 APK is the proof. External-link
+  handling and tel:/sms: are likewise wired in code, not yet proven on
+  a device.
 - The site loads Google Fonts from the network; offline it falls back
   to system fonts (unchanged from the web version).
