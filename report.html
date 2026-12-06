@@ -363,6 +363,58 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     </div>
   </section>
 
+  <!-- EVIDENCE KIT (v8) -->
+  <section aria-labelledby="ekTitle">
+    <div class="section-head"><span class="step" aria-hidden="true">4</span><h2 id="ekTitle" data-i18n="ekTitle">Evidence Kit — build a report package</h2></div>
+    <p class="help" data-i18n="ekIntro">Build a complete report package on this phone — photos, video, and the report text — then send it to a legal org, a rapid-response line, or your representatives. Nothing is uploaded to any server; it goes out through your own share sheet, text, email, or browser.</p>
+    <div class="card">
+      <label for="ekType" data-i18n="ekLabelType">Incident type</label>
+      <select id="ekType">
+        <option value="Sighting" data-i18n="ekOptSighting">Sighting</option>
+        <option value="Raid" data-i18n="ekOptRaid">Raid</option>
+        <option value="Checkpoint" data-i18n="ekOptCheckpoint">Checkpoint</option>
+        <option value="Detention" data-i18n="ekOptDetention">Detention</option>
+        <option value="Other" data-i18n="ekOptOther">Other</option>
+      </select>
+
+      <label for="ekWhen" data-i18n="ekLabelWhen">Date and time</label>
+      <input type="datetime-local" id="ekWhen" style="width:100%;background:var(--input-bg);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:13px 14px;font:inherit;font-size:16px">
+
+      <label for="ekLocation" data-i18n="ekLabelLocation">Location</label>
+      <input type="text" id="ekLocation" autocomplete="off" data-i18n-ph="ekPhLocation" placeholder="Address, cross streets, or ZIP">
+
+      <label for="ekDesc" data-i18n="ekLabelDesc">What happened</label>
+      <textarea id="ekDesc" data-i18n-ph="ekPhDesc" placeholder="What did you see? Vehicles, agents, direction, time — no names or apartment numbers."></textarea>
+
+      <label for="ekAgents" data-i18n="ekLabelAgents">Agents / vehicles (optional)</label>
+      <input type="text" id="ekAgents" autocomplete="off" data-i18n-ph="ekPhAgents" placeholder="e.g. 4 agents in vests, 2 white SUVs">
+
+      <h3 data-i18n="ekMediaTitle">Photos and video</h3>
+      <p class="help" data-i18n="ekMediaHelp">The photo you add in step 3 above (cleaned of location data) is included automatically. Add a video here if you have one.</p>
+      <label for="ekVideoInput" data-i18n="ekVideoLabel">Add a video (optional)</label>
+      <input type="file" id="ekVideoInput" accept="video/*" capture="environment">
+      <div class="geo-status" id="ekVideoStatus" aria-live="polite"></div>
+      <div class="warnbox"><strong data-i18n="ekVideoWarn">Video is sent as recorded.</strong> <span data-i18n="ekVideoWarnText">Your phone does not strip video metadata, so check it before you share.</span></div>
+      <div class="geo-status" id="ekMediaStatus" aria-live="polite" style="font-weight:700"></div>
+
+      <div class="warnbox" style="margin-top:16px"><strong data-i18n="ekSafetyTitle">Before you send:</strong> <span data-i18n="ekSafety">make sure no faces, names, license plates, or addresses appear unless that person consents. Video is sent as recorded — your phone does not strip video metadata, so check it before you share.</span></div>
+
+      <h3 data-i18n="ekSendTitle">Send to</h3>
+      <p class="help" data-i18n="ekSendHelp">Pick who should get this report. Each one opens your own app — text, call, email, or browser — and you press send there.</p>
+      <div class="quick" id="ekRecipients" style="margin-top:4px"></div>
+      <p class="help" id="ekLocalHint" style="display:none" data-i18n="ekLocalUnknown">Your local line will appear here once your location is known — or use the NNIRR list below.</p>
+
+      <div class="row" style="margin-top:16px">
+        <button type="button" class="btn btn-primary" id="ekShareBtn" style="flex:1.4;box-shadow:none"><span data-i18n="ekShareBtn">Share package…</span></button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button type="button" class="btn btn-secondary" id="ekSaveBtn"><span data-i18n="ekSaveBtn">Save a copy on this phone</span></button>
+      </div>
+      <div class="copied" id="ekStatus" aria-live="polite" style="margin-top:10px"></div>
+      <p class="help" data-i18n="ekNote">The package never leaves your device from this page. Sharing opens your phone's share sheet — pick Signal, email, text, or any app you trust. Saving keeps a copy in your Downloads, so the record exists even if this app or site is ever taken down.</p>
+    </div>
+  </section>
+
   <!-- PRIVACY -->
   <div class="privacy">
     <p><strong data-i18n="privacyTitle">Private by design:</strong> <span data-i18n="privacyText">This is a static page. Nothing you type here is saved, stored, or sent by this page. No tracking, no cookies, no account. Your report is only sent when you press send in your own Messages app, or paste it yourself at stopice.net.</span></p>
@@ -388,6 +440,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="geo.js"></script>
 <script src="map.js"></script>
+<script src="evidence.js"></script>
 <script>
 var I18N = {
 en:{
@@ -423,7 +476,23 @@ en:{
   flagApt:"Looks like an exact apartment / unit number: ", flagPlate:"Looks like a license plate: ",
   copied:"✓ Copied. Paste it into the SEND ALERT form at stopice.net.", copyFail:"Copy didn't work — long-press the report text above to copy it manually.",
   typeLabels:{sighting:"Sighting",confirmed:"Confirmed enforcement",unconfirmed:"Unconfirmed report",past:"Past incident"},
-  reportWord:"REPORT", locationWord:"Location", timeWord:"Time"
+  reportWord:"REPORT", locationWord:"Location", timeWord:"Time",
+  ekTitle:"Evidence Kit — build a report package",
+  ekIntro:"Build a complete report package on this phone — photos, video, and the report text — then send it to a legal org, a rapid-response line, or your representatives. Nothing is uploaded to any server; it goes out through your own share sheet, text, email, or browser.",
+  ekLabelType:"Incident type", ekOptSighting:"Sighting", ekOptRaid:"Raid", ekOptCheckpoint:"Checkpoint", ekOptDetention:"Detention", ekOptOther:"Other",
+  ekLabelWhen:"Date and time", ekLabelLocation:"Location", ekPhLocation:"Address, cross streets, or ZIP",
+  ekLabelDesc:"What happened", ekPhDesc:"What did you see? Vehicles, agents, direction, time — no names or apartment numbers.",
+  ekLabelAgents:"Agents / vehicles (optional)", ekPhAgents:"e.g. 4 agents in vests, 2 white SUVs",
+  ekMediaTitle:"Photos and video", ekMediaHelp:"The photo you add in step 3 above (cleaned of location data) is included automatically. Add a video here if you have one.",
+  ekVideoLabel:"Add a video (optional)", ekVideoWarn:"Video is sent as recorded.", ekVideoWarnText:"Your phone does not strip video metadata, so check it before you share.",
+  ekSafetyTitle:"Before you send:", ekSafety:"make sure no faces, names, license plates, or addresses appear unless that person consents. Video is sent as recorded — your phone does not strip video metadata, so check it before you share.",
+  ekSendTitle:"Send to", ekSendHelp:"Pick who should get this report. Each one opens your own app — text, call, email, or browser — and you press send there.",
+  ekShareBtn:"Share package…", ekSaveBtn:"Save a copy on this phone",
+  ekNote:"The package never leaves your device from this page. Sharing opens your phone's share sheet — pick Signal, email, text, or any app you trust. Saving keeps a copy in your Downloads, so the record exists even if this app or site is ever taken down.",
+  ekNoMedia:"No photo or video attached yet.", ekPhotoAttached:"Photo (cleaned) attached.", ekVideoAttached:"Video attached:",
+  ekSharedSheet:"Share sheet opened — pick where to send it.", ekShared:"Shared.", ekCopiedManual:"Copied — attach the media yourself.",
+  ekSaved:"Saved — check your Downloads.", ekOpened:"Opened — finish sending it there.",
+  ekLocalUnknown:"Your local line will appear here once your location is known — or use the NNIRR list below."
 },
 es:{
   navReport:"Reportar", navCall:"Llamar", navLegal:"Ayuda Legal", navHub:"← Centro",
@@ -458,7 +527,23 @@ es:{
   flagApt:"Parece un número exacto de apartamento / unidad: ", flagPlate:"Parece una placa / matrícula: ",
   copied:"✓ Copiado. Pégalo en el formulario SEND ALERT en stopice.net.", copyFail:"La copia no funcionó — mantén presionado el texto del reporte arriba para copiarlo manualmente.",
   typeLabels:{sighting:"Avistamiento",confirmed:"Operativo confirmado",unconfirmed:"Reporte no confirmado",past:"Incidente pasado"},
-  reportWord:"REPORT", locationWord:"Lugar", timeWord:"Hora"
+  reportWord:"REPORT", locationWord:"Lugar", timeWord:"Hora",
+  ekTitle:"Kit de evidencia — arma un paquete de reporte",
+  ekIntro:"Arma un paquete de reporte completo en este teléfono — fotos, video y el texto del reporte — y envíalo a una organización legal, a una línea de respuesta rápida o a tus representantes. Nada se sube a ningún servidor; sale por tu propio menú de compartir, texto, correo o navegador.",
+  ekLabelType:"Tipo de incidente", ekOptSighting:"Avistamiento", ekOptRaid:"Redada", ekOptCheckpoint:"Retén", ekOptDetention:"Detención", ekOptOther:"Otro",
+  ekLabelWhen:"Fecha y hora", ekLabelLocation:"Lugar", ekPhLocation:"Dirección, calles que se cruzan o código postal",
+  ekLabelDesc:"Qué pasó", ekPhDesc:"¿Qué viste? Vehículos, agentes, dirección, hora — sin nombres ni números de apartamento.",
+  ekLabelAgents:"Agentes / vehículos (opcional)", ekPhAgents:"ej. 4 agentes con chalecos, 2 camionetas blancas",
+  ekMediaTitle:"Fotos y video", ekMediaHelp:"La foto que agregues en el paso 3 (sin datos de ubicación) se incluye automáticamente. Agrega un video aquí si tienes uno.",
+  ekVideoLabel:"Agrega un video (opcional)", ekVideoWarn:"El video se envía tal como se grabó.", ekVideoWarnText:"Tu teléfono no elimina los metadatos del video, así que revísalo antes de compartirlo.",
+  ekSafetyTitle:"Antes de enviar:", ekSafety:"asegúrate de que no aparezcan rostros, nombres, placas ni direcciones, a menos que esa persona lo consienta. El video se envía tal como se grabó — tu teléfono no elimina los metadatos del video, así que revísalo antes de compartirlo.",
+  ekSendTitle:"Enviar a", ekSendHelp:"Elige quién debe recibir este reporte. Cada opción abre tu propia app — texto, llamada, correo o navegador — y tú presionas enviar allí.",
+  ekShareBtn:"Compartir paquete…", ekSaveBtn:"Guardar una copia en este teléfono",
+  ekNote:"El paquete nunca sale de tu dispositivo desde esta página. Al compartir se abre el menú de compartir de tu teléfono — elige Signal, correo, texto o cualquier app de confianza. Al guardar queda una copia en tus Descargas, así el registro existe aunque esta app o este sitio lleguen a desaparecer.",
+  ekNoMedia:"Aún no hay foto ni video adjuntos.", ekPhotoAttached:"Foto (limpia) adjunta.", ekVideoAttached:"Video adjunto:",
+  ekSharedSheet:"Menú de compartir abierto — elige adónde enviarlo.", ekShared:"Compartido.", ekCopiedManual:"Copiado — adjunta los archivos tú mismo.",
+  ekSaved:"Guardado — revisa tus Descargas.", ekOpened:"Abierto — termina de enviarlo allí.",
+  ekLocalUnknown:"Tu línea local aparecerá aquí cuando se conozca tu ubicación — o usa la lista de NNIRR abajo."
 }};
 var lang = 'en';
 function t(k){ return I18N[lang][k]; }
@@ -509,6 +594,7 @@ document.getElementById('geoBtn').addEventListener('click', function(){
     document.getElementById('location').value = lat.toFixed(5) + ', ' + lon.toFixed(5);
     status.textContent = (lang==='es' ? 'Ubicación agregada: ' : 'Location added: ') + lat.toFixed(5) + ', ' + lon.toFixed(5);
     checkFlags(); refreshAutoBtn();
+    setLastGeo({lat:lat, lon:lon, city:'', state:'', area:'', zip:'', label: lat.toFixed(5) + ', ' + lon.toFixed(5)});
     /* Upgrade the coordinates to a readable address when the lookup returns. */
     if(window.BOI && window.BOI.reverseGeocode){
       window.BOI.reverseGeocode(lat, lon).then(function(r){
@@ -516,6 +602,7 @@ document.getElementById('geoBtn').addEventListener('click', function(){
         document.getElementById('location').value = r.label;
         status.textContent = (lang==='es' ? 'Ubicación agregada: ' : 'Location added: ') + r.label;
         checkFlags(); refreshAutoBtn();
+        setLastGeo({lat:lat, lon:lon, city:r.city || '', state:r.state || '', area:r.area || '', zip:r.zip || '', label:r.label});
       });
     }
   }, function(){ status.textContent = t('geoDenied'); }, {timeout:10000, maximumAge:60000});
@@ -586,6 +673,7 @@ function autoLocate(){
     document.getElementById('location').value = coordLabel;
     status.textContent = t('autoFound') + ' ' + coordLabel;
     checkFlags(); refreshAutoBtn();
+    setLastGeo({lat:lat, lon:lon, city:'', state:'', area:'', zip:'', label:coordLabel});
     /* Upgrade to a human-readable address when the lookup returns. */
     if(window.BOI && window.BOI.reverseGeocode){
       window.BOI.reverseGeocode(lat, lon).then(function(r){
@@ -593,6 +681,7 @@ function autoLocate(){
         document.getElementById('location').value = r.label;
         status.textContent = t('autoFound') + ' ' + r.label;
         checkFlags(); refreshAutoBtn();
+        setLastGeo({lat:lat, lon:lon, city:r.city || '', state:r.state || '', area:r.area || '', zip:r.zip || '', label:r.label});
       });
     }
   }, function(){ status.textContent = t('autoDenied'); }, {timeout:10000, maximumAge:60000});
@@ -600,16 +689,18 @@ function autoLocate(){
 refreshAutoBtn();
 autoLocate();
 
-/* iceout.org map handoff: copy report, open the map — no submission API exists */
-document.getElementById('mapBtn').addEventListener('click', function(){
-  var text = buildReport();
-  var msg = document.getElementById('mapMsg');
+/* iceout.org map handoff: copy report, open the map — no submission API exists.
+   Shared by the step-3 button and the Evidence Kit recipient (same code path). */
+function iceoutHandoff(text, msg){
   var openMap = function(){ window.open('https://iceout.org/en/', '_blank', 'noopener'); };
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(function(){ msg.textContent = t('mapCopied'); openMap(); }, function(){ msg.textContent = t('mapCopyFail'); openMap(); });
   } else {
     msg.textContent = t('mapCopyFail'); openMap();
   }
+}
+document.getElementById('mapBtn').addEventListener('click', function(){
+  iceoutHandoff(buildReport(), document.getElementById('mapMsg'));
 });
 
 /* Photo for the map only: strip EXIF in-browser, share/download, never uploaded here */
@@ -640,6 +731,7 @@ photoInput.addEventListener('change', function(){
       photoDlBtn.setAttribute('href', cleanUrl); photoDlBtn.style.display = '';
       status.textContent = t('photoStripped');
       updatePhotoShare();
+      if(typeof refreshEkMedia === 'function') refreshEkMedia();
     }, 'image/jpeg', 0.92);
   };
   img.onerror = function(){ URL.revokeObjectURL(url); status.textContent = t('photoShareNo'); };
@@ -653,6 +745,166 @@ photoShareBtn.addEventListener('click', function(){
     status.textContent = t('photoShareNo');
   }
 });
+
+/* ---- v8: Evidence Kit — on-device report package (no server) ---- */
+var lastGeo = {city:'', state:'', area:'', zip:'', label:'', lat:null, lon:null};
+var ekVideoFile = null;
+var ekLocationDirty = false;
+var ekDescDirty = false;
+function setLastGeo(g){
+  if(!g) return;
+  lastGeo = {
+    city: g.city || '', state: g.state || '', area: g.area || '',
+    zip: g.zip || '', label: g.label || '',
+    lat: (typeof g.lat === 'number' ? g.lat : null),
+    lon: (typeof g.lon === 'number' ? g.lon : null)
+  };
+  syncEkFromComposer();
+  renderEkRecipients();
+}
+function syncEkFromComposer(){
+  var ekLoc = document.getElementById('ekLocation');
+  var ekDesc = document.getElementById('ekDesc');
+  if(ekLoc && !ekLocationDirty) ekLoc.value = document.getElementById('location').value;
+  if(ekDesc && !ekDescDirty) ekDesc.value = document.getElementById('desc').value;
+}
+function fmtSize(bytes){
+  if(bytes == null || isNaN(bytes)) return '';
+  if(bytes < 1024) return bytes + ' B';
+  if(bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / 1048576).toFixed(1) + ' MB';
+}
+function refreshEkMedia(){
+  var el = document.getElementById('ekMediaStatus');
+  if(!el) return;
+  var parts = [];
+  if(cleanedPhotoFile) parts.push(t('ekPhotoAttached'));
+  if(ekVideoFile) parts.push(t('ekVideoAttached') + ' ' + (ekVideoFile.name || 'video') + ' (' + fmtSize(ekVideoFile.size) + ')');
+  el.textContent = parts.length ? parts.join(' ') : t('ekNoMedia');
+}
+function localDatetimeValue(d){
+  function p(n){ return (n < 10 ? '0' : '') + n; }
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function ekWhenText(){
+  var v = document.getElementById('ekWhen').value;
+  var d = v ? new Date(v) : new Date();
+  if(isNaN(d.getTime())) d = new Date();
+  return d.toLocaleString(lang === 'es' ? 'es-US' : 'en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
+}
+function ekBuildText(){
+  var locVal = (document.getElementById('ekLocation').value.trim() || document.getElementById('location').value.trim());
+  var descVal = (document.getElementById('ekDesc').value.trim() || document.getElementById('desc').value.trim());
+  /* Include lat/lon only when the location text is exactly the geocoded
+     label — never attach stale coordinates to a hand-typed location. */
+  var includeCoords = (lastGeo.lat != null && lastGeo.lon != null && lastGeo.label && locVal === lastGeo.label);
+  return window.BOI.evidence.buildReportText({
+    datetime: ekWhenText(),
+    location: locVal,
+    lat: includeCoords ? lastGeo.lat.toFixed(5) : null,
+    lon: includeCoords ? lastGeo.lon.toFixed(5) : null,
+    type: document.getElementById('ekType').value,
+    description: descVal,
+    agents: document.getElementById('ekAgents').value.trim()
+  });
+}
+function ekMediaFiles(){
+  var files = [];
+  if(cleanedPhotoFile) files.push(cleanedPhotoFile);
+  if(ekVideoFile) files.push(ekVideoFile);
+  return files;
+}
+function ekDoRecipient(rec){
+  var text = ekBuildText();
+  var status = document.getElementById('ekStatus');
+  if(rec.action === 'sms'){
+    // StopICE routes on the REPORT keyword: the SMS body must START with REPORT
+    // (the original composer does the same). The full report follows on the next line.
+    window.location.href = 'sms:' + rec.sms + '?&body=' + encodeURIComponent('REPORT\n' + text);
+    status.textContent = t('ekOpened');
+  } else if(rec.action === 'web'){
+    window.open(rec.url, '_blank', 'noopener');
+    status.textContent = t('ekOpened');
+  } else if(rec.action === 'tel'){
+    window.location.href = rec.tel;
+    status.textContent = t('ekOpened');
+  } else if(rec.action === 'callpage'){
+    window.location.href = rec.url;
+  } else if(rec.action === 'mailto'){
+    var subject = 'ICEBreaker witness report — ' + ekWhenText();
+    window.location.href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+    status.textContent = t('ekOpened');
+  }
+}
+function renderEkRecipients(){
+  var box = document.getElementById('ekRecipients');
+  if(!box || !(window.BOI && window.BOI.evidence)) return;
+  var ev = window.BOI.evidence;
+  box.innerHTML = '';
+  var hint = document.getElementById('ekLocalHint');
+  if(hint) hint.style.display = lastGeo.state ? 'none' : '';
+  var local = ev.localHotlineFor(lastGeo.state, lastGeo.city, lastGeo.area);
+  var ordered = [];
+  ev.recipients.forEach(function(r){
+    ordered.push(r);
+    if(r.id === 'raices') ordered.push(local);
+  });
+  ordered.forEach(function(rec){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn btn-secondary';
+    b.style.textAlign = 'left';
+    b.style.justifyContent = 'flex-start';
+    var span = document.createElement('span');
+    span.className = 'btn-text';
+    var main = document.createElement('span');
+    main.textContent = rec.label;
+    span.appendChild(main);
+    var sub = rec.phone || rec.sub || '';
+    if(sub){
+      var sm = document.createElement('small');
+      sm.textContent = sub;
+      span.appendChild(sm);
+    }
+    b.appendChild(span);
+    b.addEventListener('click', function(){ ekDoRecipient(rec); });
+    box.appendChild(b);
+  });
+}
+document.getElementById('ekLocation').addEventListener('input', function(){ ekLocationDirty = true; });
+document.getElementById('ekDesc').addEventListener('input', function(){ ekDescDirty = true; });
+document.getElementById('ekVideoInput').addEventListener('change', function(){
+  var f = this.files && this.files[0];
+  var vs = document.getElementById('ekVideoStatus');
+  if(!f){ ekVideoFile = null; vs.textContent = ''; refreshEkMedia(); return; }
+  ekVideoFile = f;
+  vs.textContent = (f.name || 'video') + ' — ' + fmtSize(f.size);
+  refreshEkMedia();
+});
+document.getElementById('ekShareBtn').addEventListener('click', function(){
+  var status = document.getElementById('ekStatus');
+  var text = ekBuildText();
+  status.textContent = '';
+  window.BOI.evidence.sharePackage({ text: text, files: ekMediaFiles() }).then(function(result){
+    if(result === 'Share sheet opened') status.textContent = t('ekSharedSheet');
+    else if(result === 'Shared') status.textContent = t('ekShared');
+    else if(result === 'Copied — attach the media yourself') status.textContent = t('ekCopiedManual');
+    else status.textContent = result;
+  });
+});
+document.getElementById('ekSaveBtn').addEventListener('click', function(){
+  var status = document.getElementById('ekStatus');
+  var name = window.BOI.evidence.downloadReport(ekBuildText());
+  status.textContent = t('ekSaved') + ' (' + name + ')';
+});
+/* Evidence Kit init: datetime = now, prefill from the composer, render recipients. */
+(function(){
+  var when = document.getElementById('ekWhen');
+  if(when && !when.value) when.value = localDatetimeValue(new Date());
+  syncEkFromComposer();
+  renderEkRecipients();
+  refreshEkMedia();
+})();
 /* ---- v5: live map, tap to set the report location ---- */
 (function(){
   if(!(window.BOI && window.BOI.initMap)) return;
@@ -663,6 +915,7 @@ photoShareBtn.addEventListener('click', function(){
       document.getElementById('location').value = pk.label;
       document.getElementById('geoStatus').textContent = (lang==='es' ? 'Ubicación del mapa: ' : 'Map location: ') + pk.label;
       checkFlags(); refreshAutoBtn();
+      setLastGeo(pk);
     }
   });
 })();
@@ -674,5 +927,5 @@ photoShareBtn.addEventListener('click', function(){
     <a class="c" href="legal-help.html" data-i18n="navLegal">Legal Help</a>
   </div>
 </nav>
-<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v7 &middot; Dec 5, 2026</p></body>
+<p style="text-align:center;font-size:12px;color:#6b7280;margin:24px 0 8px">Beware of ICE &middot; GitHub Pages build v8 &middot; Dec 6, 2026</p></body>
 </html>
