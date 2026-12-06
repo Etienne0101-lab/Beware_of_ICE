@@ -65,9 +65,12 @@ const FEEDS = [
   { source: 'bluesky-unraveledpress', url: 'https://bsky.app/profile/unraveledpress.com/rss', kind: 'sighting' },
   { source: 'bluesky-djbyrnes', url: 'https://bsky.app/profile/djbyrnes1.bsky.social/rss', kind: 'sighting' },
   { source: 'bluesky-mulchy', url: 'https://bsky.app/profile/Mulchy.bsky.social/rss', kind: 'sighting' },
-  { source: 'bluesky-bpnc', url: 'https://bsky.app/profile/bpncchicago/rss', kind: 'sighting' },
-  { source: 'bluesky-ocad', url: 'https://bsky.app/profile/ocadchicago/rss', kind: 'sighting' },
-  { source: 'bluesky-icirr', url: 'https://bsky.app/profile/icirr_il/rss', kind: 'sighting' },
+  // PAUSED Dec 5, 2026 — invalid handle (HTTP 400); needs the correct handle from the Chicago CIRR newsletter, not guessed.
+  // { source: 'bluesky-bpnc', url: 'https://bsky.app/profile/bpncchicago/rss', kind: 'sighting' },
+  // PAUSED Dec 5, 2026 — invalid handle (HTTP 400); needs the correct handle from the Chicago CIRR newsletter, not guessed.
+  // { source: 'bluesky-ocad', url: 'https://bsky.app/profile/ocadchicago/rss', kind: 'sighting' },
+  // PAUSED Dec 5, 2026 — invalid handle (HTTP 400); needs the correct handle from the Chicago CIRR newsletter, not guessed.
+  // { source: 'bluesky-icirr', url: 'https://bsky.app/profile/icirr_il/rss', kind: 'sighting' },
 ];
 
 const KEYWORDS = ['ice', 'raid', 'detention', 'deportation', 'deported', 'border patrol', 'cbp', 'dhs enforcement', 'migrant arrest',

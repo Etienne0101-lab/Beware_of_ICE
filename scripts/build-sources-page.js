@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const STAMP = 'GitHub Pages build v6 · Dec 5, 2026';
+const STAMP = 'GitHub Pages build v7 · Dec 5, 2026';
 
 const CATS = [
   ['news', 'News & trackers', 'Noticias y rastreadores'],
